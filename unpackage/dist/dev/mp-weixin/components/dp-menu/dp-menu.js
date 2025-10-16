@@ -1,0 +1,11 @@
+(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["components/dp-menu/dp-menu"],{4948:function(n,e,t){"use strict";t.r(e);var r=t(4949),u=t(4951);for(var a in u)["default"].indexOf(a)<0&&function(n){t.d(e,n,(function(){return u[n]}))}(a);t(4953);var c,o=t(36),i=Object(o["default"])(u["default"],r["render"],r["staticRenderFns"],!1,null,null,null,!1,r["components"],c);i.options.__file="components/dp-menu/dp-menu.vue",e["default"]=i.exports},4949:function(n,e,t){"use strict";t.r(e);var r=t(4950);t.d(e,"render",(function(){return r["render"]})),t.d(e,"staticRenderFns",(function(){return r["staticRenderFns"]})),t.d(e,"recyclableRender",(function(){return r["recyclableRender"]})),t.d(e,"components",(function(){return r["components"]}))},4950:function(n,e,t){"use strict";var r;t.r(e),t.d(e,"render",(function(){return u})),t.d(e,"staticRenderFns",(function(){return c})),t.d(e,"recyclableRender",(function(){return a})),t.d(e,"components",(function(){return r}));var u=function(){var n=this,e=n.$createElement,t=(n._self._c,n.params.newdata.length);n.$mp.data=Object.assign({},{$root:{g0:t}})},a=!1,c=[];u._withStripped=!0},4951:function(n,e,t){"use strict";t.r(e);var r=t(4952),u=t.n(r);for(var a in r)["default"].indexOf(a)<0&&function(n){t.d(e,n,(function(){return r[n]}))}(a);e["default"]=u.a},4952:function(n,e,t){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var r={data:function(){return{bannerindex:0}},props:{params:{},data:{},isapplymendian:{default:0}},methods:{bannerchange:function(n){console.log(this.params);var e=this,t=n.detail.current;e.bannerindex=t}}};e.default=r},4953:function(n,e,t){"use strict";t.r(e);var r=t(4954),u=t.n(r);for(var a in r)["default"].indexOf(a)<0&&function(n){t.d(e,n,(function(){return r[n]}))}(a);e["default"]=u.a},4954:function(n,e,t){}}]);
+//# sourceMappingURL=../../../.sourcemap/mp-weixin/components/dp-menu/dp-menu.js.map
+;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
+    'components/dp-menu/dp-menu-create-component',
+    {
+        'components/dp-menu/dp-menu-create-component':(function(module, exports, __webpack_require__){
+            __webpack_require__('2')['createComponent'](__webpack_require__(4948))
+        })
+    },
+    [['components/dp-menu/dp-menu-create-component']]
+]);

@@ -1,0 +1,27 @@
+
+.container{display:flex;flex-direction:column}
+.container .title{display:flex;justify-content:center;width:100%;color:#555;font-size:52rpx;text-align:center;height:100rpx;line-height:100rpx;margin-top:70rpx;font-weight: bold;letter-spacing: 8rpx;}
+.container .content{
+	background-color: #fff;width: 90%;margin: 80rpx 5% 0 5%;border-radius: 20rpx;padding: 20rpx;max-height: 82vh;overflow: hidden;overflow-y: auto;
+}
+.container .inputdiv{display:flex;width:90%;margin:0 auto;margin-top:40rpx;margin-bottom:40rpx;position:relative;border:1px solid #f5f5f5;border-radius:20rpx;padding:0 20rpx;}
+.container .inputdiv input{background:#fff;width:100%;height:100rpx;line-height:100rpx;font-size:40rpx;padding: 0 10rpx;}
+.container .cardimg{width:50rpx;}
+.container .btn{ height: 88rpx;line-height: 88rpx;background: #FC4343;width:90%;margin:0 auto;border-radius:15rpx;margin-top:70rpx;color: #fff;font-size: 36rpx;}
+.container .f0{width:100%;margin-top:40rpx;height:60rpx;line-height:60rpx;color:#333;font-size:30rpx;display:flex;align-items:center;justify-content:center}
+.container .scanicon{width:80rpx;height:80rpx;position:absolute;top:20rpx;right:20rpx;z-index:9}
+.container .scanicon image{width:100%;height:100%}
+.logimg{width: 25rpx;margin-right: 5rpx;}
+.qd_guize{width:100%;margin:30rpx 0 20rpx 0;}
+.qd_guize .gztitle{width:100%;text-align:center;font-size:32rpx;color:#656565;font-weight:bold;height:100rpx;line-height:100rpx}
+.guize_txt{box-sizing: border-box;padding:0 30rpx;line-height:42rpx;}
+/* 隐藏滚动条，但内容仍然可以滚动 */
+.hidden-scrollbar {
+  overflow-y: scroll; /* 允许垂直滚动 */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer/Edge */
+}
+.hidden-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera等 */
+}
+

@@ -1,0 +1,11 @@
+(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["components/dp-coupon/dp-coupon"],{5025:function(n,t,e){"use strict";e.r(t);var r=e(5026),u=e(5028);for(var o in u)["default"].indexOf(o)<0&&function(n){e.d(t,n,(function(){return u[n]}))}(o);e(5030);var c,i=e(36),a=Object(i["default"])(u["default"],r["render"],r["staticRenderFns"],!1,null,null,null,!1,r["components"],c);a.options.__file="components/dp-coupon/dp-coupon.vue",t["default"]=a.exports},5026:function(n,t,e){"use strict";e.r(t);var r=e(5027);e.d(t,"render",(function(){return r["render"]})),e.d(t,"staticRenderFns",(function(){return r["staticRenderFns"]})),e.d(t,"recyclableRender",(function(){return r["recyclableRender"]})),e.d(t,"components",(function(){return r["components"]}))},5027:function(n,t,e){"use strict";var r;e.r(t),e.d(t,"render",(function(){return u})),e.d(t,"staticRenderFns",(function(){return c})),e.d(t,"recyclableRender",(function(){return o})),e.d(t,"components",(function(){return r}));var u=function(){var n=this,t=n.$createElement,e=(n._self._c,n.__map(n.data,(function(t,e){var r=n.__get_orig(t),u=1==t.type?n.t("优惠券"):null;return{$orig:r,m0:u}})));n.$mp.data=Object.assign({},{$root:{l0:e}})},o=!1,c=[];u._withStripped=!0},5028:function(n,t,e){"use strict";e.r(t);var r=e(5029),u=e.n(r);for(var o in r)["default"].indexOf(o)<0&&function(n){e.d(t,n,(function(){return r[n]}))}(o);t["default"]=u.a},5029:function(n,t,e){"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.default=void 0;var r={props:{params:{},data:{},textset:{}}};t.default=r},5030:function(n,t,e){"use strict";e.r(t);var r=e(5031),u=e.n(r);for(var o in r)["default"].indexOf(o)<0&&function(n){e.d(t,n,(function(){return r[n]}))}(o);t["default"]=u.a},5031:function(n,t,e){}}]);
+//# sourceMappingURL=../../../.sourcemap/mp-weixin/components/dp-coupon/dp-coupon.js.map
+;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
+    'components/dp-coupon/dp-coupon-create-component',
+    {
+        'components/dp-coupon/dp-coupon-create-component':(function(module, exports, __webpack_require__){
+            __webpack_require__('2')['createComponent'](__webpack_require__(5025))
+        })
+    },
+    [['components/dp-coupon/dp-coupon-create-component']]
+]);

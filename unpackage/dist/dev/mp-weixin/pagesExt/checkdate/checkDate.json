@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "选择日期",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "calendar": "/pagesZ/cycle/mobile-calendar-simple/Calendar"
+  }
+}

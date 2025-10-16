@@ -1,0 +1,1 @@
+var siteinfo = {"uniacid":"1","siteroot":"https://wj.qianaicm.cn"};module.exports = siteinfo;
