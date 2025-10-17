@@ -1,4 +1,5 @@
 <template>
+<<<<<<< HEAD
 <view :style="{position: 'relative',marginTop:params.margin_y*2.2 + 'rpx'}">
 	<!-- 此页面有两种风格样式选择，大部分内容需要修改两次，请注意 -->
 	<view v-if="params.style==1" :style="'background: linear-gradient(180deg, '+t('color1')+' 0%, rgba('+t('color1rgb')+',0) 100%);'">
@@ -540,6 +541,160 @@
 			 </view>
 		</view>
 	</view>
+=======
+    <view class="page">
+        <view class="header">
+            <view class="header-top">
+                <view class="header-top-left">
+                    <view class="header-top-left-avatar">
+                        <a class="ax-avatar ax-lg ax-round"   @tap="gotoLogin">
+                            <img  :src="data.userinfo.headimg" />
+                        </a>
+                    </view>
+                    <view class="header-top-left-info">
+                        <view class="header-top-left-info-name"  @tap="gotoLogin">
+                            {{data.userinfo.nickname}}
+                        </view>
+                        <view class="header-top-left-info-tag">
+                            <view class="header-top-left-info-tag-vip ax-radius">
+                                <img  :src="`${pre_url}/static/taobao/assets/钻石图片.png`"/>
+                                <span>{{data.userlevel.name}}</span>
+                            </view>
+                            <view class="header-top-left-info-tag-shop" @tap="goto" data-url="/pagesExt/my/follow">
+                                <img  :src="`${pre_url}/static/taobao/assets/dianpu.png`"/>
+                                <span>关注店铺</span>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="header-top-right">
+                    <a href="###">
+                        <view class="header-top-right-button">
+                            <view>
+                                <img  :src="`${pre_url}/static/taobao/assets/kefu.png`"/>
+                            </view>
+                            <view>
+                                专属客服
+                            </view>
+                        </view>
+                    </a>
+                    <a @tap="goto" data-url="/pagesB/address/address" >
+                        <view class="header-top-right-button">
+                            <view>
+                                <img  :src="`${pre_url}/static/taobao/assets/dizhi.png`"/>
+                            </view>
+                            <view>
+                                地址
+                            </view>
+                        </view>
+                    </a>
+                    <a v-if="params.seticonshow!=='0' && data.userinfo.id" @tap="goto" data-url="/pagesExt/my/set" >
+                        <view class="header-top-right-button">
+                            <view>
+                                <img  :src="`${pre_url}/static/taobao/assets/shezhi.png`"/>
+                            </view>
+                            <view>
+                                设置
+                            </view>
+                        </view>
+                    </a>
+                </view>
+            </view>
+            <view class="header-box ax-radius-xs">
+                <view class="header-box-top">
+                    <view class="header-box-top-balance">
+                        <span>余额</span>
+                        <span class="header-box-top-balance-number"><i
+                                style="letter-spacing: -0.3rem;">￥</i>{{data.userinfo.money}}</span>
+                    </view>
+                    <a  data-url='/pagesExt/money/recharge' @tap='goto'>
+                        <view class="header-box-top-button">
+                            <span>立即提现</span>
+                            <i class="ax-iconfont">ax-icon-right-t</i>
+                        </view>
+                    </a>
+                    <view class="header-box-top-card ax-radius-xs">
+                        <navigator url="/pages/my/levelinfo">
+                            <view class="header-box-top-card-content header-box-top-card-content1">
+                                <view class="header-box-top-card-content-left">
+                                    <view class="header-box-top-card-content-left-title">
+                                        个人中心
+                                    </view>
+                                    <view class="header-box-top-card-content-left-info ax-color-ignore">
+                                        购物立享<span class="ax-color-question">折上折</span>
+                                        <i class="ax-iconfont">ax-icon-right-t</i>
+                                    </view>
+                                </view>
+                                <view class="header-box-top-card-conten-img"></view>
+                            </view>
+                        </navigator>
+                        <navigator url="">
+                            <view class="header-box-top-card-content">
+                                <view class="header-box-top-card-content-left">
+                                    <view class="header-box-top-card-content-left-title">
+                                        会员VIP
+                                    </view>
+                                    <view class="header-box-top-card-content-left-info ax-color-ignore">
+                                        每日<span class="ax-color-error">活动</span>
+                                        <i class="ax-iconfont">ax-icon-right-t</i>
+                                    </view>
+                                </view>
+                                <view class="header-box-top-card-conten-img">
+                                    <img  :src="`${pre_url}/static/taobao/assets/gift.png`"/>
+                                </view>
+                            </view>
+                        </navigator>
+                    </view>
+                </view>
+                <view class="header-box-middle">
+                    <view class="header-box-middle-item">
+                        <view class="header-box-middle-item-title">
+                            今日收入
+                        </view>
+                        <view class="header-box-middle-item-number">
+                            ￥{{commYMD.upd}}
+                        </view>
+                    </view>
+                    <view class="header-box-middle-item">
+                        <view class="header-box-middle-item-title">
+                            昨日收入
+                        </view>
+                        <view class="header-box-middle-item-number">
+                            ￥{{commYMD.upy}}
+                        </view>
+                    </view>
+                    <view class="header-box-middle-item">
+                        <view class="header-box-middle-item-title">
+                            上月收入
+                        </view>
+                        <view class="header-box-middle-item-number">
+                            ￥{{commYMD.upm}}
+                        </view>
+                    </view>
+                    <view class="header-box-middle-item">
+                        <view class="header-box-middle-item-title">
+                            年度收入
+                        </view>
+                        <view class="header-box-middle-item-number">
+                            ￥{{commYMD.upymd}}
+                        </view>
+                    </view>
+                </view>
+                <view class="header-box-bottom ax-radius-xs" v-if="data.userinfo.couponcount">
+                    <view class="header-box-bottom-left">
+                        <img  :src="`${pre_url}/static/taobao/assets/红包.png`"/>
+                        <b class="ax-color-warning">{{coupon.money}}元</b>
+                        <span>优惠券待使用，{{coupon.time}}失效</span>
+                    </view>
+                    <view class="header-box-bottom-right">
+                        <a data-url='/pagesExt/coupon/mycoupon' @tap='goto'>
+                            <span class="ax-btn ax-sm">去使用</span>
+                        </a>
+                    </view>
+                </view>
+            </view>
+        </view>
+>>>>>>> 05650dc84232fa26a74ecd324547608d4bcb4ca6
 
 	<view class="task_list" :style="{'margin':(params.padding_y*2.2)+'rpx '+(params.padding_x*2.2)+'rpx;'+ (params.padding_y == 0 || params.padding_y > 10 ? 'margin-top:20rpx':'')}" v-if="platform=='wx' && data.sysset.task_banner" @click="totaskbanner">
 		<view class="item" @tap="goto" data-url="moneylog">
@@ -828,6 +983,7 @@
 		}
 	}
 </script>
+<<<<<<< HEAD
 <style>
 .dp-userinfo{position:relative;overflow: hidden;}
 .dp-userinfo .banner{width:100%;margin-top:120rpx;border-radius:16rpx;background:#fff;padding:0 20rpx 10rpx;color:#333;position:relative;}
@@ -926,4 +1082,17 @@
 .task_list .data-num-view .top-num-text{color: #fff;font-size: 30rpx;font-weight: 500;}
 .task_list .data-num-view .bot-num-text{color: #ecdd36;font-size: 24rpx;}
 .task_list .jiantou-icon{width: 45rpx; height: 45rpx;}
+=======
+<style scoped>
+@import "https://wj.qianaicm.cn/static/taobao/css/my.css";
+@import "https://wj.qianaicm.cn/static/taobao/css/default.css";
+@import "https://wj.qianaicm.cn/static/taobao/css/common.css";
+@import "https://wj.qianaicm.cn/static/taobao/css/ax.css";
+.header-box-top-button span {
+	font-size: 1rem;
+}
+.header-box-middle-item-number {
+    font-size: 1.8rem;
+}
+>>>>>>> 05650dc84232fa26a74ecd324547608d4bcb4ca6
 </style>
