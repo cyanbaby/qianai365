@@ -125,6 +125,9 @@
 		<block v-if="setData.temp=='userinfo'">
 			<dp-userinfo :params="setData.params" :data="setData.data" :content="setData.content"></dp-userinfo> 
 		</block>
+		<block v-if="setData.temp=='userinfonew'">
+			<dp-userinfonew :params="setData.params" :data="setData.data" :content="setData.content"></dp-userinfonew> 
+		</block>
 		<block v-if="setData.temp=='wxad'">
 			<dp-wxad :params="setData.params" :data="setData.data"></dp-wxad> 
 		</block>

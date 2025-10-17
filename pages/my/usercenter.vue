@@ -96,6 +96,7 @@ export default {
 			}
 			that.loading = true;
 			app.get('ApiMy/usercenter',{id: id},function (data){
+				console.log(data,"data....")
 				that.loading = false;
 			  var pagecontent = data.pagecontent;
 				that.pageinfo = data.pageinfo;
