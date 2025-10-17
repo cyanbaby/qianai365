@@ -71,7 +71,7 @@
                         </view>
                     </a>
                     <view class="header-box-top-card ax-radius-xs">
-                        <a href="###">
+                        <navigator url="/pages/my/levelinfo">
                             <view class="header-box-top-card-content header-box-top-card-content1">
                                 <view class="header-box-top-card-content-left">
                                     <view class="header-box-top-card-content-left-title">
@@ -84,8 +84,8 @@
                                 </view>
                                 <view class="header-box-top-card-conten-img"></view>
                             </view>
-                        </a>
-                        <a href="###">
+                        </navigator>
+                        <navigator url="">
                             <view class="header-box-top-card-content">
                                 <view class="header-box-top-card-content-left">
                                     <view class="header-box-top-card-content-left-title">
@@ -100,7 +100,7 @@
                                     <img  :src="`${pre_url}/static/taobao/assets/gift.png`"/>
                                 </view>
                             </view>
-                        </a>
+                        </navigator>
                     </view>
                 </view>
                 <view class="header-box-middle">
@@ -621,9 +621,15 @@
 		}
 	}
 </script>
-<style>
+<style scoped>
 @import "https://wj.qianaicm.cn/static/taobao/css/my.css";
 @import "https://wj.qianaicm.cn/static/taobao/css/default.css";
 @import "https://wj.qianaicm.cn/static/taobao/css/common.css";
 @import "https://wj.qianaicm.cn/static/taobao/css/ax.css";
+.header-box-top-button span {
+	font-size: 1rem;
+}
+.header-box-middle-item-number {
+    font-size: 1.8rem;
+}
 </style>

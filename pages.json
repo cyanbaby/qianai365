@@ -24,7 +24,7 @@
 
 		//移入pagesExt
 		{"path": "pages/my/usercenter","style": {"enablePullDownRefresh": true}},//2.4.6 不可移除
-		// {"path": "pages/my/levelinfo","style": {"navigationBarTitleText": "等级说明","enablePullDownRefresh": true}},//2.4.5
+		{"path": "pages/my/levelinfo","style": {"navigationBarTitleText": "等级说明","enablePullDownRefresh": true}},//2.4.5
 		// {"path": "pages/my/levelup","style": {"enablePullDownRefresh": false}},//2.4.5
 		// {"path": "pages/my/scorelog","style": {"enablePullDownRefresh": true}},//2.4.5
 		// {"path": "pages/my/favorite","style": {"navigationBarTitleText": "我的收藏","enablePullDownRefresh": true}},//2.4.5
