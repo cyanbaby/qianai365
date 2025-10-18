@@ -1767,6 +1767,8 @@
 	}
 	
 	.index-content {
+		font-family: '黑体';
+		
 		&-header {
 			background: #fffdfd;
 			
@@ -1842,7 +1844,7 @@
 					}
 					
 					&-text {
-						font-size: 10px;
+						font-size: 12px;
 						display: inline-block;
 						padding: 0 6px;
 						line-height: 20px;
@@ -1880,7 +1882,7 @@
 		
 		&-banner {
 			background-color: #eeedf3;
-			padding-bottom: 10px;
+			padding-bottom: 5px;
 			
 			&-img {
 				width: calc(100% - 20px);
@@ -1903,6 +1905,9 @@
 						.u-tabs__wrapper__nav__item__text {
 							color: #e42c27 !important;
 						}
+					}
+					.u-tabs__wrapper__nav__line {
+						bottom: 5px !important;
 					}
 				}
 			}
