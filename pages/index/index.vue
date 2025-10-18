@@ -1767,7 +1767,6 @@
 	}
 	
 	.index-content {
-		font-family: '黑体';
 		
 		&-header {
 			background: #fffdfd;
@@ -1849,6 +1848,7 @@
 						padding: 0 6px;
 						line-height: 20px;
 						border-radius: 10px;
+						font-family: '黑体';
 					}
 					
 					&.active {
