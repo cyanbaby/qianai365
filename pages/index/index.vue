@@ -1776,7 +1776,7 @@
 				left: 0;
 				top: 0;
 				right: 0;
-				background-image: linear-gradient(to bottom, rgba(180, 0, 0, 1), rgba(180, 0, 0, 0));
+				background-image: linear-gradient(to bottom, #b50100, #e40d10, #fffdfd);
 				height: 110px;
 				z-index: 0;
 			}
@@ -1919,6 +1919,7 @@
 				&-name {
 					font-size: 16px;
 					font-weight: bold;
+					font-family: '黑体';
 				}
 				
 				&-icon {
@@ -1963,6 +1964,7 @@
 					&-title {
 						font-size: 18px;
 						color: #f9f6f7;
+						font-family: '黑体';
 						margin-left: 15px;
 						position: relative;
 						
@@ -1970,7 +1972,7 @@
 							content: ' ';
 							position: absolute;
 							left: -10px;
-							top: 7px;
+							top: 5px;
 							height: 16px;
 							width: 1px;
 							background-color: #f9f6f7;
@@ -2019,10 +2021,11 @@
 						line-height: 16px;
 						padding: 0 2px;
 						white-space: nowrap;
+						font-family: '黑体';
 					}
 					
 					&-name {
-						font-size: 14px;
+						font-size: 12px;
 					}
 				}
 			}
