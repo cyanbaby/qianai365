@@ -1,4 +1,4 @@
-view{box-sizing: border-box;overflow:visible}
+/* view{box-sizing: border-box;overflow:visible} */
 text{box-sizing: border-box;}
 input{box-sizing: border-box;}
 image{box-sizing: border-box;}
@@ -9,6 +9,9 @@ textarea{box-sizing: border-box;}
 video{box-sizing: border-box;}
 scroll-view{box-sizing: border-box;}
 page{font-size:28rpx;background:#f6f6f6}
+page {font-size: 2.5vw !important;}
+view, uni-view {box-sizing: content-box;}
+uni-page-body {font-size: inherit !important;}
 button {padding-left: 0;padding-right: 0;background-color: transparent;font-size: 28rpx;border:0;border-radius: 0;overflow: visible;}
 button::after {border: none;}
 .button-view {text-align: left;font-size: 28rpx;line-height: 1.4;}

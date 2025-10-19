@@ -1,10 +1,1012 @@
-(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["components/buydialog-pifa/buydialog-pifa"],{4868:function(t,i,e){"use strict";e.r(i);var r=e(4869),s=e(4871);for(var o in s)["default"].indexOf(o)<0&&function(t){e.d(i,t,(function(){return s[t]}))}(o);e(4873);var n,u=e(36),a=Object(u["default"])(s["default"],r["render"],r["staticRenderFns"],!1,null,"03d40ee4",null,!1,r["components"],n);a.options.__file="components/buydialog-pifa/buydialog-pifa.vue",i["default"]=a.exports},4869:function(t,i,e){"use strict";e.r(i);var r=e(4870);e.d(i,"render",(function(){return r["render"]})),e.d(i,"staticRenderFns",(function(){return r["staticRenderFns"]})),e.d(i,"recyclableRender",(function(){return r["recyclableRender"]})),e.d(i,"components",(function(){return r["components"]}))},4870:function(t,i,e){"use strict";var r;e.r(i),e.d(i,"render",(function(){return s})),e.d(i,"staticRenderFns",(function(){return n})),e.d(i,"recyclableRender",(function(){return o})),e.d(i,"components",(function(){return r}));try{r={loading:function(){return e.e("components/loading/loading").then(e.bind(null,4646))}}}catch(u){if(-1===u.message.indexOf("Cannot find module")||-1===u.message.indexOf(".vue"))throw u;console.error(u.message),console.error("1. 排查组件名称拼写是否正确"),console.error("2. 排查组件是否符合 easycom 规范，文档：https://uniapp.dcloud.net.cn/collocation/pages?id=easycom"),console.error("3. 若组件不符合 easycom 规范，需手动引入，并在 components 中注册该组件")}var s=function(){var t=this,i=t.$createElement,e=(t._self._c,t.isload?t.isEmpty(t.guigedata[0]):null),r=t.isload?t.t("color1rgb"):null,s=t.isload?t.t("color1"):null,o=(t.isload,null),n=(t.isload,null),u=(t.isload,null),a=(t.isload,null),l=(t.isload,null),g=(t.isload,null),c=(t.isload,null),d=(t.isload,null),p=(t.isload,null),h=(t.isload,null),m=(t.isload,null),f=(t.isload,null),_=(t.isload,null),y=t.isload&&"请先登录"!=t.nowguige.sell_price?t.__map(t.jietidiscountArr,(function(i,e){var r=t.__get_orig(i),s=(i.ratio*t.nowguige.sell_price*.01).toFixed(2);return{$orig:r,g0:s}})):null,w=t.isload?t.isEmpty(t.guigedata[1]):null,v=t.isload&&"请先登录"!=t.nowguige.sell_price?t.t("color1"):null,k=t.isload&&"请先登录"==t.nowguige.sell_price?t.t("color1"):null,j=t.isload&&!(t.nowguige.stock<=0&&!t.product.yuding_stock||t.product.yuding_stock&&t.nowguige.stock<=0&&t.product.yuding_stock<=0)&&0==t.btntype&&t.canaddcart?t.t("color2"):null,b=t.isload&&!(t.nowguige.stock<=0&&!t.product.yuding_stock||t.product.yuding_stock&&t.nowguige.stock<=0&&t.product.yuding_stock<=0)&&0==t.btntype?t.t("color1"):null,A=t.isload&&!(t.nowguige.stock<=0&&!t.product.yuding_stock||t.product.yuding_stock&&t.nowguige.stock<=0&&t.product.yuding_stock<=0)&&1==t.btntype?t.t("color2"):null,O=t.isload&&!(t.nowguige.stock<=0&&!t.product.yuding_stock||t.product.yuding_stock&&t.nowguige.stock<=0&&t.product.yuding_stock<=0)&&2==t.btntype?t.t("color1"):null;t.$mp.data=Object.assign({},{$root:{m0:e,m1:r,m2:s,m3:o,m4:n,m5:u,m6:a,m7:l,m8:g,m9:c,m10:d,m11:p,m12:h,m13:m,m14:f,m15:_,l0:y,m16:w,m17:v,m18:k,m19:j,m20:b,m21:A,m22:O}})},o=!1,n=[];s._withStripped=!0},4871:function(t,i,e){"use strict";e.r(i);var r=e(4872),s=e.n(r);for(var o in r)["default"].indexOf(o)<0&&function(t){e.d(i,t,(function(){return r[t]}))}(o);i["default"]=s.a},4872:function(t,i,e){"use strict";(function(t){Object.defineProperty(i,"__esModule",{value:!0}),i.default=void 0;var e=getApp(),r={data:function(){return{ks:"",product:{},guigelist:{},guigedata:{},ggselected:{},nowguige:{},jialiaodata:[],jlprice:0,jltitle:"",gwcnum:0,isload:!1,loading:!1,canaddcart:!0,shopset:{},glassrecord:{},showglass:!1,totalprice:0,jlselected:[],hasglassrecord:0,grid:0,jietidiscountArr:[],total_quantity:1,total_price:"",jietiDiscountType:"",pre_url:e.globalData.pre_url}},props:{btntype:{default:0},menuindex:{default:-1},controller:{default:"ApiShop"},needaddcart:{default:!0},proid:{},poshopid:{default:0}},mounted:function(){var i=this;t.$on("getglassrecord",(function(t){i.getglassrecord()})),i.getdata()},beforeDestroy:function(){t.$off("getglassrecord")},methods:{ProductQuantity:function(){var t=this,i=Object.values(this.guigelist).filter((function(t){return t.num>0}));if(i.length){var e=i.reduce((function(t,i){return t+i.num}),0);t.total_quantity=e;var r=[];i.forEach((function(i,s){t.jietidiscountArr.length?t.jietidiscountArr.forEach((function(o,n){(t.jietiDiscountType?i.num:e)>=o.start_num?r[s]=i.num*i.sell_price*o.ratio*.01:(t.jietiDiscountType?i.num:e)<t.jietidiscountArr[0].start_num&&(r[s]=i.num*i.sell_price)})):r[s]=i.num*i.sell_price})),t.total_price=r.reduce((function(t,i){return t+i})).toFixed(2)}else t.total_quantity=0,t.total_price=0},getdata:function(){var t=this;t.loading=!0,e.post(this.controller+"/getproductdetail",{id:t.proid},(function(i){if(t.loading=!1,1==i.status){t.product=i.product,t.product.jieti_discount_data?t.jietidiscountArr=JSON.parse(t.product.jieti_discount_data):t.jietidiscountArr=[],t.jietiDiscountType=t.product.jieti_discount_type,t.shopset=i.shopset,t.product.limit_start||(t.product.limit_start=1),t.guigelist=i.guigelist,Object.values(t.guigelist).map((function(t){return t.num=0})),t.guigedata=i.guigedata,t.guigedata[1].items.map((function(t){return t.num=0}));for(var r=i.guigedata,s=[],o=0;o<r.length;o++)s.push(0);t.ks=s.join(","),t.nowguige=t.guigelist[t.ks],t.ProductQuantity(),t.ggselected=s,t.nowguige.limit_start>0?t.gwcnum=t.nowguige.limit_start:t.gwcnum=t.product.limit_start,t.isload=!0,3!=t.product.freighttype&&4!=t.product.freighttype||(t.canaddcart=!1),1==t.product.product_type&&(t.showglass=!0,t.getglassrecord()),"ApiRestaurantShop"!=t.controller&&"ApiRestaurantTakeaway"!=t.controller||(t.jialiaodata=i.jialiaodata,t.totalprice=t.nowguige.sell_price)}else e.alert(i.msg)}))},buydialogChange:function(){this.$emit("buydialogChange")},getglassrecord:function(t){var i=this,r=e.getCache("_glass_record_id");!0===i.showglass&&(!i.glassrecord||i.glassrecord&&i.glassrecord.id!=r)&&e.post("ApiGlass/myrecord",{pagenum:1,listrow:1,id:r},(function(t){var e=t.data;if(e.length>0&&(i.hasglassrecord=1,r>0))for(var s in i.grid=r,e)e[s].id==r&&(i.glassrecord=e[s])}))},showLinkChange:function(){this.$emit("showLinkChange")},ggchange:function(t){var i=this,e=t.currentTarget.dataset.idx,r=t.currentTarget.dataset.itemk,s=this.ggselected;s[r]=e;var o=s.join(",");this.ggselected=s,this.ks=o;var n=Object.keys(this.guigelist).filter((function(t){return t.split(",")[0]==e}));n.forEach((function(t,e){i.guigelist[t].ks.split(",")[1]==i.guigedata[1].items[e].k&&(i.guigedata[1].items[e].num=i.guigelist[t].num)})),this.nowguige=this.guigelist[this.ks],this.nowguige.pic=this.guigedata[0].items[e].ggpic_wholesale,this.nowguige.limit_start>0&&this.gwcnum<this.nowguige.limit_start&&(this.gwcnum=this.nowguige.limit_start)},tobuy:function(t){var i=this,r=this,s=r.ks,o=r.product.id,n=(r.guigelist[s].id,r.guigelist[s].stock,r.gwcnum,Object.values(r.guigelist).filter((function(t){return t.num>0})));if(!n.length)return e.error("数量不能为0");var u=n.reduce((function(t,i){return t+i.num}),0);if(0==this.jietiDiscountType){if(this.nowguige.limit_start>0){if(u<=this.nowguige.limit_start-1&&0!=u)return void(this.nowguige.limit_start>1&&e.error("该规格"+this.nowguige.limit_start+"件起售"))}else if(u<=this.product.limit_start-1&&0!=u&&this.product.limit_start>1)return e.error("该商品"+this.product.limit_start+"件起售")}else if(this.product.limit_start>0){var a=n.filter((function(t){return t.num<i.product.limit_start}));if(a.length)return e.error("该商品每种规格"+this.product.limit_start+"件起售")}for(var l=[],g=0;g<n.length;g++)l.push(o+","+n[g].id+","+n[g].num);if(this.$emit("buydialogChange"),"ApiShop"==this.controller){var c="/pagesZ/shop/buy?prodata="+l.join("-");r.poshopid&&r.poshopid>0&&(c+="&poshopid="+r.poshopid),e.goto(c)}else"ApiSeckill"==this.controller?e.goto("/activity/seckill/buy?prodata="+prodata):"ApiSeckill2"==this.controller?e.goto("/activity/seckill2/buy?prodata="+prodata):"ApiRestaurantTakeaway"==this.controller?e.goto("/restaurant/takeaway/buy?prodata="+prodata):"ApiRestaurantShop"==this.controller&&e.goto("/restaurant/shop/buy?prodata="+prodata)},addcart:function(){var t=this,i=this,r=i.ks,s=i.gwcnum,o=i.product.id,n=i.guigelist[r].id,u=(i.guigelist[r].stock,0);i.showglass&&(u=i.grid);var a=Object.values(i.guigelist).filter((function(t){return t.num>0}));if(!a.length)return e.error("数量不能为0");var l=a.reduce((function(t,i){return t+i.num}),0);if(0==this.jietiDiscountType){if(this.nowguige.limit_start>0){if(l<=this.nowguige.limit_start-1&&0!=l)return void(this.nowguige.limit_start>1&&e.error("该规格"+this.nowguige.limit_start+"件起售"))}else if(l<=this.product.limit_start-1&&0!=l&&this.product.limit_start>1)return e.error("该商品"+this.product.limit_start+"件起售")}else if(this.product.limit_start>0){var g=a.filter((function(i){return i.num<t.product.limit_start}));if(g.length)return e.error("该商品每种规格"+this.product.limit_start+"件起售")}for(var c=[],d=0;d<a.length;d++)c.push(o+","+a[d].id+","+a[d].num);this.needaddcart?e.post(this.controller+"/addcartmore",{prodata:c.join("-"),glass_record_id:u},(function(t){1==t.status?(e.success("添加成功"),i.$emit("addcart",{proid:o,ggid:n,num:s,jlprice:i.jlprice,jltitle:i.jltitle}),i.$emit("buydialogChange")):e.error(t.msg)})):(i.$emit("addcart",{proid:o,ggid:n,num:s,jlprice:i.jlprice,jltitle:i.jltitle}),i.$emit("buydialogChange"))},gwcplus:function(t,i){var r=t.num+1,s=this.ggselected;s[1]=t.k;var o=s.join(",");if(this.ggselected=s,this.ks=o,r>this.guigelist[o].stock)return e.error("库存不足"),1;if(this.product.perlimitdan>0&&r>this.product.perlimitdan)return e.error("每单限购"+this.product.perlimitdan+"件"),1;this.guigelist[o].num=r;var n=this.guigedata[1].items;this.guigedata[1].items=[],n[i].num=r,this.guigedata[1].items=n,this.ProductQuantity()},gwcminus:function(t,i){if(t.num){var r=t.num-1,s=this.ggselected;s[1]=t.k;var o=s.join(",");if(this.ggselected=s,this.ks=o,this.nowguige=this.guigelist[this.ks],1==this.jietiDiscountType)if(this.nowguige.limit_start>0){if(r<=this.nowguige.limit_start-1&&0!=r)return void(this.nowguige.limit_start>1&&e.error("该规格"+this.nowguige.limit_start+"件起售"))}else if(r<=this.product.limit_start-1&&0!=r)return void(this.product.limit_start>1&&e.error("该商品"+this.product.limit_start+"件起售"));this.guigelist[o].num=r;var n=this.guigedata[1].items;this.guigedata[1].items=[],n[i].num=r,this.guigedata[1].items=n,this.ProductQuantity()}},gwcinput:function(t,i,r){var s=this.ggselected;s[1]=i.k;var o=s.join(",");this.ggselected=s,this.ks=o,this.nowguige=this.guigelist[this.ks];var n=parseInt(t.detail.value);if(n>this.guigelist[o].stock){this.guigelist[o].stock>0?this.guigelist[o].num=this.guigelist[o].stock:this.guigelist[o].num=0;var u=this.guigedata[1].items;return this.guigedata[1].items=[],u[r].num=0,this.guigedata[1].items=u,this.guigelist[o].stock>0?this.guigelist[o].stock:0}1==this.jietiDiscountType&&(this.nowguige.limit_start>0?n<=this.nowguige.limit_start-1&&(this.nowguige.limit_start>1&&e.error("该规格"+this.nowguige.limit_start+"件起售"),n=0):n<=this.product.limit_start-1&&(this.product.limit_start>1&&e.error("该商品"+this.product.limit_start+"件起售"),n=0)),this.product.perlimitdan>0&&n>this.product.perlimitdan&&(e.error("每单限购"+this.product.perlimitdan+"件"),n=this.product.perlimitdan),this.guigelist[o].num=n;var a=this.guigedata[1].items;this.guigedata[1].items=[],a[r].num=n,this.guigedata[1].items=a,this.ProductQuantity()}}};i.default=r}).call(this,e(2)["default"])},4873:function(t,i,e){"use strict";e.r(i);var r=e(4874),s=e.n(r);for(var o in r)["default"].indexOf(o)<0&&function(t){e.d(i,t,(function(){return r[t]}))}(o);i["default"]=s.a},4874:function(t,i,e){}}]);
+(global["webpackJsonp"] = global["webpackJsonp"] || []).push([["components/buydialog-pifa/buydialog-pifa"],{
+
+/***/ 4884:
+/*!********************************************************************!*\
+  !*** D:/李爽/qianai365/components/buydialog-pifa/buydialog-pifa.vue ***!
+  \********************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _buydialog_pifa_vue_vue_type_template_id_03d40ee4_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./buydialog-pifa.vue?vue&type=template&id=03d40ee4&scoped=true& */ 4885);
+/* harmony import */ var _buydialog_pifa_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./buydialog-pifa.vue?vue&type=script&lang=js& */ 4887);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _buydialog_pifa_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _buydialog_pifa_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+/* harmony import */ var _buydialog_pifa_vue_vue_type_style_index_0_id_03d40ee4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./buydialog-pifa.vue?vue&type=style&index=0&id=03d40ee4&scoped=true&lang=css& */ 4889);
+/* harmony import */ var _E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/runtime/componentNormalizer.js */ 36);
+
+var renderjs
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _buydialog_pifa_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _buydialog_pifa_vue_vue_type_template_id_03d40ee4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _buydialog_pifa_vue_vue_type_template_id_03d40ee4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "03d40ee4",
+  null,
+  false,
+  _buydialog_pifa_vue_vue_type_template_id_03d40ee4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["components"],
+  renderjs
+)
+
+component.options.__file = "components/buydialog-pifa/buydialog-pifa.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ 4885:
+/*!***************************************************************************************************************!*\
+  !*** D:/李爽/qianai365/components/buydialog-pifa/buydialog-pifa.vue?vue&type=template&id=03d40ee4&scoped=true& ***!
+  \***************************************************************************************************************/
+/*! exports provided: render, staticRenderFns, recyclableRender, components */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_buydialog_pifa_vue_vue_type_template_id_03d40ee4_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--17-0!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-uni-app-loader/page-meta.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./buydialog-pifa.vue?vue&type=template&id=03d40ee4&scoped=true& */ 4886);
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_buydialog_pifa_vue_vue_type_template_id_03d40ee4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_buydialog_pifa_vue_vue_type_template_id_03d40ee4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return _E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_buydialog_pifa_vue_vue_type_template_id_03d40ee4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["recyclableRender"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "components", function() { return _E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_buydialog_pifa_vue_vue_type_template_id_03d40ee4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["components"]; });
+
+
+
+/***/ }),
+
+/***/ 4886:
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--17-0!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-uni-app-loader/page-meta.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/李爽/qianai365/components/buydialog-pifa/buydialog-pifa.vue?vue&type=template&id=03d40ee4&scoped=true& ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns, recyclableRender, components */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return recyclableRender; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "components", function() { return components; });
+var components
+try {
+  components = {
+    loading: function () {
+      return __webpack_require__.e(/*! import() | components/loading/loading */ "components/loading/loading").then(__webpack_require__.bind(null, /*! @/components/loading/loading.vue */ 4662))
+    },
+  }
+} catch (e) {
+  if (
+    e.message.indexOf("Cannot find module") !== -1 &&
+    e.message.indexOf(".vue") !== -1
+  ) {
+    console.error(e.message)
+    console.error("1. 排查组件名称拼写是否正确")
+    console.error(
+      "2. 排查组件是否符合 easycom 规范，文档：https://uniapp.dcloud.net.cn/collocation/pages?id=easycom"
+    )
+    console.error(
+      "3. 若组件不符合 easycom 规范，需手动引入，并在 components 中注册该组件"
+    )
+  } else {
+    throw e
+  }
+}
+var render = function () {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  var m0 = _vm.isload ? _vm.isEmpty(_vm.guigedata[0]) : null
+  var m1 = _vm.isload ? _vm.t("color1rgb") : null
+  var m2 = _vm.isload ? _vm.t("color1") : null
+  var m3 =
+    _vm.isload &&
+    false &&
+    ((_vm.shopset &&
+      (_vm.shopset.price_show_type == "0" || !_vm.shopset.price_show_type)) ||
+      !_vm.shopset) &&
+    (_vm.product.price_type != 1 || _vm.nowguige.sell_price > 0)
+      ? _vm.t("color1")
+      : null
+  var m4 =
+    _vm.isload &&
+    false &&
+    ((_vm.shopset &&
+      (_vm.shopset.price_show_type == "0" || !_vm.shopset.price_show_type)) ||
+      !_vm.shopset) &&
+    (_vm.product.price_type != 1 || _vm.nowguige.sell_price > 0)
+      ? Number(_vm.nowguige.market_price)
+      : null
+  var m5 =
+    _vm.isload &&
+    false &&
+    ((_vm.shopset &&
+      (_vm.shopset.price_show_type == "0" || !_vm.shopset.price_show_type)) ||
+      !_vm.shopset) &&
+    (_vm.product.price_type != 1 || _vm.nowguige.sell_price > 0)
+      ? Number(_vm.nowguige.sell_price)
+      : null
+  var m6 =
+    _vm.isload &&
+    false &&
+    _vm.shopset &&
+    (_vm.shopset.price_show_type == "1" ||
+      _vm.shopset.price_show_type == "2") &&
+    _vm.product.is_vip == "0" &&
+    (_vm.product.price_type != 1 || _vm.nowguige.sell_price > 0)
+      ? _vm.t("color1")
+      : null
+  var m7 =
+    _vm.isload &&
+    false &&
+    _vm.shopset &&
+    (_vm.shopset.price_show_type == "1" ||
+      _vm.shopset.price_show_type == "2") &&
+    _vm.product.is_vip == "0" &&
+    (_vm.product.price_type != 1 || _vm.nowguige.sell_price > 0)
+      ? Number(_vm.nowguige.market_price)
+      : null
+  var m8 =
+    _vm.isload &&
+    false &&
+    _vm.shopset &&
+    (_vm.shopset.price_show_type == "1" ||
+      _vm.shopset.price_show_type == "2") &&
+    _vm.product.is_vip == "0" &&
+    (_vm.product.price_type != 1 || _vm.nowguige.sell_price > 0)
+      ? Number(_vm.nowguige.sell_price)
+      : null
+  var m9 =
+    _vm.isload &&
+    false &&
+    _vm.shopset &&
+    (_vm.shopset.price_show_type == "1" ||
+      _vm.shopset.price_show_type == "2") &&
+    _vm.product.is_vip == "0" &&
+    _vm.shopset.price_show_type == "2" &&
+    _vm.product.lvprice == 1
+      ? _vm.t("color1")
+      : null
+  var m10 =
+    _vm.isload &&
+    false &&
+    _vm.shopset &&
+    (_vm.shopset.price_show_type == "1" ||
+      _vm.shopset.price_show_type == "2") &&
+    _vm.product.is_vip == "0" &&
+    _vm.shopset.price_show_type == "2" &&
+    _vm.product.lvprice == 1
+      ? _vm.t("color1")
+      : null
+  var m11 =
+    _vm.isload &&
+    false &&
+    _vm.shopset &&
+    (_vm.shopset.price_show_type == "1" ||
+      _vm.shopset.price_show_type == "2") &&
+    _vm.product.is_vip == "0" &&
+    _vm.shopset.price_show_type == "2" &&
+    _vm.product.lvprice == 1
+      ? _vm.t("color1")
+      : null
+  var m12 =
+    _vm.isload &&
+    false &&
+    _vm.shopset &&
+    (_vm.shopset.price_show_type == "1" ||
+      _vm.shopset.price_show_type == "2") &&
+    _vm.product.is_vip == "1"
+      ? _vm.t("color1")
+      : null
+  var m13 =
+    _vm.isload &&
+    false &&
+    _vm.shopset &&
+    (_vm.shopset.price_show_type == "1" ||
+      _vm.shopset.price_show_type == "2") &&
+    _vm.product.is_vip == "1"
+      ? _vm.t("color1")
+      : null
+  var m14 =
+    _vm.isload &&
+    false &&
+    _vm.shopset &&
+    (_vm.shopset.price_show_type == "1" ||
+      _vm.shopset.price_show_type == "2") &&
+    _vm.product.is_vip == "1"
+      ? _vm.t("color1")
+      : null
+  var m15 =
+    _vm.isload &&
+    false &&
+    _vm.shopset &&
+    (_vm.shopset.price_show_type == "1" ||
+      _vm.shopset.price_show_type == "2") &&
+    _vm.product.is_vip == "1" &&
+    (_vm.product.price_type != 1 || _vm.nowguige.sell_price > 0)
+      ? _vm.t("color1")
+      : null
+  var l0 =
+    _vm.isload && _vm.nowguige.sell_price != "请先登录"
+      ? _vm.__map(_vm.jietidiscountArr, function (item, index) {
+          var $orig = _vm.__get_orig(item)
+          var g0 = (item.ratio * _vm.nowguige.sell_price * 0.01).toFixed(2)
+          return {
+            $orig: $orig,
+            g0: g0,
+          }
+        })
+      : null
+  var m16 = _vm.isload ? _vm.isEmpty(_vm.guigedata[1]) : null
+  var m17 =
+    _vm.isload && _vm.nowguige.sell_price != "请先登录" ? _vm.t("color1") : null
+  var m18 =
+    _vm.isload && !(_vm.nowguige.sell_price != "请先登录")
+      ? _vm.t("color1")
+      : null
+  var m19 =
+    _vm.isload &&
+    !(
+      (_vm.nowguige.stock <= 0 && !_vm.product.yuding_stock) ||
+      (_vm.product.yuding_stock &&
+        _vm.nowguige.stock <= 0 &&
+        _vm.product.yuding_stock <= 0)
+    ) &&
+    _vm.btntype == 0 &&
+    _vm.canaddcart
+      ? _vm.t("color2")
+      : null
+  var m20 =
+    _vm.isload &&
+    !(
+      (_vm.nowguige.stock <= 0 && !_vm.product.yuding_stock) ||
+      (_vm.product.yuding_stock &&
+        _vm.nowguige.stock <= 0 &&
+        _vm.product.yuding_stock <= 0)
+    ) &&
+    _vm.btntype == 0
+      ? _vm.t("color1")
+      : null
+  var m21 =
+    _vm.isload &&
+    !(
+      (_vm.nowguige.stock <= 0 && !_vm.product.yuding_stock) ||
+      (_vm.product.yuding_stock &&
+        _vm.nowguige.stock <= 0 &&
+        _vm.product.yuding_stock <= 0)
+    ) &&
+    _vm.btntype == 1
+      ? _vm.t("color2")
+      : null
+  var m22 =
+    _vm.isload &&
+    !(
+      (_vm.nowguige.stock <= 0 && !_vm.product.yuding_stock) ||
+      (_vm.product.yuding_stock &&
+        _vm.nowguige.stock <= 0 &&
+        _vm.product.yuding_stock <= 0)
+    ) &&
+    _vm.btntype == 2
+      ? _vm.t("color1")
+      : null
+  _vm.$mp.data = Object.assign(
+    {},
+    {
+      $root: {
+        m0: m0,
+        m1: m1,
+        m2: m2,
+        m3: m3,
+        m4: m4,
+        m5: m5,
+        m6: m6,
+        m7: m7,
+        m8: m8,
+        m9: m9,
+        m10: m10,
+        m11: m11,
+        m12: m12,
+        m13: m13,
+        m14: m14,
+        m15: m15,
+        l0: l0,
+        m16: m16,
+        m17: m17,
+        m18: m18,
+        m19: m19,
+        m20: m20,
+        m21: m21,
+        m22: m22,
+      },
+    }
+  )
+}
+var recyclableRender = false
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ 4887:
+/*!*********************************************************************************************!*\
+  !*** D:/李爽/qianai365/components/buydialog-pifa/buydialog-pifa.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _E_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_buydialog_pifa_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!./node_modules/babel-loader/lib!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--13-1!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/script.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./buydialog-pifa.vue?vue&type=script&lang=js& */ 4888);
+/* harmony import */ var _E_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_buydialog_pifa_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_E_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_buydialog_pifa_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _E_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_buydialog_pifa_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _E_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_buydialog_pifa_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_E_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_buydialog_pifa_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ 4888:
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--13-1!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/script.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/李爽/qianai365/components/buydialog-pifa/buydialog-pifa.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+/* WEBPACK VAR INJECTION */(function(uni) {
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+var app = getApp();
+var _default = {
+  data: function data() {
+    return {
+      ks: '',
+      product: {},
+      guigelist: {},
+      guigedata: {},
+      ggselected: {},
+      nowguige: {},
+      jialiaodata: [],
+      jlprice: 0,
+      jltitle: '',
+      gwcnum: 0,
+      isload: false,
+      loading: false,
+      canaddcart: true,
+      shopset: {},
+      glassrecord: {},
+      showglass: false,
+      totalprice: 0,
+      jlselected: [],
+      hasglassrecord: 0,
+      grid: 0,
+      jietidiscountArr: [],
+      total_quantity: 1,
+      total_price: "",
+      jietiDiscountType: '',
+      pre_url: app.globalData.pre_url
+    };
+  },
+  props: {
+    btntype: {
+      default: 0
+    },
+    menuindex: {
+      default: -1
+    },
+    controller: {
+      default: 'ApiShop'
+    },
+    needaddcart: {
+      default: true
+    },
+    proid: {},
+    poshopid: {
+      default: 0
+    } //排队系统里的店铺ID参数，用于页面进入来源区别
+  },
+
+  mounted: function mounted() {
+    var that = this;
+    uni.$on('getglassrecord', function (data) {
+      that.getglassrecord();
+    });
+    that.getdata();
+  },
+  beforeDestroy: function beforeDestroy() {
+    uni.$off('getglassrecord');
+  },
+  methods: {
+    ProductQuantity: function ProductQuantity() {
+      var that = this;
+      var prodataArr = Object.values(this.guigelist).filter(function (item) {
+        return item.num > 0;
+      });
+      if (prodataArr.length) {
+        var num = prodataArr.reduce(function (acc, curr) {
+          return acc + curr.num;
+        }, 0);
+        that.total_quantity = num;
+        var priceArr = [];
+        prodataArr.forEach(function (item, index) {
+          if (that.jietidiscountArr.length) {
+            that.jietidiscountArr.forEach(function (item2, index2) {
+              // 判断总数量或者单数量
+              if ((that.jietiDiscountType ? item.num : num) >= item2.start_num) {
+                priceArr[index] = item.num * item.sell_price * item2.ratio * 0.01; //不判断区间 - 通过索引直接替换
+              } else if ((that.jietiDiscountType ? item.num : num) < that.jietidiscountArr[0].start_num) {
+                priceArr[index] = item.num * item.sell_price; //不在区间内就按照原价走
+              }
+            });
+          } else {
+            priceArr[index] = item.num * item.sell_price;
+          }
+        });
+        that.total_price = priceArr.reduce(function (total, current) {
+          return total + current;
+        }).toFixed(2);
+      } else {
+        that.total_quantity = 0;
+        that.total_price = 0;
+      }
+    },
+    getdata: function getdata() {
+      var that = this;
+      that.loading = true;
+      app.post(this.controller + '/getproductdetail', {
+        id: that.proid
+      }, function (res) {
+        that.loading = false;
+        if (res.status != 1) {
+          app.alert(res.msg);
+          return;
+        }
+        that.product = res.product;
+        if (that.product.jieti_discount_data) {
+          that.jietidiscountArr = JSON.parse(that.product.jieti_discount_data); // 价格区间优惠
+        } else {
+          that.jietidiscountArr = [];
+        }
+        that.jietiDiscountType = that.product.jieti_discount_type; //阶梯优惠价格类型
+        that.shopset = res.shopset;
+        if (!that.product.limit_start) {
+          that.product.limit_start = 1;
+        }
+        that.guigelist = res.guigelist;
+        Object.values(that.guigelist).map(function (item) {
+          return item.num = 0;
+        }); //向规格list 加入数量初始值
+        that.guigedata = res.guigedata;
+        that.guigedata[1].items.map(function (item) {
+          return item.num = 0;
+        }); //向2规格加入初始值
+        // that.guigedata[1].items[0].num = 1; //默认选中第一个规格
+        var guigedata = res.guigedata;
+        var ggselected = [];
+        for (var i = 0; i < guigedata.length; i++) {
+          ggselected.push(0);
+        }
+        that.ks = ggselected.join(',');
+        // that.guigelist[that.ks].num = that.guigedata[1].items[0].num;
+        that.nowguige = that.guigelist[that.ks];
+        that.ProductQuantity(); //默认第一次计算价格
+        // 默认选择第一个规格
+        that.ggselected = ggselected;
+        if (that.nowguige.limit_start > 0) that.gwcnum = that.nowguige.limit_start;else that.gwcnum = that.product.limit_start;
+        that.isload = true;
+        if (that.product.freighttype == 3 || that.product.freighttype == 4) {
+          //虚拟商品不能加入购物车
+          that.canaddcart = false;
+        }
+        //是否是眼睛产品
+        if (that.product.product_type == 1) {
+          that.showglass = true;
+          that.getglassrecord();
+        }
+        if (that.controller == 'ApiRestaurantShop' || that.controller == 'ApiRestaurantTakeaway') {
+          that.jialiaodata = res.jialiaodata;
+          that.totalprice = that.nowguige.sell_price;
+        }
+      });
+    },
+    buydialogChange: function buydialogChange() {
+      this.$emit('buydialogChange');
+    },
+    getglassrecord: function getglassrecord(e) {
+      var that = this;
+      var grid = app.getCache('_glass_record_id');
+      if (that.showglass === true && (!that.glassrecord || that.glassrecord && that.glassrecord.id != grid)) {
+        app.post('ApiGlass/myrecord', {
+          pagenum: 1,
+          listrow: 1,
+          id: grid
+        }, function (resG) {
+          var datalist = resG.data;
+          if (datalist.length > 0) {
+            that.hasglassrecord = 1;
+            if (grid > 0) {
+              that.grid = grid;
+              for (var i in datalist) {
+                if (datalist[i].id == grid) {
+                  that.glassrecord = datalist[i];
+                }
+              }
+            }
+          }
+        });
+      }
+    },
+    showLinkChange: function showLinkChange() {
+      this.$emit('showLinkChange');
+    },
+    //选择规格
+    ggchange: function ggchange(e) {
+      var _this = this;
+      var idx = e.currentTarget.dataset.idx;
+      var itemk = e.currentTarget.dataset.itemk;
+      var ggselected = this.ggselected;
+      ggselected[itemk] = idx;
+      var ks = ggselected.join(',');
+      this.ggselected = ggselected;
+      this.ks = ks;
+      var thisKeysArr = Object.keys(this.guigelist).filter(function (item) {
+        return item.split(',')[0] == idx;
+      });
+      thisKeysArr.forEach(function (itemm, index) {
+        if (_this.guigelist[itemm].ks.split(',')[1] == _this.guigedata[1].items[index].k) {
+          _this.guigedata[1].items[index].num = _this.guigelist[itemm].num;
+        }
+      });
+      this.nowguige = this.guigelist[this.ks];
+      this.nowguige.pic = this.guigedata[0].items[idx].ggpic_wholesale;
+      if (this.nowguige.limit_start > 0) {
+        if (this.gwcnum < this.nowguige.limit_start) {
+          this.gwcnum = this.nowguige.limit_start;
+        }
+      }
+      // this.totalprice = parseFloat( parseFloat(this.nowguige.sell_price)).toFixed(2);
+    },
+
+    tobuy: function tobuy(e) {
+      var _this2 = this;
+      var that = this;
+      var ks = that.ks;
+      var proid = that.product.id;
+      var ggid = that.guigelist[ks].id;
+      var stock = that.guigelist[ks].stock;
+      var num = that.gwcnum;
+      var prodataArr = Object.values(that.guigelist).filter(function (item) {
+        return item.num > 0;
+      });
+      if (!prodataArr.length) return app.error("数量不能为0");
+      // 混批起售数量判断
+      var gwcnum = prodataArr.reduce(function (acc, curr) {
+        return acc + curr.num;
+      }, 0);
+      if (this.jietiDiscountType == 0) {
+        if (this.nowguige.limit_start > 0) {
+          if (gwcnum <= this.nowguige.limit_start - 1 && gwcnum != 0) {
+            if (this.nowguige.limit_start > 1) {
+              app.error('该规格' + this.nowguige.limit_start + '件起售');
+            }
+            return;
+          }
+        } else {
+          if (gwcnum <= this.product.limit_start - 1 && gwcnum != 0) {
+            if (this.product.limit_start > 1) return app.error('该商品' + this.product.limit_start + '件起售');
+          }
+        }
+      } else if (this.product.limit_start > 0) {
+        var prodnum = prodataArr.filter(function (item) {
+          return item.num < _this2.product.limit_start;
+        });
+        if (prodnum.length) return app.error('该商品每种规格' + this.product.limit_start + '件起售');
+      }
+      var prodataIdArr = [];
+      for (var i = 0; i < prodataArr.length; i++) {
+        prodataIdArr.push(proid + ',' + prodataArr[i].id + ',' + prodataArr[i].num);
+      }
+      this.$emit('buydialogChange');
+      if (this.controller == 'ApiShop') {
+        var tourl = '/pagesZ/shop/buy?prodata=' + prodataIdArr.join('-');
+        if (that.poshopid && that.poshopid > 0) {
+          tourl += '&poshopid=' + that.poshopid;
+        }
+        app.goto(tourl);
+      } else if (this.controller == 'ApiSeckill') {
+        app.goto('/activity/seckill/buy?prodata=' + prodata);
+      } else if (this.controller == 'ApiSeckill2') {
+        app.goto('/activity/seckill2/buy?prodata=' + prodata);
+      } else if (this.controller == 'ApiRestaurantTakeaway') {
+        app.goto('/restaurant/takeaway/buy?prodata=' + prodata);
+      } else if (this.controller == 'ApiRestaurantShop') {
+        app.goto('/restaurant/shop/buy?prodata=' + prodata);
+      }
+    },
+    //加入购物车操作
+    addcart: function addcart() {
+      var _this3 = this;
+      var that = this;
+      var ks = that.ks;
+      var num = that.gwcnum;
+      var proid = that.product.id;
+      var ggid = that.guigelist[ks].id;
+      var stock = that.guigelist[ks].stock;
+      var glass_record_id = 0;
+      if (that.showglass) {
+        glass_record_id = that.grid;
+      }
+      var prodataArr = Object.values(that.guigelist).filter(function (item) {
+        return item.num > 0;
+      });
+      if (!prodataArr.length) return app.error("数量不能为0");
+      // 混批起售数量判断
+      var gwcnum = prodataArr.reduce(function (acc, curr) {
+        return acc + curr.num;
+      }, 0);
+      if (this.jietiDiscountType == 0) {
+        if (this.nowguige.limit_start > 0) {
+          if (gwcnum <= this.nowguige.limit_start - 1 && gwcnum != 0) {
+            if (this.nowguige.limit_start > 1) {
+              app.error('该规格' + this.nowguige.limit_start + '件起售');
+            }
+            return;
+          }
+        } else {
+          if (gwcnum <= this.product.limit_start - 1 && gwcnum != 0) {
+            if (this.product.limit_start > 1) return app.error('该商品' + this.product.limit_start + '件起售');
+          }
+        }
+      } else if (this.product.limit_start > 0) {
+        var prodnum = prodataArr.filter(function (item) {
+          return item.num < _this3.product.limit_start;
+        });
+        if (prodnum.length) return app.error('该商品每种规格' + this.product.limit_start + '件起售');
+      }
+      var prodataIdArr = [];
+      for (var i = 0; i < prodataArr.length; i++) {
+        prodataIdArr.push(proid + ',' + prodataArr[i].id + ',' + prodataArr[i].num);
+      }
+      if (this.needaddcart) {
+        app.post(this.controller + '/addcartmore', {
+          prodata: prodataIdArr.join('-'),
+          glass_record_id: glass_record_id
+        }, function (res) {
+          if (res.status == 1) {
+            app.success('添加成功');
+            // 所有商品数量
+            that.$emit('addcart', {
+              proid: proid,
+              ggid: ggid,
+              num: num,
+              jlprice: that.jlprice,
+              jltitle: that.jltitle
+            });
+            that.$emit('buydialogChange');
+          } else {
+            app.error(res.msg);
+          }
+        });
+      } else {
+        that.$emit('addcart', {
+          proid: proid,
+          ggid: ggid,
+          num: num,
+          jlprice: that.jlprice,
+          jltitle: that.jltitle
+        });
+        that.$emit('buydialogChange');
+      }
+    },
+    //加
+    gwcplus: function gwcplus(e, index) {
+      var gwcnum = e.num + 1;
+      var ggselected = this.ggselected;
+      ggselected[1] = e.k;
+      var ks = ggselected.join(',');
+      this.ggselected = ggselected;
+      this.ks = ks;
+      if (gwcnum > this.guigelist[ks].stock) {
+        app.error('库存不足');
+        return 1;
+      }
+      if (this.product.perlimitdan > 0 && gwcnum > this.product.perlimitdan) {
+        app.error('每单限购' + this.product.perlimitdan + '件');
+        return 1;
+      }
+      this.guigelist[ks].num = gwcnum;
+      var guigeArr = this.guigedata[1].items;
+      this.guigedata[1].items = [];
+      guigeArr[index].num = gwcnum;
+      this.guigedata[1].items = guigeArr;
+      this.ProductQuantity();
+    },
+    //减
+    gwcminus: function gwcminus(e, index) {
+      if (!e.num) return;
+      var gwcnum = e.num - 1;
+      var ggselected = this.ggselected;
+      ggselected[1] = e.k;
+      var ks = ggselected.join(',');
+      this.ggselected = ggselected;
+      this.ks = ks;
+      this.nowguige = this.guigelist[this.ks];
+      // 起售件数判断
+      if (this.jietiDiscountType == 1) {
+        if (this.nowguige.limit_start > 0) {
+          if (gwcnum <= this.nowguige.limit_start - 1 && gwcnum != 0) {
+            if (this.nowguige.limit_start > 1) {
+              app.error('该规格' + this.nowguige.limit_start + '件起售');
+            }
+            return;
+          }
+        } else {
+          if (gwcnum <= this.product.limit_start - 1 && gwcnum != 0) {
+            if (this.product.limit_start > 1) {
+              app.error('该商品' + this.product.limit_start + '件起售');
+            }
+            return;
+          }
+        }
+      }
+      this.guigelist[ks].num = gwcnum;
+      var guigeArr = this.guigedata[1].items;
+      this.guigedata[1].items = [];
+      guigeArr[index].num = gwcnum;
+      this.guigedata[1].items = guigeArr;
+      this.ProductQuantity();
+    },
+    //输入
+    gwcinput: function gwcinput(e, item, index) {
+      var ggselected = this.ggselected;
+      ggselected[1] = item.k;
+      var ks = ggselected.join(',');
+      this.ggselected = ggselected;
+      this.ks = ks;
+      this.nowguige = this.guigelist[this.ks];
+      var gwcnum = parseInt(e.detail.value);
+      if (gwcnum > this.guigelist[ks].stock) {
+        if (this.guigelist[ks].stock > 0) {
+          this.guigelist[ks].num = this.guigelist[ks].stock;
+        } else {
+          this.guigelist[ks].num = 0;
+        }
+        var _guigeArr = this.guigedata[1].items;
+        this.guigedata[1].items = [];
+        _guigeArr[index].num = 0;
+        this.guigedata[1].items = _guigeArr;
+        return this.guigelist[ks].stock > 0 ? this.guigelist[ks].stock : 0;
+      }
+      if (this.jietiDiscountType == 1) {
+        if (this.nowguige.limit_start > 0) {
+          if (gwcnum <= this.nowguige.limit_start - 1) {
+            if (this.nowguige.limit_start > 1) {
+              app.error('该规格' + this.nowguige.limit_start + '件起售');
+            }
+            gwcnum = 0;
+          }
+        } else {
+          if (gwcnum <= this.product.limit_start - 1) {
+            if (this.product.limit_start > 1) {
+              app.error('该商品' + this.product.limit_start + '件起售');
+            }
+            gwcnum = 0;
+          }
+        }
+      }
+      if (this.product.perlimitdan > 0 && gwcnum > this.product.perlimitdan) {
+        app.error('每单限购' + this.product.perlimitdan + '件');
+        gwcnum = this.product.perlimitdan;
+      }
+      this.guigelist[ks].num = gwcnum;
+      var guigeArr = this.guigedata[1].items;
+      this.guigedata[1].items = [];
+      guigeArr[index].num = gwcnum;
+      this.guigedata[1].items = guigeArr;
+      this.ProductQuantity();
+    }
+  }
+};
+exports.default = _default;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
+
+/***/ }),
+
+/***/ 4889:
+/*!*****************************************************************************************************************************!*\
+  !*** D:/李爽/qianai365/components/buydialog-pifa/buydialog-pifa.vue?vue&type=style&index=0&id=03d40ee4&scoped=true&lang=css& ***!
+  \*****************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _E_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_E_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_E_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_buydialog_pifa_vue_vue_type_style_index_0_id_03d40ee4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!./node_modules/mini-css-extract-plugin/dist/loader.js??ref--6-oneOf-1-0!./node_modules/css-loader/dist/cjs.js??ref--6-oneOf-1-1!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--6-oneOf-1-2!./node_modules/postcss-loader/src??ref--6-oneOf-1-3!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./buydialog-pifa.vue?vue&type=style&index=0&id=03d40ee4&scoped=true&lang=css& */ 4890);
+/* harmony import */ var _E_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_E_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_E_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_buydialog_pifa_vue_vue_type_style_index_0_id_03d40ee4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_E_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_E_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_E_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_buydialog_pifa_vue_vue_type_style_index_0_id_03d40ee4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _E_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_E_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_E_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_buydialog_pifa_vue_vue_type_style_index_0_id_03d40ee4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _E_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_E_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_E_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_buydialog_pifa_vue_vue_type_style_index_0_id_03d40ee4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_E_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_E_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_E_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_buydialog_pifa_vue_vue_type_style_index_0_id_03d40ee4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ 4890:
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/mini-css-extract-plugin/dist/loader.js??ref--6-oneOf-1-0!./node_modules/css-loader/dist/cjs.js??ref--6-oneOf-1-1!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--6-oneOf-1-2!./node_modules/postcss-loader/src??ref--6-oneOf-1-3!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/李爽/qianai365/components/buydialog-pifa/buydialog-pifa.vue?vue&type=style&index=0&id=03d40ee4&scoped=true&lang=css& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+// extracted by mini-css-extract-plugin
+    if(false) { var cssReload; }
+  
+
+/***/ })
+
+}]);
 //# sourceMappingURL=../../../.sourcemap/mp-weixin/components/buydialog-pifa/buydialog-pifa.js.map
 ;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
     'components/buydialog-pifa/buydialog-pifa-create-component',
     {
         'components/buydialog-pifa/buydialog-pifa-create-component':(function(module, exports, __webpack_require__){
-            __webpack_require__('2')['createComponent'](__webpack_require__(4868))
+            __webpack_require__('2')['createComponent'](__webpack_require__(4884))
         })
     },
     [['components/buydialog-pifa/buydialog-pifa-create-component']]

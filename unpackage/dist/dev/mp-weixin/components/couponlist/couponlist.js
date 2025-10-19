@@ -1,10 +1,420 @@
-(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["components/couponlist/couponlist"],{4710:function(o,e,t){"use strict";t.r(e);var n=t(4711),r=t(4713);for(var l in r)["default"].indexOf(l)<0&&function(o){t.d(e,o,(function(){return r[o]}))}(l);t(4715);var c,u=t(36),d=Object(u["default"])(r["default"],n["render"],n["staticRenderFns"],!1,null,null,null,!1,n["components"],c);d.options.__file="components/couponlist/couponlist.vue",e["default"]=d.exports},4711:function(o,e,t){"use strict";t.r(e);var n=t(4712);t.d(e,"render",(function(){return n["render"]})),t.d(e,"staticRenderFns",(function(){return n["staticRenderFns"]})),t.d(e,"recyclableRender",(function(){return n["recyclableRender"]})),t.d(e,"components",(function(){return n["components"]}))},4712:function(o,e,t){"use strict";var n;t.r(e),t.d(e,"render",(function(){return r})),t.d(e,"staticRenderFns",(function(){return c})),t.d(e,"recyclableRender",(function(){return l})),t.d(e,"components",(function(){return n}));var r=function(){var o=this,e=o.$createElement,t=(o._self._c,o.__map(o.couponlist,(function(e,t){var n=o.__get_orig(e),r=1==e.type?o.t("color1"):null,l=10==e.type?o.t("color1"):null,c=2==e.type?o.t("color1"):null,u=3==e.type?o.t("color1"):null,d=4==e.type?o.t("color1"):null,a=11==e.type?o.t("color1"):null,i=5==e.type?o.t("color1"):null,s=1==e.type?o.t("color1rgb"):null,p=1==e.type?o.t("color1"):null,f=2==e.type?o.t("color1rgb"):null,m=2==e.type?o.t("color1"):null,g=3==e.type?o.t("color1rgb"):null,y=3==e.type?o.t("color1"):null,h=4==e.type?o.t("color1rgb"):null,v=4==e.type?o.t("color1"):null,b=5==e.type?o.t("color1rgb"):null,w=5==e.type?o.t("color1"):null,A=6==e.type?o.t("color1rgb"):null,_=6==e.type?o.t("color1"):null,L=o.choosecoupon?o.dateFormat(e.endtime):null,R=o.choosecoupon?null:o.dateFormat(e.yxqdate),x=o.choosecoupon?o.selectedrid==e.id||o.inArray(e.id,o.selectedrids):null,C=o.choosecoupon&&!x?o.t("color1"):null,k=o.choosecoupon&&!x?o.t("color1rgb"):null,$=o.choosecoupon||e.haveget>=e.perlimit&&e.perlimit>0||e.stock<=0?null:o.t("color1"),F=o.choosecoupon||e.haveget>=e.perlimit&&e.perlimit>0||e.stock<=0?null:o.t("color1rgb");return{$orig:n,m0:r,m1:l,m2:c,m3:u,m4:d,m5:a,m6:i,m7:s,m8:p,m9:f,m10:m,m11:g,m12:y,m13:h,m14:v,m15:b,m16:w,m17:A,m18:_,m19:L,m20:R,m21:x,m22:C,m23:k,m24:$,m25:F}})));o.$mp.data=Object.assign({},{$root:{l0:t}})},l=!1,c=[];r._withStripped=!0},4713:function(o,e,t){"use strict";t.r(e);var n=t(4714),r=t.n(n);for(var l in n)["default"].indexOf(l)<0&&function(o){t.d(e,o,(function(){return n[o]}))}(l);e["default"]=r.a},4714:function(o,e,t){"use strict";(function(o){Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var t=getApp(),n={data:function(){return{}},props:{menuindex:{default:-1},couponlist:{},couponstyle:{default:""},bid:{default:""},selectedrid:{default:""},selectedrids:{type:Array,default:function(){return[]}},choosecoupon:{default:!1}},methods:{getcoupon:function(e){var n=this,r=n.couponlist,l=e.currentTarget.dataset.key,c=r[l];if("wx"==t.globalData.platform&&c&&c.rewardedvideoad&&o.createRewardedVideoAd){t.showLoading(),t.globalData.rewardedVideoAd[c.rewardedvideoad]||(t.globalData.rewardedVideoAd[c.rewardedvideoad]=o.createRewardedVideoAd({adUnitId:c.rewardedvideoad}));var u=t.globalData.rewardedVideoAd[c.rewardedvideoad];u.load().then((function(){t.showLoading(!1),u.show()})).catch((function(o){t.alert("加载失败")})),u.onError((function(o){t.showLoading(!1),t.alert(o.errMsg),console.log("onError event emit",o),u.offLoad(),u.offClose()})),u.onClose((function(o){t.globalData.rewardedVideoAd[c.rewardedvideoad]=null,o&&o.isEnded?n.getcouponconfirm(e):console.log("播放中途退出，不下发奖励"),u.offLoad(),u.offClose()}))}else n.getcouponconfirm(e)},getcouponconfirm:function(o){var e=this,n=o.currentTarget.dataset.id,r=o.currentTarget.dataset.score,l=o.currentTarget.dataset.price;l>0?t.post("ApiCoupon/buycoupon",{id:n},(function(o){0==o.status?t.error(o.msg):t.goto("/pagesExt/pay/pay?id="+o.payorderid)})):r>0?t.confirm("确定要消耗"+r+e.t("积分")+"兑换吗?",(function(){t.showLoading("兑换中"),t.post("ApiCoupon/getcoupon",{id:n},(function(o){t.showLoading(!1),0==o.status?t.error(o.msg):(t.success(o.msg),e.$emit("getcoupon"))}))})):(t.showLoading("领取中"),t.post("ApiCoupon/getcoupon",{id:n},(function(o){t.showLoading(!1),0==o.status?t.error(o.msg):(t.success(o.msg),e.$emit("getcoupon"))})))},chooseCoupon:function(o){var e=o.currentTarget.dataset.rid,t=o.currentTarget.dataset.key;this.$emit("chooseCoupon",{rid:e,bid:this.bid,key:t})}}};e.default=n}).call(this,t(1)["default"])},4715:function(o,e,t){"use strict";t.r(e);var n=t(4716),r=t.n(n);for(var l in n)["default"].indexOf(l)<0&&function(o){t.d(e,o,(function(){return n[o]}))}(l);e["default"]=r.a},4716:function(o,e,t){}}]);
+(global["webpackJsonp"] = global["webpackJsonp"] || []).push([["components/couponlist/couponlist"],{
+
+/***/ 4726:
+/*!************************************************************!*\
+  !*** D:/李爽/qianai365/components/couponlist/couponlist.vue ***!
+  \************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _couponlist_vue_vue_type_template_id_1e88b144___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./couponlist.vue?vue&type=template&id=1e88b144& */ 4727);
+/* harmony import */ var _couponlist_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./couponlist.vue?vue&type=script&lang=js& */ 4729);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _couponlist_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _couponlist_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+/* harmony import */ var _couponlist_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./couponlist.vue?vue&type=style&index=0&lang=css& */ 4731);
+/* harmony import */ var _E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/runtime/componentNormalizer.js */ 36);
+
+var renderjs
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _couponlist_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _couponlist_vue_vue_type_template_id_1e88b144___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _couponlist_vue_vue_type_template_id_1e88b144___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null,
+  false,
+  _couponlist_vue_vue_type_template_id_1e88b144___WEBPACK_IMPORTED_MODULE_0__["components"],
+  renderjs
+)
+
+component.options.__file = "components/couponlist/couponlist.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ 4727:
+/*!*******************************************************************************************!*\
+  !*** D:/李爽/qianai365/components/couponlist/couponlist.vue?vue&type=template&id=1e88b144& ***!
+  \*******************************************************************************************/
+/*! exports provided: render, staticRenderFns, recyclableRender, components */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_couponlist_vue_vue_type_template_id_1e88b144___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--17-0!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-uni-app-loader/page-meta.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./couponlist.vue?vue&type=template&id=1e88b144& */ 4728);
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_couponlist_vue_vue_type_template_id_1e88b144___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_couponlist_vue_vue_type_template_id_1e88b144___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return _E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_couponlist_vue_vue_type_template_id_1e88b144___WEBPACK_IMPORTED_MODULE_0__["recyclableRender"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "components", function() { return _E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_couponlist_vue_vue_type_template_id_1e88b144___WEBPACK_IMPORTED_MODULE_0__["components"]; });
+
+
+
+/***/ }),
+
+/***/ 4728:
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--17-0!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-uni-app-loader/page-meta.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/李爽/qianai365/components/couponlist/couponlist.vue?vue&type=template&id=1e88b144& ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns, recyclableRender, components */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return recyclableRender; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "components", function() { return components; });
+var components
+var render = function () {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  var l0 = _vm.__map(_vm.couponlist, function (item, index) {
+    var $orig = _vm.__get_orig(item)
+    var m0 = item.type == 1 ? _vm.t("color1") : null
+    var m1 = item.type == 10 ? _vm.t("color1") : null
+    var m2 = item.type == 2 ? _vm.t("color1") : null
+    var m3 = item.type == 3 ? _vm.t("color1") : null
+    var m4 = item.type == 4 ? _vm.t("color1") : null
+    var m5 = item.type == 11 ? _vm.t("color1") : null
+    var m6 = item.type == 5 ? _vm.t("color1") : null
+    var m7 = item.type == 1 ? _vm.t("color1rgb") : null
+    var m8 = item.type == 1 ? _vm.t("color1") : null
+    var m9 = item.type == 2 ? _vm.t("color1rgb") : null
+    var m10 = item.type == 2 ? _vm.t("color1") : null
+    var m11 = item.type == 3 ? _vm.t("color1rgb") : null
+    var m12 = item.type == 3 ? _vm.t("color1") : null
+    var m13 = item.type == 4 ? _vm.t("color1rgb") : null
+    var m14 = item.type == 4 ? _vm.t("color1") : null
+    var m15 = item.type == 5 ? _vm.t("color1rgb") : null
+    var m16 = item.type == 5 ? _vm.t("color1") : null
+    var m17 = item.type == 6 ? _vm.t("color1rgb") : null
+    var m18 = item.type == 6 ? _vm.t("color1") : null
+    var m19 = _vm.choosecoupon ? _vm.dateFormat(item.endtime) : null
+    var m20 = !_vm.choosecoupon ? _vm.dateFormat(item.yxqdate) : null
+    var m21 = _vm.choosecoupon
+      ? _vm.selectedrid == item.id || _vm.inArray(item.id, _vm.selectedrids)
+      : null
+    var m22 = _vm.choosecoupon && !m21 ? _vm.t("color1") : null
+    var m23 = _vm.choosecoupon && !m21 ? _vm.t("color1rgb") : null
+    var m24 =
+      !_vm.choosecoupon &&
+      !(item.haveget >= item.perlimit && item.perlimit > 0) &&
+      !(item.stock <= 0)
+        ? _vm.t("color1")
+        : null
+    var m25 =
+      !_vm.choosecoupon &&
+      !(item.haveget >= item.perlimit && item.perlimit > 0) &&
+      !(item.stock <= 0)
+        ? _vm.t("color1rgb")
+        : null
+    return {
+      $orig: $orig,
+      m0: m0,
+      m1: m1,
+      m2: m2,
+      m3: m3,
+      m4: m4,
+      m5: m5,
+      m6: m6,
+      m7: m7,
+      m8: m8,
+      m9: m9,
+      m10: m10,
+      m11: m11,
+      m12: m12,
+      m13: m13,
+      m14: m14,
+      m15: m15,
+      m16: m16,
+      m17: m17,
+      m18: m18,
+      m19: m19,
+      m20: m20,
+      m21: m21,
+      m22: m22,
+      m23: m23,
+      m24: m24,
+      m25: m25,
+    }
+  })
+  _vm.$mp.data = Object.assign(
+    {},
+    {
+      $root: {
+        l0: l0,
+      },
+    }
+  )
+}
+var recyclableRender = false
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ 4729:
+/*!*************************************************************************************!*\
+  !*** D:/李爽/qianai365/components/couponlist/couponlist.vue?vue&type=script&lang=js& ***!
+  \*************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _E_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_couponlist_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!./node_modules/babel-loader/lib!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--13-1!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/script.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./couponlist.vue?vue&type=script&lang=js& */ 4730);
+/* harmony import */ var _E_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_couponlist_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_E_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_couponlist_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _E_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_couponlist_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _E_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_couponlist_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_E_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_couponlist_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ 4730:
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--13-1!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/script.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/李爽/qianai365/components/couponlist/couponlist.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+/* WEBPACK VAR INJECTION */(function(wx) {
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+var app = getApp();
+var _default2 = {
+  data: function data() {
+    return {};
+  },
+  props: {
+    menuindex: {
+      default: -1
+    },
+    couponlist: {},
+    couponstyle: {
+      default: ''
+    },
+    bid: {
+      default: ''
+    },
+    selectedrid: {
+      default: ''
+    },
+    selectedrids: {
+      type: Array,
+      default: function _default() {
+        return [];
+      }
+    },
+    choosecoupon: {
+      default: false
+    }
+  },
+  methods: {
+    getcoupon: function getcoupon(e) {
+      var that = this;
+      var couponlist = that.couponlist;
+      var key = e.currentTarget.dataset.key;
+      var couponinfo = couponlist[key];
+      if (app.globalData.platform == 'wx' && couponinfo && couponinfo.rewardedvideoad && wx.createRewardedVideoAd) {
+        app.showLoading();
+        if (!app.globalData.rewardedVideoAd[couponinfo.rewardedvideoad]) {
+          app.globalData.rewardedVideoAd[couponinfo.rewardedvideoad] = wx.createRewardedVideoAd({
+            adUnitId: couponinfo.rewardedvideoad
+          });
+        }
+        var rewardedVideoAd = app.globalData.rewardedVideoAd[couponinfo.rewardedvideoad];
+        rewardedVideoAd.load().then(function () {
+          app.showLoading(false);
+          rewardedVideoAd.show();
+        }).catch(function (err) {
+          app.alert('加载失败');
+        });
+        rewardedVideoAd.onError(function (err) {
+          app.showLoading(false);
+          app.alert(err.errMsg);
+          console.log('onError event emit', err);
+          rewardedVideoAd.offLoad();
+          rewardedVideoAd.offClose();
+        });
+        rewardedVideoAd.onClose(function (res) {
+          app.globalData.rewardedVideoAd[couponinfo.rewardedvideoad] = null;
+          if (res && res.isEnded) {
+            //app.alert('播放结束 发放奖励');
+            that.getcouponconfirm(e);
+          } else {
+            console.log('播放中途退出，不下发奖励');
+          }
+          rewardedVideoAd.offLoad();
+          rewardedVideoAd.offClose();
+        });
+      } else {
+        that.getcouponconfirm(e);
+      }
+    },
+    getcouponconfirm: function getcouponconfirm(e) {
+      var that = this;
+      var id = e.currentTarget.dataset.id;
+      var score = e.currentTarget.dataset.score;
+      var price = e.currentTarget.dataset.price;
+      if (price > 0) {
+        app.post('ApiCoupon/buycoupon', {
+          id: id
+        }, function (res) {
+          if (res.status == 0) {
+            app.error(res.msg);
+          } else {
+            app.goto('/pagesExt/pay/pay?id=' + res.payorderid);
+          }
+        });
+        return;
+      }
+      if (score > 0) {
+        app.confirm('确定要消耗' + score + '' + that.t('积分') + '兑换吗?', function () {
+          app.showLoading('兑换中');
+          app.post('ApiCoupon/getcoupon', {
+            id: id
+          }, function (data) {
+            app.showLoading(false);
+            if (data.status == 0) {
+              app.error(data.msg);
+            } else {
+              app.success(data.msg);
+              that.$emit('getcoupon');
+            }
+          });
+        });
+      } else {
+        app.showLoading('领取中');
+        app.post('ApiCoupon/getcoupon', {
+          id: id
+        }, function (data) {
+          app.showLoading(false);
+          if (data.status == 0) {
+            app.error(data.msg);
+          } else {
+            app.success(data.msg);
+            that.$emit('getcoupon');
+          }
+        });
+      }
+    },
+    chooseCoupon: function chooseCoupon(e) {
+      var rid = e.currentTarget.dataset.rid;
+      var key = e.currentTarget.dataset.key;
+      this.$emit('chooseCoupon', {
+        rid: rid,
+        bid: this.bid,
+        key: key
+      });
+    }
+  }
+};
+exports.default = _default2;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/wx.js */ 1)["default"]))
+
+/***/ }),
+
+/***/ 4731:
+/*!*********************************************************************************************!*\
+  !*** D:/李爽/qianai365/components/couponlist/couponlist.vue?vue&type=style&index=0&lang=css& ***!
+  \*********************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _E_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_E_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_E_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_couponlist_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!./node_modules/mini-css-extract-plugin/dist/loader.js??ref--6-oneOf-1-0!./node_modules/css-loader/dist/cjs.js??ref--6-oneOf-1-1!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--6-oneOf-1-2!./node_modules/postcss-loader/src??ref--6-oneOf-1-3!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./couponlist.vue?vue&type=style&index=0&lang=css& */ 4732);
+/* harmony import */ var _E_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_E_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_E_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_couponlist_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_E_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_E_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_E_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_couponlist_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _E_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_E_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_E_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_couponlist_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _E_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_E_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_E_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_couponlist_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_E_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_E_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_E_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_couponlist_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ 4732:
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/mini-css-extract-plugin/dist/loader.js??ref--6-oneOf-1-0!./node_modules/css-loader/dist/cjs.js??ref--6-oneOf-1-1!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--6-oneOf-1-2!./node_modules/postcss-loader/src??ref--6-oneOf-1-3!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/李爽/qianai365/components/couponlist/couponlist.vue?vue&type=style&index=0&lang=css& ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+// extracted by mini-css-extract-plugin
+    if(false) { var cssReload; }
+  
+
+/***/ })
+
+}]);
 //# sourceMappingURL=../../../.sourcemap/mp-weixin/components/couponlist/couponlist.js.map
 ;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
     'components/couponlist/couponlist-create-component',
     {
         'components/couponlist/couponlist-create-component':(function(module, exports, __webpack_require__){
-            __webpack_require__('2')['createComponent'](__webpack_require__(4710))
+            __webpack_require__('2')['createComponent'](__webpack_require__(4726))
         })
     },
     [['components/couponlist/couponlist-create-component']]

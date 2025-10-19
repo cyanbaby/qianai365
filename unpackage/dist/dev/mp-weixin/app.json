@@ -9,6 +9,7 @@
     "pages/pay/pay",
     "pages/pay/transfer",
     "pages/my/usercenter",
+    "pages/my/levelinfo",
     "pages/kefu/index"
   ],
   "subPackages": [
@@ -112,6 +113,7 @@
         "my/scoreWithdraw",
         "my/gongxianLog",
         "my/favorite",
+        "my/follow",
         "my/history",
         "my/paypwd",
         "my/set",

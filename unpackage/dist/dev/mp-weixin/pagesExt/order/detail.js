@@ -1,2 +1,1774 @@
-require('../common/vendor.js');(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["pagesExt/order/detail"],{1038:function(e,t,i){"use strict";(function(e,t){var o=i(4);i(26);o(i(25));var r=o(i(1039));e.__webpack_require_UNI_MP_PLUGIN__=i,t(r.default)}).call(this,i(1)["default"],i(2)["createPage"])},1039:function(e,t,i){"use strict";i.r(t);var o=i(1040),r=i(1042);for(var a in r)["default"].indexOf(a)<0&&function(e){i.d(t,e,(function(){return r[e]}))}(a);i(1044);var n,l=i(36),s=Object(l["default"])(r["default"],o["render"],o["staticRenderFns"],!1,null,null,null,!1,o["components"],n);s.options.__file="pagesExt/order/detail.vue",t["default"]=s.exports},1040:function(e,t,i){"use strict";i.r(t);var o=i(1041);i.d(t,"render",(function(){return o["render"]})),i.d(t,"staticRenderFns",(function(){return o["staticRenderFns"]})),i.d(t,"recyclableRender",(function(){return o["recyclableRender"]})),i.d(t,"components",(function(){return o["components"]}))},1041:function(e,t,i){"use strict";var o;i.r(t),i.d(t,"render",(function(){return r})),i.d(t,"staticRenderFns",(function(){return n})),i.d(t,"recyclableRender",(function(){return a})),i.d(t,"components",(function(){return o}));try{o={uniPopup:function(){return Promise.all([i.e("common/vendor"),i.e("components/uni-popup/uni-popup")]).then(i.bind(null,4611))},parse:function(){return Promise.all([i.e("common/vendor"),i.e("components/parse/parse")]).then(i.bind(null,4667))},loading:function(){return i.e("components/loading/loading").then(i.bind(null,4646))},dpTabbar:function(){return i.e("components/dp-tabbar/dp-tabbar").then(i.bind(null,4625))},popmsg:function(){return i.e("components/popmsg/popmsg").then(i.bind(null,4639))},wxxieyi:function(){return i.e("components/wxxieyi/wxxieyi").then(i.bind(null,4653))}}}catch(l){if(-1===l.message.indexOf("Cannot find module")||-1===l.message.indexOf(".vue"))throw l;console.error(l.message),console.error("1. 排查组件名称拼写是否正确"),console.error("2. 排查组件是否符合 easycom 规范，文档：https://uniapp.dcloud.net.cn/collocation/pages?id=easycom"),console.error("3. 若组件不符合 easycom 规范，需手动引入，并在 components 中注册该组件")}var r=function(){var e=this,t=e.$createElement,i=(e._self._c,e.isload&&0==e.detail.status&&5==e.detail.paytypeid&&1==e.detail.transfer_check?e.t("转账汇款"):null),o=e.isload&&0==e.detail.status&&5==e.detail.paytypeid&&0==e.detail.transfer_check?e.t("转账汇款"):null,r=e.isload&&0==e.detail.status&&5==e.detail.paytypeid&&-1==e.detail.transfer_check?e.t("转账汇款"):null,a=e.isload&&1!=e.detail.is_pingce&&-1==e.detail.mdid?0==e.storeshowall&&e.storelist.length>5:null,n=e.isload&&1!=e.detail.is_pingce&&-1!=e.detail.mdid&&1==e.mendian_no_select?0==e.storeshowall&&e.mendianArr.length>5:null,l=e.isload&&1!=e.detail.is_pingce&&-1!=e.detail.mdid&&1!=e.mendian_no_select&&1==e.detail.freight_type?e.isNull(e.storeinfo):null,s=e.isload?e.__map(e.prolist,(function(t,i){var o=e.__get_orig(t),r=t.product_type&&2==t.product_type?null:!e.isNull(t.service_fee)&&t.service_fee>0,a=t.product_type&&2==t.product_type||!r?null:e.t("服务费"),n=t.product_type&&2==t.product_type?null:!e.isNull(t.freezemoney_price)&&t.freezemoney_price>0,l=t.product_type&&2==t.product_type||!n?null:e.t("冻结资金");return{$orig:o,m4:r,m5:a,m6:n,m7:l}})):null,d=e.isload?!e.isNull(e.detail.service_fee)&&e.detail.service_fee>0:null,c=e.isload&&d?e.t("服务费"):null,u=e.isload?!e.isNull(e.detail.total_freezemoney_price)&&e.detail.total_freezemoney_price>0:null,p=e.isload&&u?e.t("冻结资金"):null,f=e.isload&&e.detail.leveldk_money>0?e.t("会员"):null,m=e.isload&&e.detail.weight_price>0?e.t("包装费"):null,g=e.isload&&e.detail.coupon_money>0?e.t("优惠券"):null,h=e.isload&&e.detail.scoredk_money>0?e.t("积分"):null,_=e.isload&&e.detail.dec_money>0?e.t("余额"):null,x=e.isload&&e.detail.silvermoneydec&&e.detail.silvermoneydec>0?e.t("银值"):null,v=e.isload&&e.detail.goldmoneydec&&e.detail.goldmoneydec>0?e.t("金值"):null,y=e.isload&&e.detail.shopscoredk_money>0?e.t("产品积分"):null,w=e.isload?!e.isNull(e.detail.service_fee_money)&&e.detail.service_fee_money>0:null,b=e.isload&&w?e.t("服务费"):null,T=e.isload?!e.isNull(e.detail.total_freezemoney_price)&&e.detail.total_freezemoney_price>0:null,O=e.isload&&T?e.t("冻结资金"):null,D=e.isload&&e.detail.combine_money&&e.detail.combine_money>0?e.t("余额"):null,S=e.isload&&1==e.detail.is_yuanbao_pay?e.t("元宝"):null,L=e.isload?e.detail.formdata.length:null,k=e.isload&&e.show_product_xieyi&&e.product_xieyi?e.__map(e.product_xieyi,(function(t,i){var o=e.__get_orig(t),r=e.t("color1");return{$orig:o,m26:r}})):null,A=e.isload&&0==e.fromfenxiao&&0==e.detail.status&&5!=e.detail.paytypeid?e.t("color1"):null,q=e.isload&&0==e.fromfenxiao&&0==e.detail.status&&5==e.detail.paytypeid&&1==e.detail.transfer_check?e.t("color1"):null,C=e.isload&&0==e.fromfenxiao&&0==e.detail.status&&5==e.detail.paytypeid&&0==e.detail.transfer_check?e.t("color1"):null,j=e.isload&&0==e.fromfenxiao&&0==e.detail.status&&5==e.detail.paytypeid&&-1==e.detail.transfer_check?e.t("color1"):null,N=e.isload&&0==e.fromfenxiao?[1,2,3].includes(e.detail.status)&&e.invoice:null,R=!e.isload||0!=e.fromfenxiao||1!=e.detail.is_pingce||1!=e.detail.status&&2!=e.detail.status&&3!=e.detail.status||2!=e.detail.pingce_status?null:e.t("color1"),$=!e.isload||0!=e.fromfenxiao||1!=e.detail.is_pingce||1!=e.detail.status&&2!=e.detail.status&&3!=e.detail.status||2==e.detail.pingce_status?null:e.t("color1"),P=e.isload&&0==e.fromfenxiao&&2==e.detail.status&&e.detail.can_collect&&"4"!=e.detail.paytypeid&&(1==e.detail.balance_pay_status||0==e.detail.balance_price)?e.t("color1"):null,U=e.isload&&0==e.fromfenxiao&&2==e.detail.status&&0==e.detail.balance_pay_status&&e.detail.balance_price>0?e.t("color1"):null,E=e.isload&&0==e.fromfenxiao&&e.detail.bid>0&&3==e.detail.status&&0==e.iscommentdp?e.t("color1"):null,I=e.isload&&e.detail.hexiao_code_member?e.t("color1"):null,z=e.isload&&e.selecthxnumDialogShow?e.__map(e.hxnumlist,(function(t,i){var o=e.__get_orig(t),r=e.hxnum==t?e.t("color1"):null;return{$orig:o,m37:r}})):null,B=e.isload&&e.showproxieyi?e.t("color1"):null,F=e.isload&&e.showproxieyi?e.t("color1rgb"):null;e.$mp.data=Object.assign({},{$root:{m0:i,m1:o,m2:r,g0:a,g1:n,m3:l,l0:s,m8:d,m9:c,m10:u,m11:p,m12:f,m13:m,m14:g,m15:h,m16:_,m17:x,m18:v,m19:y,m20:w,m21:b,m22:T,m23:O,m24:D,m25:S,g2:L,l1:k,m27:A,m28:q,m29:C,m30:j,g3:N,m31:R,m32:$,m33:P,m34:U,m35:E,m36:I,l2:z,m38:B,m39:F}})},a=!1,n=[];r._withStripped=!0},1042:function(e,t,i){"use strict";i.r(t);var o=i(1043),r=i.n(o);for(var a in o)["default"].indexOf(a)<0&&function(e){i.d(t,e,(function(){return o[e]}))}(a);t["default"]=r.a},1043:function(e,t,i){"use strict";(function(e,i){Object.defineProperty(t,"__esModule",{value:!0}),t.default=void 0;var o=getApp(),r=null,a={data:function(){return{opt:{},loading:!1,isload:!1,menuindex:-1,pre_url:o.globalData.pre_url,prodata:"",djs:"",iscommentdp:"",detail:"",payorder:{},prolist:"",shopset:"",storeinfo:"",lefttime:"",codtxt:"",pay_transfer_info:{},invoice:0,selectExpressShow:!1,express_content:"",fromfenxiao:0,hexiao_code_member:"",showprice_dollar:!1,hexiao_qr:"",selecthxnumDialogShow:!1,hxogid:"",hxnum:"",hxnumlist:[],storelist:[],storeshowall:!1,mendian_no_select:0,mendianArr:[],detail_content:"",email:"",show_product_xieyi:0,product_xieyi:[],showproxieyi:0,proxieyi_content:"",reportShow:!1,reportArr:{}}},onLoad:function(e){this.opt=o.getopts(e),this.opt&&this.opt.fromfenxiao&&"1"==this.opt.fromfenxiao&&(this.fromfenxiao=1),this.getdata()},onPullDownRefresh:function(){this.getdata()},onUnload:function(){clearInterval(r)},onShareAppMessage:function(){var e=this;return e.detail.usegiveorder&&1==e.detail.usegiveorder?{title:e.detail.giveordertitle,path:"/pagesC/shop/takegiveorder?payorderid="+e.detail.payorderid,imageUrl:e.detail.giveorderpic,desc:e.detail.giveordertitle}:this._sharewx()},onShareTimeline:function(){var e=this;if(e.detail.usegiveorder&&1==e.detail.usegiveorder)return{title:e.detail.giveordertitle,path:"/pagesC/shop/takegiveorder?payorderid="+e.detail.payorderid,imageUrl:e.detail.giveorderpic,desc:e.detail.giveordertitle};var t=this._sharewx(),i=t.path.split("?")[1]+"&seetype=circle";return{title:t.title,imageUrl:t.imageUrl,query:i}},methods:{getdata:function(){var e=this;e.loading=!0,o.get("ApiOrder/detail",{id:e.opt.id,channel:e.opt.channel},(function(t){e.loading=!1,1==t.status?(e.iscommentdp=t.iscommentdp,e.detail=t.detail,t.detail.pingce&&(e.detail.pingce=JSON.parse(t.detail.pingce)),e.prolist=t.prolist,e.shopset=t.shopset,e.storeinfo=t.storeinfo,e.lefttime=t.lefttime,e.codtxt=t.codtxt,e.pay_transfer_info=t.pay_transfer_info,e.payorder=t.payorder,e.invoice=t.invoice,e.storelist=t.storelist||[],e.showprice_dollar=t.showprice_dollar,t.lefttime>0&&(r=setInterval((function(){e.lefttime=e.lefttime-1,e.getdjs()}),1e3)),e.mendian_no_select=t.mendian_no_select,e.mendianArr=t.mendianArr,e.show_product_xieyi=t.show_product_xieyi,e.product_xieyi=t.product_xieyi,e.loaded(),e.detail.usegiveorder&&1==e.detail.usegiveorder&&e._sharemp({title:e.detail.giveordertitle,desc:e.detail.giveordertitle,link:o.globalData.pre_url+"/h5/"+o.globalData.aid+".html#/pagesC/shop/takegiveorder?payorderid="+e.detail.payorderid,pic:e.detail.giveorderpic}),e.detail_content=t.detail.freight_content,-1==e.detail.mdid&&e.storelist&&o.getLocation((function(t){var i=t.latitude,o=t.longitude;e.latitude=i,e.longitude=o;var r=e.storelist;for(var a in r)if(i&&o&&r[a].latitude&&r[a].longitude){var n=e.getDistance(i,o,r[a].latitude,r[a].longitude);r[a].juli=n}for(var a in r.sort((function(e,t){return e["juli"]-t["juli"]})),r)r[a].juli&&(r[a].juli="距离"+r[a].juli+"千米");e.storelist=r}))):t.msg?o.alert(t.msg,(function(){t.url&&o.goto(t.url)})):t.url?o.goto(t.url):o.alert("您无查看权限")}))},set_hexiao_code_member:function(e){this.hexiao_code_member=e.detail.value},hexiao:function(){var e=this;e.loading=!0,o.post("ApiOrder/hexiao",{orderid:e.opt.id,hexiao_code_member:e.hexiao_code_member},(function(t){e.loading=!1,1==t.status?(o.success(t.msg),e.closeHxqr(),setTimeout((function(){e.getdata()}),1e3)):o.error(t.msg)}))},getdjs:function(){var e=this,t=e.lefttime;if(t<=0)e.djs="00时00分00秒";else{var i=Math.floor(t/3600),o=Math.floor((t-3600*i)/60),r=t-3600*i-60*o,a=(i<10?"0":"")+i+"时"+(o<10?"0":"")+o+"分"+(r<10?"0":"")+r+"秒";e.djs=a}},todel:function(e){var t=e.currentTarget.dataset.id;o.confirm("确定要删除该订单吗?",(function(){o.showLoading("删除中"),o.post("ApiOrder/delOrder",{orderid:t},(function(e){o.showLoading(!1),o.success(e.msg),setTimeout((function(){o.goback(!0)}),1e3)}))}))},toclose:function(e){var t=this,i=e.currentTarget.dataset.id;o.confirm("确定要关闭该订单吗?",(function(){o.showLoading("提交中"),o.post("ApiOrder/closeOrder",{orderid:i},(function(e){o.showLoading(!1),o.success(e.msg),setTimeout((function(){t.getdata()}),1e3)}))}))},transferOrder:function(e){var t=e.currentTarget.dataset.orderid;o.showLoading(),o.post("ApiTransferOrderParentCheck/transferOrder",{id:t},(function(e){o.showLoading(!1),0==e.status?o.error(e.msg):(o.alert(e.msg),setTimeout((function(){this.getdata()}),1e3))}))},toevaluate:function(e){o.showLoading();var t=e.currentTarget.dataset.id;o.post("ApiOrder/pingceOrder",{id:t},(function(e){o.showLoading(!1),1==e.status?o.goto(e.url):o.error(e.msg)}))},viewReport:function(e){this.reportShow=!this.reportShow,o.showLoading();var t=this,i=e.currentTarget.dataset.id;o.post("ApiOrder/pingceOrder",{id:i},(function(e){o.showLoading(!1),2==e.status?t.reportArr=e.report_arr:o.error(e.msg)}))},changeReportDialog:function(){this.reportShow=!this.reportShow},orderCollect:function(t){var i=this,r=t.currentTarget.dataset.id;o.confirm("确定要收货吗?",(function(){o.showLoading("收货中"),"wx"==o.globalData.platform&&i.detail.wxpaylog&&1==i.detail.wxpaylog.is_upload_shipping_info?o.post("ApiOrder/orderCollectBefore",{orderid:r},(function(t){o.showLoading(!1),1==t.status?e.openBusinessView?e.openBusinessView({businessType:"weappOrderConfirm",extraData:{merchant_id:i.detail.wxpaylog.mch_id,merchant_trade_no:i.detail.wxpaylog.ordernum,transaction_id:i.detail.wxpaylog.transaction_id},success:function(e){console.log("openBusinessView success"),console.log(e),o.post("ApiOrder/orderCollect",{orderid:r},(function(e){o.showLoading(!1),o.success(e.msg),setTimeout((function(){i.getdata()}),1e3)}))},fail:function(e){console.log("openBusinessView fail"),console.log(e)},complete:function(){}}):(o.error("请升级微信版本"),console.log("openBusinessView error")):o.error(t.msg)})):o.post("ApiOrder/orderCollect",{orderid:r},(function(e){o.showLoading(!1),o.success(e.msg),setTimeout((function(){i.getdata()}),1e3)}))}))},showhxqr:function(e){this.hexiao_qr=e.currentTarget.dataset.hexiao_qr,this.$refs.dialogHxqr.open()},closeHxqr:function(){this.$refs.dialogHxqr.close()},showhxqr2:function(e){var t=this,r=e.currentTarget.dataset.num-e.currentTarget.dataset.hxnum;if(this.hxogid=e.currentTarget.dataset.id,r<=0)o.alert("没有剩余核销数量了");else{for(var a=[],n=0;n<r;n++)a.push(n+1+"");a.length>6?(t.hxnumlist=a,t.selecthxnumDialogShow=!0,t.hxnum=""):i.showActionSheet({itemList:a,success:function(e){e.tapIndex>=0&&(t.hxnum=a[e.tapIndex],t.gethxqr())}})}},gethxqr:function(){var e=this,t=this.hxnum,i=this.hxogid;i?t?(o.showLoading(),o.post("ApiOrder/getproducthxqr",{hxogid:i,hxnum:t},(function(t){o.showLoading(!1),0==t.status?o.alert(t.msg):(e.hexiao_qr=t.hexiao_qr,e.$refs.dialogHxqr.open())}))):o.alert("请选择核销数量"):o.alert("请选择要核销的商品")},hxnumRadioChange:function(e){var t=this,i=e.currentTarget.dataset.index;this.hxnum=this.hxnumlist[i],setTimeout((function(){t.selecthxnumDialogShow=!1,t.gethxqr()}),200)},hideSelecthxnumDialog:function(){this.selecthxnumDialogShow=!1},openLocation:function(e){var t=parseFloat(e.currentTarget.dataset.latitude),o=parseFloat(e.currentTarget.dataset.longitude),r=e.currentTarget.dataset.address;i.openLocation({latitude:t,longitude:o,name:r,address:r,scale:13})},openMendian:function(e){var t=e.currentTarget.dataset.storeinfo;o.goto("/pagesZ/shop/mendian?id="+t.id)},logistics:function(e){var t=e.currentTarget.dataset.express_com,i=e.currentTarget.dataset.express_no,r=e.currentTarget.dataset.express_content,a=e.currentTarget.dataset.express_type,n=this.prolist;if(console.log(r),r){for(var l in r=JSON.parse(r),r)if(r[l].express_ogids){var s=r[l].express_ogids.split(",");console.log(s);var d=[];for(var c in n)o.inArray(n[c].id+"",s)&&d.push(n[c]);r[l].express_oglist=d}this.express_content=r,this.$refs.dialogSelectExpress.open()}else o.goto("/pagesExt/order/logistics?express_com="+t+"&express_no="+i+"&type="+a)},hideSelectExpressDialog:function(){this.$refs.dialogSelectExpress.close()},doStoreShowAll:function(){this.storeshowall=!0},handleLinkClick:function(e){var t=/^(?:http(s)?\:)?\/\//;t.test(e)||(e="http://".concat(e)),o.goto(e)},showproductxieyi:function(e){var t=this,i=t.product_xieyi;t.proxieyi_content=i[e]?i[e].content:"",t.showproxieyi=1},hideproxieyi:function(){this.showproxieyi=0},giveordersharemp:function(){if("mp"==o.globalData.platform)var e="复制链接成功，或点击右上角发送给好友";else e="复制成功,快去分享吧";var t=this,r=o.globalData.pre_url+"/h5/"+o.globalData.aid+".html#/pagesC/shop/takegiveorder?scene=pid_"+o.globalData.mid+"&payorderid="+t.detail.payorderid+"&title=领礼物："+t.detail.giveordertitle;i.setClipboardData({data:r,success:function(){i.showToast({title:e,duration:3e3,icon:"none"})},fail:function(e){i.showToast({title:"复制失败",duration:2e3,icon:"none"})}})},giveordershareapp:function(){var e=this;i.showActionSheet({itemList:["发送给微信好友","分享到微信朋友圈"],success:function(t){if(t.tapIndex>=0){var r="WXSceneSession";1==t.tapIndex&&(r="WXSenceTimeline");var a={provider:"weixin",type:0};a.scene=r,a.title=e.detail.giveordertitle,a.summary="",a.href=o.globalData.pre_url+"/h5/"+o.globalData.aid+".html#/pagesC/shop/takegiveorder?scene=pid_"+o.globalData.mid+"&payorderid="+e.detail.payorderid+"&title=领礼物："+e.detail.giveordertitle,a.imageUrl=e.detail.giveorderpic;var n=o.globalData.initdata.sharelist;if(n)for(var l=0;l<n.length;l++)if(n[l]["indexurl"]==o.globalData.initdata.indexurl&&(a.title=n[l].title,a.summary=n[l].desc,a.imageUrl=n[l].pic,n[l].url)){var s=n[l].url;0===s.indexOf("/")&&(s=o.globalData.pre_url+"/h5/"+o.globalData.aid+".html#"+s),o.globalData.mid>0&&(s+=(-1===s.indexOf("?")?"?":"&")+"pid="+o.globalData.mid),a.href=s}i.share(a)}}})}},computed:{contentWithLinks:function(){var e,t=/https?:\/\/[^\s]+|www\.[^\s]+/gi,i=0,r=[];if(o.isNull(this.detail_content))return this.detail_content;if(this.detail_content){while(null!==(e=t.exec(this.detail_content)))e.index>i&&r.push({text:this.detail_content.substring(i,e.index)}),r.push({text:e[0],url:e[0]}),i=e.index+e[0].length;i<this.detail_content.length&&r.push({text:this.detail_content.substring(i)})}return r}}};t.default=a}).call(this,i(1)["default"],i(2)["default"])},1044:function(e,t,i){"use strict";i.r(t);var o=i(1045),r=i.n(o);for(var a in o)["default"].indexOf(a)<0&&function(e){i.d(t,e,(function(){return o[e]}))}(a);t["default"]=r.a},1045:function(e,t,i){}},[[1038,"common/runtime","common/vendor"]]]);
+require('../common/vendor.js');(global["webpackJsonp"] = global["webpackJsonp"] || []).push([["pagesExt/order/detail"],{
+
+/***/ 1054:
+/*!********************************************************************!*\
+  !*** D:/李爽/qianai365/main.js?{"page":"pagesExt%2Forder%2Fdetail"} ***!
+  \********************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+/* WEBPACK VAR INJECTION */(function(wx, createPage) {
+
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ 4);
+__webpack_require__(/*! uni-pages */ 26);
+var _vue = _interopRequireDefault(__webpack_require__(/*! vue */ 25));
+var _detail = _interopRequireDefault(__webpack_require__(/*! ./pagesExt/order/detail.vue */ 1055));
+// @ts-ignore
+wx.__webpack_require_UNI_MP_PLUGIN__ = __webpack_require__;
+createPage(_detail.default);
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/wx.js */ 1)["default"], __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["createPage"]))
+
+/***/ }),
+
+/***/ 1055:
+/*!*************************************************!*\
+  !*** D:/李爽/qianai365/pagesExt/order/detail.vue ***!
+  \*************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _detail_vue_vue_type_template_id_c6eb16b4___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./detail.vue?vue&type=template&id=c6eb16b4& */ 1056);
+/* harmony import */ var _detail_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./detail.vue?vue&type=script&lang=js& */ 1058);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _detail_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _detail_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+/* harmony import */ var _detail_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./detail.vue?vue&type=style&index=0&lang=css& */ 1060);
+/* harmony import */ var _E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/runtime/componentNormalizer.js */ 36);
+
+var renderjs
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _detail_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _detail_vue_vue_type_template_id_c6eb16b4___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _detail_vue_vue_type_template_id_c6eb16b4___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null,
+  false,
+  _detail_vue_vue_type_template_id_c6eb16b4___WEBPACK_IMPORTED_MODULE_0__["components"],
+  renderjs
+)
+
+component.options.__file = "pagesExt/order/detail.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ 1056:
+/*!********************************************************************************!*\
+  !*** D:/李爽/qianai365/pagesExt/order/detail.vue?vue&type=template&id=c6eb16b4& ***!
+  \********************************************************************************/
+/*! exports provided: render, staticRenderFns, recyclableRender, components */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_detail_vue_vue_type_template_id_c6eb16b4___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--17-0!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-uni-app-loader/page-meta.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./detail.vue?vue&type=template&id=c6eb16b4& */ 1057);
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_detail_vue_vue_type_template_id_c6eb16b4___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_detail_vue_vue_type_template_id_c6eb16b4___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return _E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_detail_vue_vue_type_template_id_c6eb16b4___WEBPACK_IMPORTED_MODULE_0__["recyclableRender"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "components", function() { return _E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_detail_vue_vue_type_template_id_c6eb16b4___WEBPACK_IMPORTED_MODULE_0__["components"]; });
+
+
+
+/***/ }),
+
+/***/ 1057:
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--17-0!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-uni-app-loader/page-meta.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/李爽/qianai365/pagesExt/order/detail.vue?vue&type=template&id=c6eb16b4& ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns, recyclableRender, components */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return recyclableRender; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "components", function() { return components; });
+var components
+try {
+  components = {
+    uniPopup: function () {
+      return Promise.all(/*! import() | components/uni-popup/uni-popup */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/uni-popup/uni-popup")]).then(__webpack_require__.bind(null, /*! @/components/uni-popup/uni-popup.vue */ 4627))
+    },
+    parse: function () {
+      return Promise.all(/*! import() | components/parse/parse */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/parse/parse")]).then(__webpack_require__.bind(null, /*! @/components/parse/parse.vue */ 4683))
+    },
+    loading: function () {
+      return __webpack_require__.e(/*! import() | components/loading/loading */ "components/loading/loading").then(__webpack_require__.bind(null, /*! @/components/loading/loading.vue */ 4662))
+    },
+    dpTabbar: function () {
+      return __webpack_require__.e(/*! import() | components/dp-tabbar/dp-tabbar */ "components/dp-tabbar/dp-tabbar").then(__webpack_require__.bind(null, /*! @/components/dp-tabbar/dp-tabbar.vue */ 4641))
+    },
+    popmsg: function () {
+      return __webpack_require__.e(/*! import() | components/popmsg/popmsg */ "components/popmsg/popmsg").then(__webpack_require__.bind(null, /*! @/components/popmsg/popmsg.vue */ 4655))
+    },
+    wxxieyi: function () {
+      return __webpack_require__.e(/*! import() | components/wxxieyi/wxxieyi */ "components/wxxieyi/wxxieyi").then(__webpack_require__.bind(null, /*! @/components/wxxieyi/wxxieyi.vue */ 4669))
+    },
+  }
+} catch (e) {
+  if (
+    e.message.indexOf("Cannot find module") !== -1 &&
+    e.message.indexOf(".vue") !== -1
+  ) {
+    console.error(e.message)
+    console.error("1. 排查组件名称拼写是否正确")
+    console.error(
+      "2. 排查组件是否符合 easycom 规范，文档：https://uniapp.dcloud.net.cn/collocation/pages?id=easycom"
+    )
+    console.error(
+      "3. 若组件不符合 easycom 规范，需手动引入，并在 components 中注册该组件"
+    )
+  } else {
+    throw e
+  }
+}
+var render = function () {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  var m0 =
+    _vm.isload &&
+    _vm.detail.status == 0 &&
+    _vm.detail.paytypeid == 5 &&
+    _vm.detail.transfer_check == 1
+      ? _vm.t("转账汇款")
+      : null
+  var m1 =
+    _vm.isload &&
+    _vm.detail.status == 0 &&
+    _vm.detail.paytypeid == 5 &&
+    _vm.detail.transfer_check == 0
+      ? _vm.t("转账汇款")
+      : null
+  var m2 =
+    _vm.isload &&
+    _vm.detail.status == 0 &&
+    _vm.detail.paytypeid == 5 &&
+    _vm.detail.transfer_check == -1
+      ? _vm.t("转账汇款")
+      : null
+  var g0 =
+    _vm.isload && _vm.detail.is_pingce != 1 && _vm.detail.mdid == -1
+      ? _vm.storeshowall == false && _vm.storelist.length > 5
+      : null
+  var g1 =
+    _vm.isload &&
+    _vm.detail.is_pingce != 1 &&
+    !(_vm.detail.mdid == -1) &&
+    _vm.mendian_no_select == 1
+      ? _vm.storeshowall == false && _vm.mendianArr.length > 5
+      : null
+  var m3 =
+    _vm.isload &&
+    _vm.detail.is_pingce != 1 &&
+    !(_vm.detail.mdid == -1) &&
+    !(_vm.mendian_no_select == 1) &&
+    _vm.detail.freight_type == 1
+      ? _vm.isNull(_vm.storeinfo)
+      : null
+  var l0 = _vm.isload
+    ? _vm.__map(_vm.prolist, function (item, idx) {
+        var $orig = _vm.__get_orig(item)
+        var m4 = !(item.product_type && item.product_type == 2)
+          ? !_vm.isNull(item.service_fee) && item.service_fee > 0
+          : null
+        var m5 =
+          !(item.product_type && item.product_type == 2) && m4
+            ? _vm.t("服务费")
+            : null
+        var m6 = !(item.product_type && item.product_type == 2)
+          ? !_vm.isNull(item.freezemoney_price) && item.freezemoney_price > 0
+          : null
+        var m7 =
+          !(item.product_type && item.product_type == 2) && m6
+            ? _vm.t("冻结资金")
+            : null
+        return {
+          $orig: $orig,
+          m4: m4,
+          m5: m5,
+          m6: m6,
+          m7: m7,
+        }
+      })
+    : null
+  var m8 = _vm.isload
+    ? !_vm.isNull(_vm.detail.service_fee) && _vm.detail.service_fee > 0
+    : null
+  var m9 = _vm.isload && m8 ? _vm.t("服务费") : null
+  var m10 = _vm.isload
+    ? !_vm.isNull(_vm.detail.total_freezemoney_price) &&
+      _vm.detail.total_freezemoney_price > 0
+    : null
+  var m11 = _vm.isload && m10 ? _vm.t("冻结资金") : null
+  var m12 = _vm.isload && _vm.detail.leveldk_money > 0 ? _vm.t("会员") : null
+  var m13 = _vm.isload && _vm.detail.weight_price > 0 ? _vm.t("包装费") : null
+  var m14 = _vm.isload && _vm.detail.coupon_money > 0 ? _vm.t("优惠券") : null
+  var m15 = _vm.isload && _vm.detail.scoredk_money > 0 ? _vm.t("积分") : null
+  var m16 = _vm.isload && _vm.detail.dec_money > 0 ? _vm.t("余额") : null
+  var m17 =
+    _vm.isload && _vm.detail.silvermoneydec && _vm.detail.silvermoneydec > 0
+      ? _vm.t("银值")
+      : null
+  var m18 =
+    _vm.isload && _vm.detail.goldmoneydec && _vm.detail.goldmoneydec > 0
+      ? _vm.t("金值")
+      : null
+  var m19 =
+    _vm.isload && _vm.detail.shopscoredk_money > 0 ? _vm.t("产品积分") : null
+  var m20 = _vm.isload
+    ? !_vm.isNull(_vm.detail.service_fee_money) &&
+      _vm.detail.service_fee_money > 0
+    : null
+  var m21 = _vm.isload && m20 ? _vm.t("服务费") : null
+  var m22 = _vm.isload
+    ? !_vm.isNull(_vm.detail.total_freezemoney_price) &&
+      _vm.detail.total_freezemoney_price > 0
+    : null
+  var m23 = _vm.isload && m22 ? _vm.t("冻结资金") : null
+  var m24 =
+    _vm.isload && _vm.detail.combine_money && _vm.detail.combine_money > 0
+      ? _vm.t("余额")
+      : null
+  var m25 = _vm.isload && _vm.detail.is_yuanbao_pay == 1 ? _vm.t("元宝") : null
+  var g2 = _vm.isload ? _vm.detail.formdata.length : null
+  var l1 =
+    _vm.isload && _vm.show_product_xieyi && _vm.product_xieyi
+      ? _vm.__map(_vm.product_xieyi, function (xieyi_item, xieyi_index) {
+          var $orig = _vm.__get_orig(xieyi_item)
+          var m26 = _vm.t("color1")
+          return {
+            $orig: $orig,
+            m26: m26,
+          }
+        })
+      : null
+  var m27 =
+    _vm.isload &&
+    _vm.fromfenxiao == 0 &&
+    _vm.detail.status == 0 &&
+    _vm.detail.paytypeid != 5
+      ? _vm.t("color1")
+      : null
+  var m28 =
+    _vm.isload &&
+    _vm.fromfenxiao == 0 &&
+    _vm.detail.status == 0 &&
+    _vm.detail.paytypeid == 5 &&
+    _vm.detail.transfer_check == 1
+      ? _vm.t("color1")
+      : null
+  var m29 =
+    _vm.isload &&
+    _vm.fromfenxiao == 0 &&
+    _vm.detail.status == 0 &&
+    _vm.detail.paytypeid == 5 &&
+    _vm.detail.transfer_check == 0
+      ? _vm.t("color1")
+      : null
+  var m30 =
+    _vm.isload &&
+    _vm.fromfenxiao == 0 &&
+    _vm.detail.status == 0 &&
+    _vm.detail.paytypeid == 5 &&
+    _vm.detail.transfer_check == -1
+      ? _vm.t("color1")
+      : null
+  var g3 =
+    _vm.isload && _vm.fromfenxiao == 0
+      ? [1, 2, 3].includes(_vm.detail.status) && _vm.invoice
+      : null
+  var m31 =
+    _vm.isload &&
+    _vm.fromfenxiao == 0 &&
+    _vm.detail.is_pingce == 1 &&
+    (_vm.detail.status == 1 ||
+      _vm.detail.status == 2 ||
+      _vm.detail.status == 3) &&
+    _vm.detail.pingce_status == 2
+      ? _vm.t("color1")
+      : null
+  var m32 =
+    _vm.isload &&
+    _vm.fromfenxiao == 0 &&
+    _vm.detail.is_pingce == 1 &&
+    (_vm.detail.status == 1 ||
+      _vm.detail.status == 2 ||
+      _vm.detail.status == 3) &&
+    !(_vm.detail.pingce_status == 2)
+      ? _vm.t("color1")
+      : null
+  var m33 =
+    _vm.isload &&
+    _vm.fromfenxiao == 0 &&
+    _vm.detail.status == 2 &&
+    _vm.detail.can_collect &&
+    _vm.detail.paytypeid != "4" &&
+    (_vm.detail.balance_pay_status == 1 || _vm.detail.balance_price == 0)
+      ? _vm.t("color1")
+      : null
+  var m34 =
+    _vm.isload &&
+    _vm.fromfenxiao == 0 &&
+    _vm.detail.status == 2 &&
+    _vm.detail.balance_pay_status == 0 &&
+    _vm.detail.balance_price > 0
+      ? _vm.t("color1")
+      : null
+  var m35 =
+    _vm.isload &&
+    _vm.fromfenxiao == 0 &&
+    _vm.detail.bid > 0 &&
+    _vm.detail.status == 3 &&
+    _vm.iscommentdp == 0
+      ? _vm.t("color1")
+      : null
+  var m36 = _vm.isload && _vm.detail.hexiao_code_member ? _vm.t("color1") : null
+  var l2 =
+    _vm.isload && _vm.selecthxnumDialogShow
+      ? _vm.__map(_vm.hxnumlist, function (item, index) {
+          var $orig = _vm.__get_orig(item)
+          var m37 = _vm.hxnum == item ? _vm.t("color1") : null
+          return {
+            $orig: $orig,
+            m37: m37,
+          }
+        })
+      : null
+  var m38 = _vm.isload && _vm.showproxieyi ? _vm.t("color1") : null
+  var m39 = _vm.isload && _vm.showproxieyi ? _vm.t("color1rgb") : null
+  _vm.$mp.data = Object.assign(
+    {},
+    {
+      $root: {
+        m0: m0,
+        m1: m1,
+        m2: m2,
+        g0: g0,
+        g1: g1,
+        m3: m3,
+        l0: l0,
+        m8: m8,
+        m9: m9,
+        m10: m10,
+        m11: m11,
+        m12: m12,
+        m13: m13,
+        m14: m14,
+        m15: m15,
+        m16: m16,
+        m17: m17,
+        m18: m18,
+        m19: m19,
+        m20: m20,
+        m21: m21,
+        m22: m22,
+        m23: m23,
+        m24: m24,
+        m25: m25,
+        g2: g2,
+        l1: l1,
+        m27: m27,
+        m28: m28,
+        m29: m29,
+        m30: m30,
+        g3: g3,
+        m31: m31,
+        m32: m32,
+        m33: m33,
+        m34: m34,
+        m35: m35,
+        m36: m36,
+        l2: l2,
+        m38: m38,
+        m39: m39,
+      },
+    }
+  )
+}
+var recyclableRender = false
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ 1058:
+/*!**************************************************************************!*\
+  !*** D:/李爽/qianai365/pagesExt/order/detail.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _E_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_detail_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!./node_modules/babel-loader/lib!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--13-1!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/script.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./detail.vue?vue&type=script&lang=js& */ 1059);
+/* harmony import */ var _E_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_detail_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_E_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_detail_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _E_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_detail_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _E_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_detail_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_E_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_detail_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ 1059:
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--13-1!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/script.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/李爽/qianai365/pagesExt/order/detail.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+/* WEBPACK VAR INJECTION */(function(wx, uni) {
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+var app = getApp();
+var interval = null;
+var _default = {
+  data: function data() {
+    return {
+      opt: {},
+      loading: false,
+      isload: false,
+      menuindex: -1,
+      pre_url: app.globalData.pre_url,
+      prodata: '',
+      djs: '',
+      iscommentdp: "",
+      detail: "",
+      payorder: {},
+      prolist: "",
+      shopset: "",
+      storeinfo: "",
+      lefttime: "",
+      codtxt: "",
+      pay_transfer_info: {},
+      invoice: 0,
+      selectExpressShow: false,
+      express_content: '',
+      fromfenxiao: 0,
+      hexiao_code_member: '',
+      showprice_dollar: false,
+      hexiao_qr: '',
+      selecthxnumDialogShow: false,
+      hxogid: '',
+      hxnum: '',
+      hxnumlist: [],
+      storelist: [],
+      storeshowall: false,
+      mendian_no_select: 0,
+      mendianArr: [],
+      detail_content: '',
+      email: '',
+      show_product_xieyi: 0,
+      //是否展示产品协议
+      product_xieyi: [],
+      //产品协议列表
+      showproxieyi: 0,
+      //是否展示产品协议弹窗
+      proxieyi_content: '',
+      //产品协议内容
+      reportShow: false,
+      //测评报告
+      reportArr: {} //报告列表
+    };
+  },
+
+  onLoad: function onLoad(opt) {
+    this.opt = app.getopts(opt);
+    if (this.opt && this.opt.fromfenxiao && this.opt.fromfenxiao == '1') {
+      this.fromfenxiao = 1;
+    }
+    this.getdata();
+  },
+  onPullDownRefresh: function onPullDownRefresh() {
+    this.getdata();
+  },
+  onUnload: function onUnload() {
+    clearInterval(interval);
+  },
+  onShareAppMessage: function onShareAppMessage() {
+    var that = this;
+    if (that.detail.usegiveorder && that.detail.usegiveorder == 1) {
+      return {
+        title: that.detail.giveordertitle,
+        path: '/pagesC/shop/takegiveorder?payorderid=' + that.detail.payorderid,
+        imageUrl: that.detail.giveorderpic,
+        desc: that.detail.giveordertitle
+      };
+    }
+    return this._sharewx();
+  },
+  onShareTimeline: function onShareTimeline() {
+    var that = this;
+    if (that.detail.usegiveorder && that.detail.usegiveorder == 1) {
+      return {
+        title: that.detail.giveordertitle,
+        path: '/pagesC/shop/takegiveorder?payorderid=' + that.detail.payorderid,
+        imageUrl: that.detail.giveorderpic,
+        desc: that.detail.giveordertitle
+      };
+    }
+    var sharewxdata = this._sharewx();
+    var query = sharewxdata.path.split('?')[1] + '&seetype=circle';
+    return {
+      title: sharewxdata.title,
+      imageUrl: sharewxdata.imageUrl,
+      query: query
+    };
+  },
+  methods: {
+    getdata: function getdata() {
+      var that = this;
+      that.loading = true;
+      app.get('ApiOrder/detail', {
+        id: that.opt.id,
+        channel: that.opt.channel
+      }, function (res) {
+        that.loading = false;
+        if (res.status == 1) {
+          that.iscommentdp = res.iscommentdp, that.detail = res.detail;
+          // 判断当前值存不存在					
+          if (res.detail.pingce) {
+            that.detail.pingce = JSON.parse(res.detail.pingce);
+          }
+          that.prolist = res.prolist;
+          that.shopset = res.shopset;
+          that.storeinfo = res.storeinfo;
+          that.lefttime = res.lefttime;
+          that.codtxt = res.codtxt;
+          that.pay_transfer_info = res.pay_transfer_info;
+          that.payorder = res.payorder;
+          that.invoice = res.invoice;
+          that.storelist = res.storelist || [];
+          that.showprice_dollar = res.showprice_dollar;
+          if (res.lefttime > 0) {
+            interval = setInterval(function () {
+              that.lefttime = that.lefttime - 1;
+              that.getdjs();
+            }, 1000);
+          }
+          that.mendian_no_select = res.mendian_no_select;
+          that.mendianArr = res.mendianArr;
+          that.show_product_xieyi = res.show_product_xieyi;
+          that.product_xieyi = res.product_xieyi;
+          that.loaded();
+
+          //订单赠好友
+          if (that.detail.usegiveorder && that.detail.usegiveorder == 1) {
+            that._sharemp({
+              title: that.detail.giveordertitle,
+              desc: that.detail.giveordertitle,
+              link: app.globalData.pre_url + '/h5/' + app.globalData.aid + '.html#/pagesC/shop/takegiveorder?payorderid=' + that.detail.payorderid,
+              pic: that.detail.giveorderpic
+            });
+          }
+          that.detail_content = res.detail.freight_content;
+          if (that.detail.mdid == -1 && that.storelist) {
+            app.getLocation(function (res) {
+              var latitude = res.latitude;
+              var longitude = res.longitude;
+              that.latitude = latitude;
+              that.longitude = longitude;
+              var storelist = that.storelist;
+              for (var x in storelist) {
+                if (latitude && longitude && storelist[x].latitude && storelist[x].longitude) {
+                  var juli = that.getDistance(latitude, longitude, storelist[x].latitude, storelist[x].longitude);
+                  storelist[x].juli = juli;
+                }
+              }
+              storelist.sort(function (a, b) {
+                return a["juli"] - b["juli"];
+              });
+              for (var x in storelist) {
+                if (storelist[x].juli) {
+                  storelist[x].juli = '距离' + storelist[x].juli + '千米';
+                }
+              }
+              that.storelist = storelist;
+            });
+          }
+        } else {
+          if (res.msg) {
+            app.alert(res.msg, function () {
+              if (res.url) app.goto(res.url);
+            });
+          } else if (res.url) {
+            app.goto(res.url);
+          } else {
+            app.alert('您无查看权限');
+          }
+        }
+      });
+    },
+    set_hexiao_code_member: function set_hexiao_code_member(e) {
+      this.hexiao_code_member = e.detail.value;
+    },
+    hexiao: function hexiao() {
+      var that = this;
+      that.loading = true;
+      app.post('ApiOrder/hexiao', {
+        orderid: that.opt.id,
+        hexiao_code_member: that.hexiao_code_member
+      }, function (res) {
+        that.loading = false;
+        if (res.status != 1) {
+          app.error(res.msg);
+          return;
+        }
+        app.success(res.msg);
+        that.closeHxqr();
+        setTimeout(function () {
+          that.getdata();
+        }, 1000);
+      });
+    },
+    getdjs: function getdjs() {
+      var that = this;
+      var totalsec = that.lefttime;
+      if (totalsec <= 0) {
+        that.djs = '00时00分00秒';
+      } else {
+        var houer = Math.floor(totalsec / 3600);
+        var min = Math.floor((totalsec - houer * 3600) / 60);
+        var sec = totalsec - houer * 3600 - min * 60;
+        var djs = (houer < 10 ? '0' : '') + houer + '时' + (min < 10 ? '0' : '') + min + '分' + (sec < 10 ? '0' : '') + sec + '秒';
+        that.djs = djs;
+      }
+    },
+    todel: function todel(e) {
+      var that = this;
+      var orderid = e.currentTarget.dataset.id;
+      app.confirm('确定要删除该订单吗?', function () {
+        app.showLoading('删除中');
+        app.post('ApiOrder/delOrder', {
+          orderid: orderid
+        }, function (data) {
+          app.showLoading(false);
+          app.success(data.msg);
+          setTimeout(function () {
+            app.goback(true);
+          }, 1000);
+        });
+      });
+    },
+    toclose: function toclose(e) {
+      var that = this;
+      var orderid = e.currentTarget.dataset.id;
+      app.confirm('确定要关闭该订单吗?', function () {
+        app.showLoading('提交中');
+        app.post('ApiOrder/closeOrder', {
+          orderid: orderid
+        }, function (data) {
+          app.showLoading(false);
+          app.success(data.msg);
+          setTimeout(function () {
+            that.getdata();
+          }, 1000);
+        });
+      });
+    },
+    //转单上级审核
+    transferOrder: function transferOrder(e) {
+      var orderid = e.currentTarget.dataset.orderid;
+      app.showLoading();
+      app.post('ApiTransferOrderParentCheck/transferOrder', {
+        id: orderid
+      }, function (data) {
+        app.showLoading(false);
+        if (data.status == 0) {
+          app.error(data.msg);
+        } else {
+          app.alert(data.msg);
+          setTimeout(function () {
+            this.getdata();
+          }, 1000);
+        }
+      });
+    },
+    //查看评测状态和跳转链接
+    toevaluate: function toevaluate(e) {
+      app.showLoading();
+      var that = this;
+      var orderid = e.currentTarget.dataset.id;
+      app.post('ApiOrder/pingceOrder', {
+        id: orderid
+      }, function (data) {
+        app.showLoading(false);
+        if (data.status == 1) app.goto(data.url);else app.error(data.msg);
+      });
+    },
+    //查看评测报告
+    viewReport: function viewReport(e) {
+      this.reportShow = !this.reportShow;
+      app.showLoading();
+      var that = this;
+      var orderid = e.currentTarget.dataset.id;
+      app.post('ApiOrder/pingceOrder', {
+        id: orderid
+      }, function (data) {
+        app.showLoading(false);
+        if (data.status == 2) that.reportArr = data.report_arr;else app.error(data.msg);
+      });
+    },
+    changeReportDialog: function changeReportDialog() {
+      this.reportShow = !this.reportShow;
+    },
+    orderCollect: function orderCollect(e) {
+      var that = this;
+      var orderid = e.currentTarget.dataset.id;
+      app.confirm('确定要收货吗?', function () {
+        app.showLoading('收货中');
+        if (app.globalData.platform == 'wx' && that.detail.wxpaylog && that.detail.wxpaylog.is_upload_shipping_info == 1) {
+          app.post('ApiOrder/orderCollectBefore', {
+            orderid: orderid
+          }, function (data) {
+            app.showLoading(false);
+            if (data.status != 1) {
+              app.error(data.msg);
+              return;
+            } else {
+              if (wx.openBusinessView) {
+                wx.openBusinessView({
+                  businessType: 'weappOrderConfirm',
+                  extraData: {
+                    merchant_id: that.detail.wxpaylog.mch_id,
+                    merchant_trade_no: that.detail.wxpaylog.ordernum,
+                    transaction_id: that.detail.wxpaylog.transaction_id
+                  },
+                  success: function success(res) {
+                    //dosomething
+                    console.log('openBusinessView success');
+                    console.log(res);
+                    app.post('ApiOrder/orderCollect', {
+                      orderid: orderid
+                    }, function (data2) {
+                      app.showLoading(false);
+                      app.success(data2.msg);
+                      setTimeout(function () {
+                        that.getdata();
+                      }, 1000);
+                    });
+                  },
+                  fail: function fail(err) {
+                    //dosomething
+                    console.log('openBusinessView fail');
+                    console.log(err);
+                  },
+                  complete: function complete() {
+                    //dosomething
+                  }
+                });
+              } else {
+                //引导用户升级微信版本
+                app.error('请升级微信版本');
+                console.log('openBusinessView error');
+              }
+            }
+          });
+        } else {
+          app.post('ApiOrder/orderCollect', {
+            orderid: orderid
+          }, function (data) {
+            app.showLoading(false);
+            app.success(data.msg);
+            setTimeout(function () {
+              that.getdata();
+            }, 1000);
+          });
+        }
+      });
+    },
+    showhxqr: function showhxqr(e) {
+      this.hexiao_qr = e.currentTarget.dataset.hexiao_qr;
+      this.$refs.dialogHxqr.open();
+    },
+    closeHxqr: function closeHxqr() {
+      this.$refs.dialogHxqr.close();
+    },
+    showhxqr2: function showhxqr2(e) {
+      var that = this;
+      var leftnum = e.currentTarget.dataset.num - e.currentTarget.dataset.hxnum;
+      this.hxogid = e.currentTarget.dataset.id;
+      if (leftnum <= 0) {
+        app.alert('没有剩余核销数量了');
+        return;
+      }
+      var hxnumlist = [];
+      for (var i = 0; i < leftnum; i++) {
+        hxnumlist.push(i + 1 + '');
+      }
+      if (hxnumlist.length > 6) {
+        that.hxnumlist = hxnumlist;
+        that.selecthxnumDialogShow = true;
+        that.hxnum = '';
+      } else {
+        uni.showActionSheet({
+          itemList: hxnumlist,
+          success: function success(res) {
+            if (res.tapIndex >= 0) {
+              that.hxnum = hxnumlist[res.tapIndex];
+              that.gethxqr();
+            }
+          }
+        });
+      }
+    },
+    gethxqr: function gethxqr() {
+      var that = this;
+      var hxnum = this.hxnum;
+      var hxogid = this.hxogid;
+      if (!hxogid) {
+        app.alert('请选择要核销的商品');
+        return;
+      }
+      if (!hxnum) {
+        app.alert('请选择核销数量');
+        return;
+      }
+      app.showLoading();
+      app.post('ApiOrder/getproducthxqr', {
+        hxogid: hxogid,
+        hxnum: hxnum
+      }, function (data) {
+        app.showLoading(false);
+        if (data.status == 0) {
+          app.alert(data.msg);
+        } else {
+          that.hexiao_qr = data.hexiao_qr;
+          that.$refs.dialogHxqr.open();
+        }
+      });
+    },
+    hxnumRadioChange: function hxnumRadioChange(e) {
+      var that = this;
+      var index = e.currentTarget.dataset.index;
+      this.hxnum = this.hxnumlist[index];
+      setTimeout(function () {
+        that.selecthxnumDialogShow = false;
+        that.gethxqr();
+      }, 200);
+    },
+    hideSelecthxnumDialog: function hideSelecthxnumDialog() {
+      this.selecthxnumDialogShow = false;
+    },
+    openLocation: function openLocation(e) {
+      var latitude = parseFloat(e.currentTarget.dataset.latitude);
+      var longitude = parseFloat(e.currentTarget.dataset.longitude);
+      var address = e.currentTarget.dataset.address;
+      uni.openLocation({
+        latitude: latitude,
+        longitude: longitude,
+        name: address,
+        address: address,
+        scale: 13
+      });
+    },
+    openMendian: function openMendian(e) {
+      var storeinfo = e.currentTarget.dataset.storeinfo;
+      app.goto('/pagesZ/shop/mendian?id=' + storeinfo.id);
+    },
+    logistics: function logistics(e) {
+      var express_com = e.currentTarget.dataset.express_com;
+      var express_no = e.currentTarget.dataset.express_no;
+      var express_content = e.currentTarget.dataset.express_content;
+      var express_type = e.currentTarget.dataset.express_type;
+      var prolist = this.prolist;
+      console.log(express_content);
+      if (!express_content) {
+        app.goto('/pagesExt/order/logistics?express_com=' + express_com + '&express_no=' + express_no + '&type=' + express_type);
+      } else {
+        express_content = JSON.parse(express_content);
+        for (var i in express_content) {
+          if (express_content[i].express_ogids) {
+            var express_ogids = express_content[i].express_ogids.split(',');
+            console.log(express_ogids);
+            var express_oglist = [];
+            for (var j in prolist) {
+              if (app.inArray(prolist[j].id + '', express_ogids)) {
+                express_oglist.push(prolist[j]);
+              }
+            }
+            express_content[i].express_oglist = express_oglist;
+          }
+        }
+        this.express_content = express_content;
+        this.$refs.dialogSelectExpress.open();
+      }
+    },
+    hideSelectExpressDialog: function hideSelectExpressDialog() {
+      this.$refs.dialogSelectExpress.close();
+    },
+    doStoreShowAll: function doStoreShowAll() {
+      this.storeshowall = true;
+    },
+    handleLinkClick: function handleLinkClick(url) {
+      //是否包含http或https
+      var regex = /^(?:http(s)?\:)?\/\//;
+      if (!regex.test(url)) {
+        url = "http://".concat(url);
+      }
+      app.goto(url);
+    },
+    showproductxieyi: function showproductxieyi(xieyi_index) {
+      var that = this;
+      var product_xieyi = that.product_xieyi;
+      that.proxieyi_content = product_xieyi[xieyi_index] ? product_xieyi[xieyi_index].content : '';
+      that.showproxieyi = 1;
+    },
+    hideproxieyi: function hideproxieyi() {
+      this.showproxieyi = 0;
+    },
+    giveordersharemp: function giveordersharemp() {
+      if (app.globalData.platform == 'mp') {
+        var msg = '复制链接成功，或点击右上角发送给好友';
+      } else {
+        var msg = '复制成功,快去分享吧';
+      }
+      var that = this;
+      var shareLink = app.globalData.pre_url + '/h5/' + app.globalData.aid + '.html#/pagesC/shop/takegiveorder?scene=pid_' + app.globalData.mid + '&payorderid=' + that.detail.payorderid + '&title=领礼物：' + that.detail.giveordertitle;
+      uni.setClipboardData({
+        data: shareLink,
+        success: function success() {
+          uni.showToast({
+            title: msg,
+            duration: 3000,
+            icon: 'none'
+          });
+        },
+        fail: function fail(err) {
+          uni.showToast({
+            title: '复制失败',
+            duration: 2000,
+            icon: 'none'
+          });
+        }
+      });
+    },
+    giveordershareapp: function giveordershareapp() {
+      var that = this;
+      uni.showActionSheet({
+        itemList: ['发送给微信好友', '分享到微信朋友圈'],
+        success: function success(res) {
+          if (res.tapIndex >= 0) {
+            var scene = 'WXSceneSession';
+            if (res.tapIndex == 1) {
+              scene = 'WXSenceTimeline';
+            }
+            var sharedata = {};
+            sharedata.provider = 'weixin';
+            sharedata.type = 0;
+            sharedata.scene = scene;
+            sharedata.title = that.detail.giveordertitle;
+            sharedata.summary = '';
+            sharedata.href = app.globalData.pre_url + '/h5/' + app.globalData.aid + '.html#/pagesC/shop/takegiveorder?scene=pid_' + app.globalData.mid + '&payorderid=' + that.detail.payorderid + '&title=领礼物：' + that.detail.giveordertitle;
+            sharedata.imageUrl = that.detail.giveorderpic;
+            var sharelist = app.globalData.initdata.sharelist;
+            if (sharelist) {
+              for (var i = 0; i < sharelist.length; i++) {
+                if (sharelist[i]['indexurl'] == app.globalData.initdata.indexurl) {
+                  sharedata.title = sharelist[i].title;
+                  sharedata.summary = sharelist[i].desc;
+                  sharedata.imageUrl = sharelist[i].pic;
+                  if (sharelist[i].url) {
+                    var sharelink = sharelist[i].url;
+                    if (sharelink.indexOf('/') === 0) {
+                      sharelink = app.globalData.pre_url + '/h5/' + app.globalData.aid + '.html#' + sharelink;
+                    }
+                    if (app.globalData.mid > 0) {
+                      sharelink += (sharelink.indexOf('?') === -1 ? '?' : '&') + 'pid=' + app.globalData.mid;
+                    }
+                    sharedata.href = sharelink;
+                  }
+                }
+              }
+            }
+            uni.share(sharedata);
+          }
+        }
+      });
+    }
+  },
+  computed: {
+    contentWithLinks: function contentWithLinks() {
+      // 使用正则表达式匹配链接
+      var urlRegex = /https?:\/\/[^\s]+|www\.[^\s]+/gi;
+      var match;
+      var lastIndex = 0;
+      var result = [];
+      if (app.isNull(this.detail_content)) {
+        return this.detail_content;
+      }
+      if (this.detail_content) {
+        // 遍历所有匹配的链接
+        while ((match = urlRegex.exec(this.detail_content)) !== null) {
+          // 添加文本部分
+          if (match.index > lastIndex) {
+            result.push({
+              text: this.detail_content.substring(lastIndex, match.index)
+            });
+          }
+          // 添加链接部分
+          result.push({
+            text: match[0],
+            url: match[0]
+          });
+          lastIndex = match.index + match[0].length;
+        }
+
+        // 添加剩余的文本部分
+        if (lastIndex < this.detail_content.length) {
+          result.push({
+            text: this.detail_content.substring(lastIndex)
+          });
+        }
+      }
+      return result;
+    }
+  }
+};
+exports.default = _default;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/wx.js */ 1)["default"], __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
+
+/***/ }),
+
+/***/ 1060:
+/*!**********************************************************************************!*\
+  !*** D:/李爽/qianai365/pagesExt/order/detail.vue?vue&type=style&index=0&lang=css& ***!
+  \**********************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _E_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_E_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_E_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_detail_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!./node_modules/mini-css-extract-plugin/dist/loader.js??ref--6-oneOf-1-0!./node_modules/css-loader/dist/cjs.js??ref--6-oneOf-1-1!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--6-oneOf-1-2!./node_modules/postcss-loader/src??ref--6-oneOf-1-3!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./detail.vue?vue&type=style&index=0&lang=css& */ 1061);
+/* harmony import */ var _E_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_E_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_E_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_detail_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_E_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_E_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_E_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_detail_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _E_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_E_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_E_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_detail_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _E_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_E_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_E_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_detail_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_E_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_E_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_E_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_E_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_detail_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ 1061:
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/mini-css-extract-plugin/dist/loader.js??ref--6-oneOf-1-0!./node_modules/css-loader/dist/cjs.js??ref--6-oneOf-1-1!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--6-oneOf-1-2!./node_modules/postcss-loader/src??ref--6-oneOf-1-3!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/李爽/qianai365/pagesExt/order/detail.vue?vue&type=style&index=0&lang=css& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+// extracted by mini-css-extract-plugin
+    if(false) { var cssReload; }
+  
+
+/***/ })
+
+},[[1054,"common/runtime","common/vendor"]]]);
 //# sourceMappingURL=../../../.sourcemap/mp-weixin/pagesExt/order/detail.js.map
