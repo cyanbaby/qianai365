@@ -302,7 +302,7 @@
 									<image class="index-content-three-item-icon-img" mode="heightFix" :src="'/static/img/index-content-three-item-icon-img-1.png'"></image>
 								</view>
 								<view class="index-content-three-item-price">
-									<u-tag text="￥699"></u-tag>
+									<u-tag text="￥699" borderColor="transparent"></u-tag>
 								</view>
 							</view>
 						</u-col>
@@ -315,7 +315,7 @@
 									<image class="index-content-three-item-icon-img" mode="heightFix" :src="'/static/img/index-content-three-item-icon-img-2.png'"></image>
 								</view>
 								<view class="index-content-three-item-price">
-									<u-tag text="￥129"></u-tag>
+									<u-tag text="￥129" borderColor="transparent"></u-tag>
 								</view>
 							</view>
 						</u-col>
@@ -328,7 +328,7 @@
 									<image class="index-content-three-item-icon-img" mode="heightFix" :src="'/static/img/index-content-three-item-icon-img-3.png'"></image>
 								</view>
 								<view class="index-content-three-item-price">
-									<u-tag text="￥318"></u-tag>
+									<u-tag text="￥318" borderColor="transparent"></u-tag>
 								</view>
 							</view>
 						</u-col>
@@ -1939,8 +1939,10 @@
 					display: inline-block;
 					
 					/deep/ .u-tag--primary {
-						border: none;
+						border-width: 0 !important;
+						background-color: transparent !important;
 						background-image: linear-gradient(135deg, #f3ba0d, #f30a0a);
+						box-shadow: none !important;
 					}
 				}
 			}

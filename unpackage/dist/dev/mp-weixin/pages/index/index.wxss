@@ -559,8 +559,10 @@
   display: inline-block;
 }
 .index-content-three-item-price .u-tag--primary {
-  border: none;
+  border-width: 0 !important;
+  background-color: transparent !important;
   background-image: linear-gradient(135deg, #f3ba0d, #f30a0a);
+  box-shadow: none !important;
 }
 .index-content-card {
   margin: 0 10px 10px;

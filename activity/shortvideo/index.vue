@@ -1,34 +1,37 @@
 <template>
   <view class="page" v-if="isload" :style="{ height: pageHeight + 'px' }">
-    <view class="ax-tab">
-      <view class="ax-lamp-group ax-tab-header">
-        <view class="ax-tab-itme">
-          <image
+    <u-navbar :safeAreaInsetTop="false" bgColor="transparent">
+      <template #left>
+        <view>
+          <!-- <image
+            mode="aspectFill"
             class="goback-img"
             @tap="goto"
             data-url="/pages/index/index"
-            :src="pre_url + '/static/img/goback.png'" />
+            :src="pre_url + '/static/img/goback.png'" /> -->
         </view>
-        <view
-          class="ax-tab-itme"
-          v-for="(item, i) in tabList"
-          :key="i"
-          :active="i === tabIndex"
-          v-cloak
-          @click="getDataD(item.id, i)">
-          {{ item.name }}
+      </template>
+      <template #center>
+        <view :style="{ opacity: isSmallWindow ? 0 : 1 }">
+          <u-tabs
+            :current="tabIndex"
+            :list="tabList"
+            :activeStyle="{ color: '#fff', fontSize: '16px', fontWeight: 'bold' }"
+            lineColor="#fff"
+            :inactiveStyle="{ color: 'rgba(255,255,255,0.75)' }"
+            @click="({ id, index }) => getDataD(id, index)"></u-tabs>
         </view>
-        <view class="ax-tab-itme ax-iconfont ax-icon-more" style="visibility: hidden;"></view>
-      </view>
-    </view>
+      </template>
+    </u-navbar>
     <swiper
       class="swiper"
       :style="{ height: pageHeight + 'px' }"
       :circular="circular"
       :vertical="true"
+      :disable-touch="isSmallWindow"
       @change="onSwiperChange">
-      <swiper-item v-for="item in videoList" :key="item.id">
-        <video
+      <swiper-item v-for="(item, i) in videoList" :key="item.id">
+        <!-- <video
           class="video"
           :style="{ height: pageHeight + 'px' }"
           :id="item.id"
@@ -42,7 +45,53 @@
           @ended="playend"
           @timeupdate="timeupdate"
           @error="changeBid"
-          :enable-progress-gesture="videoGesture"></video>
+          :enable-progress-gesture="false"></video> -->
+        <!-- videoGesture -->
+
+        <uni-swipe-action class="swipe-action">
+          <uni-swipe-action-item
+            class="swipe-action-item"
+            :show.sync="item.showSmallWindow"
+            :auto-close="false"
+            @right-click="(e) => rightClick(e, item, i)"
+            @change="(e) => swipeChange(e, item, i)">
+            <view class="swipe-action-item-content" :class="{ 'swipe-action-item-content-small': isSmallWindow }">
+              {{ item.showSmallWindow }}
+              <video
+                class="video"
+                :style="{ height: pageHeight + 'px' }"
+                :id="item.id"
+                :ref="item.id"
+                :src="item.src"
+                :controls="false"
+                :loop="true"
+                :show-center-play-btn="false"
+                @tap="playpause"
+                @play="onplay"
+                @ended="playend"
+                @timeupdate="timeupdate"
+                @error="changeBid"
+                :enable-progress-gesture="false"></video>
+            </view>
+            <template #right>
+              <view class="small-window">
+                <view class="small-window-item small-window-title">
+                  <view>作品</view>
+                  <view>100</view>
+                </view>
+                <scroll-view class="small-window-scroll" scroll-y :scroll-top="smallWindowScrollTop">
+                  <view class="small-window-item" v-for="(item, i) in 20" :key="i">
+                    <image
+                      class="small-window-img"
+                      mode="aspectFit"
+                      :src="pre_url + '/static/img/shortvideo_playnum.png'" />
+                  </view>
+                </scroll-view>
+                <view class="small-window-footer"></view>
+              </view>
+            </template>
+          </uni-swipe-action-item>
+        </uni-swipe-action>
       </swiper-item>
     </swiper>
     <!-- <view v-if="!isalipay" class="goback" @tap="goback" :style="{top:gobacktopHeight+'px'}">
@@ -52,7 +101,7 @@
       <image :src="pre_url + '/static/img/shortvideo_playnum.png'" class="playbox-img" />
     </view>
 
-    <view class="video-right-pos">
+    <view class="video-right-pos" :style="{ opacity: isSmallWindow ? 0 : 1 }">
       <!-- <view class="logo" @tap="gotourl"
 					:data-url="videoDataList[_videoDataIndex].bid==0?'/pages/index/index':'/pages/business/index?id='+videoDataList[_videoDataIndex].bid">
 					<image :src="videoDataList[_videoDataIndex].logo" class="logo-img" />
@@ -75,37 +124,65 @@
         <text class="commentnum-txt">{{ videoDataList[_videoDataIndex].commentnum }}</text>
       </view>
       <!-- <view class="video-right-pos-options" @tap="shareClick">
-					<image :src="pre_url+'/static/img/shortvideo_share.png'" class="sharenum-img" />
-				</view> -->
+        <image :src="pre_url + '/static/img/shortvideo_share.png'" class="sharenum-img" />
+        <text class="sharenum-txt">{{ videoDataList[_videoDataIndex].share_num }}</text>
+      </view> -->
     </view>
-    <view class="video-left-pos flex">
-      <view
-        class="logo"
-        @tap="gotourl"
-        :data-url="
-          videoDataList[_videoDataIndex].bid == 0
-            ? '/pages/index/index'
-            : '/pages/business/index?id=' + videoDataList[_videoDataIndex].bid
-        ">
-        <image :src="videoDataList[_videoDataIndex].logo" class="logo-img" />
-      </view>
-      <view class="video-left-pos-options">
-        <!-- 	<image :src="videoDataList[_videoDataIndex].iszan ? `${pre_url}/static/img/shortvideo/dianzanactive.png`:`${pre_url}/static/img/shortvideo/dianzan.png`"	class="likenum-img" />
-					 -->
-        <text class="likenum-txt1">{{ videoDataList[_videoDataIndex].name }}</text>
-      </view>
-      <view class="video-left-pos-options" @tap="followClick" v-if="videoDataList[_videoDataIndex].comment == 1">
-        <view class="likenum-txt1">
-          <button type="default" plain="true" class="ax-btn ax-sm ax-reverse">
-            <span class="ax-iconfont ax-icon-plus"></span>
-            关注
-          </button>
+    <view class="video-left-pos" :class="{ 'video-left-pos-small': isSmallWindow }">
+      <view class="flex video-left-commodity" style="align-items: center" :style="{ opacity: isSmallWindow ? 0 : 1 }">
+        <view class="flex" style="align-items: center">
+          <image :src="videoDataList[_videoDataIndex].logo" class="commodity-img" />
+          <view>
+            <view class="commodity-name u-line-2">《加绒带护耳》</view>
+            <view class="commodity-yellow">爆卖6万+件</view>
+          </view>
+        </view>
+        <view class="commodity-button">
+          <u-button type="error" text="购买同款" size="small"></u-button>
         </view>
       </view>
-      <!--<view class="video-left-pos-options" @tap="shareClick">
+      <view class="flex" style="align-items: center">
+        <view
+          class="logo"
+          @tap="gotourl"
+          :data-url="
+            videoDataList[_videoDataIndex].bid == 0
+              ? '/pages/index/index'
+              : '/pages/business/index?id=' + videoDataList[_videoDataIndex].bid
+          ">
+          <image :src="videoDataList[_videoDataIndex].logo" class="logo-img" />
+        </view>
+        <view class="video-left-pos-options">
+          <!-- 	<image :src="videoDataList[_videoDataIndex].iszan ? `${pre_url}/static/img/shortvideo/dianzanactive.png`:`${pre_url}/static/img/shortvideo/dianzan.png`"	class="likenum-img" />
+					 -->
+          <text class="likenum-txt1">{{ videoDataList[_videoDataIndex].name }}</text>
+        </view>
+        <view class="video-left-pos-options" @tap="followClick" v-if="videoDataList[_videoDataIndex].comment == 1">
+          <view class="likenum-txt1" style="margin-left: 15px">
+            <u-button :plain="true" :hairline="true" text="关注" size="mini" icon="plus"></u-button>
+          </view>
+        </view>
+        <!--<view class="video-left-pos-options" @tap="shareClick">
 					<image :src="pre_url+'/static/img/shortvideo_share.png'" class="sharenum-img" />
 					<text class="sharenum-txt">{{videoDataList[_videoDataIndex].share_num}}</text>
 				</view> -->
+        <view class="video-left-pos-options video-left-pos-options-small" :style="{ opacity: isSmallWindow ? 1 : 0 }">
+          <view @tap="dozan">
+            <image
+              :src="
+                videoDataList[_videoDataIndex].iszan
+                  ? pre_url + '/static/img/shortvideo_like2.png'
+                  : pre_url + '/static/img/shortvideo_like.png'
+              "
+              class="likenum-img" />
+            <view class="likenum-txt">{{ videoDataList[_videoDataIndex].zan_num }}</view>
+          </view>
+          <view style="margin-left: 15px" @tap="commentClick">
+            <image :src="pre_url + '/static/img/shortvideo_comment.png'" class="commentnum-img" />
+            <view class="commentnum-txt">{{ videoDataList[_videoDataIndex].commentnum }}</view>
+          </view>
+        </view>
+      </view>
     </view>
     <view
       class="linkurl"
@@ -664,8 +741,19 @@ export default {
       watchedVideos: {}, // 记录已观看过的视频
       watchedSeconds: 0, // 当前视频已观看的秒数
       rewardGiven: false, // 是否已经给予奖励
-      timer: null // 计时器
+      timer: null, // 计时器
+
+      isSmallWindow: false, // 是否是小窗口
+      smallWindowScrollTop: 0 // 小窗口滚动Top
     };
+  },
+  watch: {
+    // videoList: {
+    //   handler(newVal, oldVal) {
+    //     console.log(newVal);
+    //   },
+    //   deep: true
+    // }
   },
   onLoad: function (opt) {
     var that = this;
@@ -682,10 +770,10 @@ export default {
     }
     // #ifdef H5
     this.gobacktopHeight = 20;
-	// 浏览器video标签优化
-	var videoCss = document.createElement('style');
-	videoCss.innerHTML = 'video {object-fit: cover !important;}';
-	document.head.appendChild(videoCss);
+    // 浏览器video标签优化
+    var videoCss = document.createElement('style');
+    videoCss.innerHTML = 'video {object-fit: cover !important;}';
+    document.head.appendChild(videoCss);
     // #endif
     if (uni.getSystemInfoSync().uniPlatform == 'mp-alipay' || uni.getSystemInfoSync().uniPlatform == 'mp-baidu') {
       this.isalipay = true;
@@ -719,6 +807,14 @@ export default {
     }
   },
   methods: {
+    rightClick(e, item, i) {
+      console.log(e, item, i);
+    },
+    swipeChange(e, item, i) {
+      this.isSmallWindow = e === 'right';
+      this.$forceUpdate();
+      console.log(e, item, i);
+    },
     gobackhome() {
       uni.reLaunch({
         url: '/pages/index/index'
@@ -1018,6 +1114,10 @@ export default {
           this.videoDataList[this.getNextDataIndex(isNext)].src
         );
       }
+
+      this.videoList.forEach((item, index) => {
+        this.$set(this.videoList[index], 'showSmallWindow', 'none');
+      });
       this.isplay = false;
       this.isplayst = true;
       setTimeout(() => {
@@ -1526,11 +1626,7 @@ export default {
 };
 </script>
 
-<style scoped>
-@import 'https://wj.qianaicm.cn/static/taobao/css/ax.css';
-@import 'https://wj.qianaicm.cn/static/taobao/css/ax-response.css';
-</style>
-<style>
+<style scoped lang="scss">
 .ax-btn.ax-sm {
   display: flex;
   margin-left: 10rpx;
@@ -1861,16 +1957,103 @@ page {
 
 .swiper {
   position: absolute;
-  width: 750rpx;
+  // width: 750rpx;
   top: 0;
   left: 0;
+  right: 0;
+  bottom: 0;
 }
 
 .video {
   position: absolute;
-  width: 750rpx;
+  // width: 750rpx;
+  width: 100%;
+  height: 100%;
   top: 0;
   left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+/deep/ .swipe-action {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  &-item,
+  .uni-swipe_box {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  .uni-swipe_button-group {
+    pointer-events: none;
+  }
+}
+
+.small-window {
+  width: 60px;
+  background-color: #000;
+  display: flex;
+  flex-flow: column;
+  position: relative;
+  z-index: 10;
+}
+
+.small-window-item {
+  width: 50px;
+  margin: 4px auto;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.small-window-title {
+  font-size: 12px;
+  line-height: 14px;
+  color: #fff;
+  flex: 0 0 auto;
+  padding: 4px 0;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.small-window-scroll {
+  flex: 1 1 auto;
+  height: 0;
+  border-radius: 4px;
+}
+
+.small-window-footer {
+  flex: 0 0 calc(58px + 52px + 40px);
+}
+
+.small-window-img {
+  height: 70px;
+  width: 100%;
+}
+
+.swipe-action-item-content {
+  transition: all 0s ease-in-out;
+  height: 100%;
+  width: 100%;
+  left: 0px;
+  top: 0px;
+  border-radius: 4px;
+}
+
+.swipe-action-item-content-small {
+  width: calc(100% - 65px);
+  left: 65px;
+  top: 4px;
+  height: calc(100% - 58px - 52px - 40px - 4px);
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.swipe-action-item-content-small .video {
+  height: 100% !important;
 }
 
 .flex-row {
@@ -1915,10 +2098,14 @@ page {
 }
 .video-right-pos {
   position: absolute;
-  right: 26rpx;
-  top: 80%;
+  /* right: 26rpx; */
+  /* top: 80%; */
+  bottom: calc(58px + 20px);
+  right: 20px;
   z-index: 4;
-  transform: translateY(-50%);
+  transition: all 0.1s ease-in-out;
+  opacity: 1;
+  /* transform: translateY(-50%); */
 }
 .video-right-pos .video-right-pos-options {
   display: flex;
@@ -1928,48 +2115,119 @@ page {
 }
 .video-left-pos {
   position: absolute;
-  left: 26rpx;
-  top: 90%;
+  /* left: 26rpx; */
+  /* top: 90%; */
+  left: 20px;
+  bottom: calc(58px + 20px);
   z-index: 4;
-  transform: translateY(-50%);
+  /* transform: translateY(-50%); */
+}
+
+.video-left-pos.video-left-pos-small {
+  right: 20px;
 }
 .video-left-pos .video-left-pos-options {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 20rpx;
+  transition: all 0.1s ease-in-out;
+}
+.video-left-pos .video-left-pos-options.video-left-pos-options-small {
+  flex-direction: row;
+  text-align: center;
+  margin-left: auto;
+  .likenum-img,
+  .commentnum-img {
+    width: 30px;
+    height: 30px;
+  }
+}
+.video-left-pos .video-left-pos-options /deep/ .u-button {
+  background-color: transparent;
+  color: #fff;
+  border-radius: 6px;
+}
+.video-left-pos .video-left-pos-options /deep/ .u-button .u-icon__icon {
+  color: #fff;
+  font-size: 12px !important;
+}
+.video-left-pos .video-left-pos-options /deep/ .u-button .u-button__text {
+  color: #fff;
+  font-size: 14px !important;
+}
+.video-left-commodity {
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  transition: all 0.1s ease-in-out;
+  opacity: 1;
+}
+.commodity-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  margin-right: 10px;
+}
+.commodity-name {
+  color: #fff;
+  font-size: 14px;
+  max-width: 36vw;
+}
+.u-line-2 {
+  lines: 2;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: -webkit-box !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-all;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical !important;
+}
+.commodity-yellow {
+  color: yellow;
+  font-size: 12px;
+  margin-top: 2px;
+}
+.commodity-button {
+  margin-left: 20px;
+}
+.commodity-button /deep/ .u-button--error {
+  background-color: rgb(255, 44, 87) !important;
+  border: none !important;
+  border-radius: 6px !important;
 }
 .logo {
-  width: 90rpx;
-  height: 90rpx;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   overflow: hidden;
   border: 4rpx solid #ffffff;
   background: linear-gradient(180deg, #ff2775 0%, #ff2f4b 100%);
-  margin-bottom: 40rpx;
 }
 .logo-img {
-  width: 86rpx;
-  height: 86rpx;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
 }
 .viewnum-img {
-  width: 72rpx;
-  height: 72rpx;
+  width: 50px;
+  height: 50px;
 }
 
 .viewnum-txt {
-  font-size: 24rpx;
+  font-size: 14px;
   color: #fff;
   text-shadow: 0px 6px 12px rgba(0, 0, 0, 0.12);
 }
 .likenum-img {
-  width: 72rpx;
-  height: 72rpx;
+  width: 50px;
+  height: 50px;
 }
 
 .likenum-txt {
-  font-size: 24rpx;
+  font-size: 14px;
   color: #fff;
   text-shadow: 0px 6px 12px rgba(0, 0, 0, 0.12);
 }
@@ -1978,24 +2236,25 @@ page {
   line-height: 80rpx;
   margin-left: 20rpx;
   color: #fff;
+  text-align: center;
   text-shadow: 10px 6px 12px rgba(0, 0, 0, 0.12);
 }
 .commentnum-img {
-  width: 72rpx;
-  height: 72rpx;
+  width: 50px;
+  height: 50px;
 }
 .commentnum-txt {
-  font-size: 24rpx;
+  font-size: 14px;
   color: #fff;
   text-shadow: 0px 6px 12px rgba(0, 0, 0, 0.12);
 }
 .sharenum-img {
-  width: 72rpx;
-  height: 72rpx;
+  width: 50px;
+  height: 50px;
 }
 
 .sharenum-txt {
-  font-size: 24rpx;
+  font-size: 14px;
   color: #fff;
   text-shadow: 0px 6px 12px rgba(0, 0, 0, 0.12);
 }
