@@ -5,6 +5,7 @@
     "versionName" : "2.6.7",
     "versionCode" : 2670,
     "transformPx" : false,
+	"sassImplementationName": "node-sass",
     "app-plus" : {
         "compatible" : {
             "ignoreVersion" : true

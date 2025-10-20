@@ -1,11 +1,13 @@
 import Vue from 'vue';
 import App from './App';
 import store from './androidPrivacy.js'
+import uView from './uni_modules/uview-ui'
 //Vue.prototype.goto = function(e){
 //	$.goto(e.currentTarget.dataset.url)
 //};
 import { VueJsonp } from 'vue-jsonp'
 Vue.use(VueJsonp)
+Vue.use(uView)
 Vue.config.productionTip = false;
 Vue.mixin({
 	onShareAppMessage:function(){

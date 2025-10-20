@@ -926,12 +926,6 @@
 .task_list .data-num-view .top-num-text{color: #fff;font-size: 30rpx;font-weight: 500;}
 .task_list .data-num-view .bot-num-text{color: #ecdd36;font-size: 24rpx;}
 .task_list .jiantou-icon{width: 45rpx; height: 45rpx;}
-</style>
-<style scoped>
-/* @import "https://wj.qianaicm.cn/static/taobao/css/my.css";
-@import "https://wj.qianaicm.cn/static/taobao/css/default.css";
-@import "https://wj.qianaicm.cn/static/taobao/css/common.css";
-@import "https://wj.qianaicm.cn/static/taobao/css/ax.css"; */
 .header-box-top-button span {
 	font-size: 1rem;
 }
