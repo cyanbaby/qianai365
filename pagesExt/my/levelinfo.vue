@@ -10,9 +10,9 @@
           :safeAreaInsetTop="false"
           :placeholder="false"
           @rightClick="rightClick"
-          rightIcon="more-dot-fill"
           autoBack
           leftIconColor="#fff"
+          height="52"
           :bgColor="`rgba(190, 190, 190, ${headerOpacity})`">
           <template #center>
             <u-tabs
@@ -22,6 +22,13 @@
               :inactiveStyle="{ color: 'rgba(255, 255, 255, 0.85)' }"
               lineColor="#fff"
               @click="tabsClick"></u-tabs>
+          </template>
+          <template #right>
+            <view>
+              <view v-show="activeIndex == 5">
+                <image mode="heightFix" :src="'/static/img/vip-title-right-star.png'" style="height: 40px;" />
+              </view>
+            </view>
           </template>
         </u-navbar>
       </view>
@@ -611,6 +618,10 @@ export default {
   color: #fff !important;
 }
 
+.header /deep/ .u-tabs__wrapper__nav__item{
+  padding: 0 8px;
+}
+
 .vip-content {
   padding: 15px;
   position: relative;
@@ -624,7 +635,7 @@ export default {
   border-radius: 16px;
   padding: 15px;
   color: #fff;
-  margin-top: 20px;
+  margin-top: 30px;
   position: relative;
 }
 

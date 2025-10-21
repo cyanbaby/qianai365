@@ -145,7 +145,7 @@
         </view>
       </view>
       <view class="flex video-left-commodity-label" :style="{ opacity: 1 - smallWindowSwipeProgress }">
-        <u--text :lines="2" color="#fff" size="12" text="文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字"></u--text>
+        <u--text :lines="2" color="#fff" size="12" text="耳机里刚好切到喜欢的歌，抬头又撞见晚霞在窗外铺了层橘子海，今天的好运是满格的。"></u--text>
       </view>
       <view style="clear: both"></view>
       <view class="flex" style="align-items: center">
