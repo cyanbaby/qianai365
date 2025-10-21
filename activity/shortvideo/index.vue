@@ -120,10 +120,10 @@
         <image :src="pre_url + '/static/img/shortvideo_comment.png'" class="commentnum-img" />
         <text class="commentnum-txt">{{ videoDataList[_videoDataIndex].commentnum }}</text>
       </view>
-      <!-- <view class="video-right-pos-options" @tap="shareClick">
+      <view class="video-right-pos-options" @tap="shareClick">
         <image :src="pre_url + '/static/img/shortvideo_share.png'" class="sharenum-img" />
         <text class="sharenum-txt">{{ videoDataList[_videoDataIndex].share_num }}</text>
-      </view> -->
+      </view>
     </view>
     <view class="video-left-pos" :class="{ 'video-left-pos-small': isSmallWindow }">
       <view
@@ -2167,7 +2167,7 @@ page {
 }
 .video-right-pos {
   position: absolute;
-  bottom: calc(58px + 20px);
+  bottom: calc(58px + 90px);
   right: 20px;
   z-index: 400;
   transition: all 0.1s ease-in-out;
