@@ -23,7 +23,27 @@
               <image mode="aspectFit" class="header-right-img" src="/static/img/kefu-shop-2.png" />
             </view>
             <view class="header-right-item">
-              <image mode="aspectFit" class="header-right-img" src="/static/img/kefu-shop-3.png" />
+              <fui-dropdown-menu
+			   	:isCheckbox="false"
+				splitLine 
+				ref="dropdownMenu"
+                :size="28"
+				minWidth="200"
+				right="20"
+				left="auto"
+				radius="10"
+                :options="[
+                  {
+                    text: '创建对话',
+                    value: 0
+                  },
+                  {
+                    text: '添加朋友',
+                    value: 1
+                  }
+                ]" @click="dropdownMenuTapItemClick">
+                <image mode="aspectFit" class="header-right-img" src="/static/img/kefu-shop-3.png" @tap="dropdownMenuTap" />
+              </fui-dropdown-menu>
             </view>
           </view>
         </template>
@@ -89,7 +109,7 @@ export default {
       keyword: '',
       nodata: false,
       nomore: false,
-      auth_data: {}
+      auth_data: {},
     };
   },
   onUnload: function () {},
@@ -111,6 +131,13 @@ export default {
     }
   },
   methods: {
+	dropdownMenuTap() {
+		this.$refs.dropdownMenu.show()
+	},
+	dropdownMenuTapItemClick(e) {
+		console.log(e);
+		
+	},
     toIndex: function () {
       app.goto('/pages/index/index');
     },
@@ -384,10 +411,14 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
+	height: 100%;
   }
 
   .header-right-item {
     margin-left: 20px;
+	height: 100%;
+	display: flex;
+	align-items: center;
   }
 
   .header-right-img {
