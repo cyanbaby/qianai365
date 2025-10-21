@@ -1,5 +1,5 @@
 <template>
-  <view class="page" v-if="isload" :style="{ height: pageHeight + 'px', '--smallWindowSwipeProgress': smallWindowSwipeProgress }">
+  <view class="page" v-if="isload" :style="{ height: pageHeight + 'px' }">
     <u-navbar :safeAreaInsetTop="false" bgColor="transparent">
       <template #left>
         <view>
@@ -23,80 +23,74 @@
         </view>
       </template>
     </u-navbar>
-    <swiper
-      class="swiper"
-      :style="{ height: pageHeight + 'px' }"
-      :circular="circular"
-      :vertical="true"
-      :disable-touch="isSmallWindow"
-      @change="onSwiperChange">
-      <swiper-item v-for="(item, i) in videoList" :key="item.id">
-        <!-- <video
-          class="video"
-          :style="{ height: pageHeight + 'px' }"
-          :id="item.id"
-          :ref="item.id"
-          :src="item.src"
-          :controls="false"
-          :loop="true"
-          :show-center-play-btn="false"
-          @tap="playpause"
-          @play="onplay"
-          @ended="playend"
-          @timeupdate="timeupdate"
-          @error="changeBid"
-          :enable-progress-gesture="false"></video> -->
-        <!-- videoGesture -->
-		<fui-swipeaction-group>
-			<fui-swipe-action :show="showSmallWindow" :clickClose="false" @change="swipeActionChange">
-				<view class="swipe-action">
-					<swiper
-					  class="swiper"
-					  :style="{ height: '100%' }"
-					  :circular="false"
-					  :vertical="true"
-					  :disable-touch="!isSmallWindow">
-					  <swiper-item v-for="(item2, i2) in 1" :key="i2">
-						<video
-						  class="video"
-						  :id="item.id"
-						  :ref="item.id"
-						  :src="item.src"
-						  :controls="false"
-						  :loop="true"
-						  :show-center-play-btn="false"
-						  :show-progress="showSmallWindow"
-						  @tap="playpause"
-						  @play="onplay"
-						  @ended="playend"
-						  @timeupdate="timeupdate"
-						  @error="changeBid"
-						  :enable-progress-gesture="false"></video>
-					  </swiper-item>
-					</swiper>
-				</view>
-				<template #buttons>
-					<view class="small-window">
-					  <view class="small-window-item small-window-title">
-					    <view>作品</view>
-					    <view>100</view>
-					  </view>
-					  <scroll-view class="small-window-scroll" scroll-y :scroll-top="smallWindowScrollTop">
-					    <view class="small-window-item" v-for="(item, i) in 20" :key="i">
-					      <image
-					        class="small-window-img"
-					        mode="aspectFit"
-					        :src="pre_url + '/static/img/shortvideo_playnum.png'" />
-					    </view>
-					  </scroll-view>
-					  <view class="small-window-footer"></view>
-					</view>
-				</template>
-			</fui-swipe-action>
-		</fui-swipeaction-group>
-		
-      </swiper-item>
-    </swiper>
+
+    <fui-swipeaction-group>
+      <fui-swipe-action :show.sync="showSmallWindow" :clickClose="false" @change="swipeActionChange">
+        <view
+          class="swipe-action"
+          :style="{
+            height: `calc(100vh - ${safeAreaInsets.bottom}px - 58px - calc(calc(52px + 40px + 4px) * calc(1 - ${smallWindowSwipeProgress})))`,
+            'border-radius': `calc(4px * calc(1 - ${smallWindowSwipeProgress}))`,
+            'margin-top': `calc(4px * calc(1 - ${smallWindowSwipeProgress}))`
+          }">
+          <swiper
+            class="swiper"
+            :style="{ height: '100%' }"
+            :current="_videoIndex"
+            :circular="circular"
+            :vertical="true"
+            :disable-touch="false"
+            @change="onSwiperChange">
+            <swiper-item v-for="(item, i) in videoList" :key="item.id">
+              <video
+                class="video"
+                :id="item.id"
+                :ref="item.id"
+                :autoplay="false"
+                :src="item.src"
+                :controls="false"
+                :loop="true"
+                :show-center-play-btn="false"
+                :show-progress="isSmallWindow"
+                :object-fit="'cover'"
+                @tap="playpause"
+                @play="onplay"
+                @ended="playend"
+                @timeupdate="timeupdate"
+                @error="changeBid"
+                :enable-progress-gesture="false"></video>
+            </swiper-item>
+          </swiper>
+        </view>
+        <template #buttons>
+          <view class="small-window">
+            <view class="small-window-item small-window-title">
+              <view>
+                <view>作品</view>
+                <view>100</view>
+              </view>
+            </view>
+            <scroll-view class="small-window-scroll" scroll-y :scroll-top="smallWindowScrollTop">
+              <template v-for="(item, i) in videoList">
+                <view
+                  class="small-window-item"
+                  :class="{ 'small-window-item-active': getSmallWindowItemActiveClass(i) }"
+                  :style="{ backgroundImage: 'url(' + (item.img || videoDataList[_videoDataIndex].logo) + ')' }"
+                  @click="changeVideoIndex(i)">
+                  <image
+                    :ref="item.id + '_img'"
+                    class="small-window-img"
+                    mode="aspectFit"
+                    :src="pre_url + '/static/img/shortvideo_playnum.png'" />
+                </view>
+              </template>
+            </scroll-view>
+            <view class="small-window-footer"></view>
+          </view>
+        </template>
+      </fui-swipe-action>
+    </fui-swipeaction-group>
+
     <!-- <view v-if="!isalipay" class="goback" @tap="goback" :style="{top:gobacktopHeight+'px'}">
 			<image class="goback-img" :src="pre_url+'/static/img/goback.png'" />
 		</view> -->
@@ -132,7 +126,10 @@
       </view> -->
     </view>
     <view class="video-left-pos" :class="{ 'video-left-pos-small': isSmallWindow }">
-      <view class="flex video-left-commodity" style="align-items: center" :style="{ opacity: smallWindowSwipeProgress }">
+      <view
+        class="flex video-left-commodity"
+        style="align-items: center"
+        :style="{ opacity: smallWindowSwipeProgress }">
         <view class="flex" style="align-items: center">
           <image :src="videoDataList[_videoDataIndex].logo" class="commodity-img" />
           <view>
@@ -144,7 +141,7 @@
           <u-button type="error" text="购买同款" size="small"></u-button>
         </view>
       </view>
-	  <view style="clear: both;"></view>
+      <view style="clear: both"></view>
       <view class="flex" style="align-items: center">
         <view
           class="logo"
@@ -170,7 +167,9 @@
 					<image :src="pre_url+'/static/img/shortvideo_share.png'" class="sharenum-img" />
 					<text class="sharenum-txt">{{videoDataList[_videoDataIndex].share_num}}</text>
 				</view> -->
-        <view class="video-left-pos-options video-left-pos-options-small" :style="{ opacity: 'calc(1 - var(--smallWindowSwipeProgress))' }">
+        <view
+          class="video-left-pos-options video-left-pos-options-small"
+          :style="{ opacity: `calc(1 - ${smallWindowSwipeProgress})` }">
           <view @tap="dozan">
             <image
               :src="
@@ -190,7 +189,7 @@
     </view>
     <view
       class="linkurl"
-	  style="display: none;"
+      style="display: none"
       @tap="gotourl"
       :data-url="videoDataList[_videoDataIndex].linkurl"
       v-if="videoDataList[_videoDataIndex].linkurl && !shortvideoStyle">
@@ -200,7 +199,7 @@
     <!-- <view class="bottomshadow" :style="menuindex > -1 ? 'bottom:110rpx':''"></view> -->
     <view
       class="cart"
-	  style="display: none;"
+      style="display: none"
       :style="menuindex > -1 || bottomshare_status == 2 ? 'bottom:150rpx' : ''"
       v-if="videoDataList[_videoDataIndex].pronum > 0 && !shortvideoStyle"
       @tap="proboxClick">
@@ -210,7 +209,7 @@
     <!-- 商品信息框 -->
     <view
       class="prodialog"
-	  style="display: none;"
+      style="display: none"
       :style="menuindex > -1 || bottomshare_status == 2 ? 'bottom:230rpx' : ''"
       v-if="!videoDataList[_videoDataIndex].linkurl && prodialogshow && videoDataList[_videoDataIndex].proid > 0">
       <view
@@ -753,11 +752,16 @@ export default {
       isSmallWindow: false, // 是否是小窗口
       showSmallWindow: false, // 显示小窗口
       smallWindowScrollTop: 0, // 小窗口滚动Top
-	  smallWindowSwipeProgress: 1, // 向左滑动的进度
+      smallWindowSwipeProgress: 1, // 向左滑动的进度
+      safeAreaInsets: {
+        top: 0,
+        right: 0,
+        bottom: 0,
+        left: 0
+      } // 安全窗口
     };
   },
-  watch: {
-  },
+  watch: {},
   onLoad: function (opt) {
     var that = this;
     var opt = app.getopts(opt);
@@ -767,24 +771,25 @@ export default {
     this.init();
     this.getdata();
     var sysinfo = uni.getSystemInfoSync();
-    this.pageHeight = sysinfo.windowHeight;
+    // console.log(sysinfo.safeAreaInsets);
+    this.safeAreaInsets = sysinfo.safeAreaInsets;
+    this.pageHeight = sysinfo.windowHeight - sysinfo.safeAreaInsets.bottom;
     if (sysinfo && sysinfo.statusBarHeight) {
       this.gobacktopHeight = sysinfo.statusBarHeight;
     }
     // #ifdef H5
     this.gobacktopHeight = 20;
     // 浏览器video标签优化
-    var videoCss = document.createElement('style');
-    videoCss.innerHTML = 'video {object-fit: cover !important;}';
-    document.head.appendChild(videoCss);
+    // var videoCss = document.createElement('style');
+    // videoCss.innerHTML = 'video {object-fit: cover !important;}';
+    // document.head.appendChild(videoCss);
     // #endif
     if (uni.getSystemInfoSync().uniPlatform == 'mp-alipay' || uni.getSystemInfoSync().uniPlatform == 'mp-baidu') {
       this.isalipay = true;
     }
-	
-	
-	// 监听左右滑动
-	uni.$on('updateVideoSwipeActionState',this.setVideoSwipeActionState)
+
+    // 监听左右滑动
+    uni.$on('updateVideoSwipeActionState', this.setVideoSwipeActionState);
   },
   onShareAppMessage: function () {
     this.getshareNum();
@@ -812,42 +817,63 @@ export default {
     if (this.islooklog) {
       this.upjindu(); //更新进度
     }
-	uni.$off('updateVideoSwipeActionState')
+    uni.$off('updateVideoSwipeActionState');
   },
   watch: {
-	  // isSmallWindow(is) {
-		 //  console.log(is);
-	  // }
+    // isSmallWindow(is) {
+    //  console.log(is);
+    // }
   },
   methods: {
-	  setVideoSwipeActionState(state) {
-				console.log(state.direction);
-		  if (state.direction === "vertical") { // 竖向
-			  return;
-		  }
-		  var smallWindowSwipeProgress = Math.abs(state.left) / 60;
-		  // if (state.direction === "horizontal") { // 横向
-				// console.log(state.deltaX);
-			  this.smallWindowSwipeProgress = 1 - smallWindowSwipeProgress;
-			  // console.log(state.left, smallWindowSwipeProgress);
-			  this.isSmallWindow = this.smallWindowSwipeProgress !== 1;
-			  this.$u.throttle(() => {
-				  this.showSmallWindow = this.isSmallWindow;
-			  }, 300);
-			  
-			  // 左滑进入作者主页
-			  // this.$u.throttle(() => {
-				 //  console.log(state.deltaX < -50, this.videoDataList[this._videoDataIndex].bid);
-				 
-			  // }, 300);
-		  // } else {
-			  
-		  // }
-		  
-	  },
-	  swipeActionChange(e) {
-		  // this.isSmallWindow = e.isOpen;
-	  },
+    setVideoSwipeActionState(state) {
+      // console.log(state.direction, state.left);
+      var left = state.left || 0;
+      var direction = state.direction || '';
+      if (direction === 'vertical' || !direction) {
+        return; // 竖向
+      }
+      var smallWindowSwipeProgress = Math.abs(left) / 60;
+      // if (direction === "horizontal") { // 横向
+      this.smallWindowSwipeProgress = 1 - smallWindowSwipeProgress;
+      // console.log(left, smallWindowSwipeProgress);
+      this.isSmallWindow = this.smallWindowSwipeProgress !== 1;
+      // this.$u.throttle(() => {
+      // this.showSmallWindow = this.isSmallWindow;
+      // }, 200);
+    },
+    swipeActionChange(e) {
+      // console.log(e.isOpen);
+      // !e.isOpen && (this.isSmallWindow = e.isOpen === 'right');
+      // this.isSmallWindow = e.isOpen === 'right';
+      // this.showSmallWindow = this.isSmallWindow;
+      this.isSmallWindow = e.isOpen;
+      if (this.isSmallWindow) {
+        console.log('请求个人视频合集');
+        // 请求个人视频合集
+      }
+      this.setSmallWindowScrollTop();
+    },
+    setSmallWindowScrollTop() {
+      this.$forceUpdate();
+      this.$nextTick(() => {
+        // console.log(this.isSmallWindow);
+        if (this.isSmallWindow) {
+          console.log('计算右侧小窗口滚动距离');
+          var gap = 3; // 顶部空小窗
+          var itemHeight = 80; // 小窗高度
+          this.smallWindowScrollTop = Math.min(this._videoIndex - gap, 0) * itemHeight;
+        }
+      });
+    },
+    changeVideoIndex(i) {
+      this._videoIndex = i;
+      // this.showSmallWindow = true;
+      this.isSmallWindow = true;
+      this.$forceUpdate();
+    },
+    getSmallWindowItemActiveClass(i) {
+      return i == this._videoIndex;
+    },
     gobackhome() {
       uni.reLaunch({
         url: '/pages/index/index'
@@ -967,8 +993,9 @@ export default {
       );
     },
     onSwiperChange(e) {
-      this.showSmallWindow = false; // 小窗
+      this.setSmallWindowScrollTop();
       let currentIndex = e.detail.current;
+
       if (currentIndex === this._videoIndex) {
         return;
       }
@@ -1013,6 +1040,8 @@ export default {
       }
 
       this._videoIndex = currentIndex;
+      this.$forceUpdate();
+
       setTimeout(() => {
         this.updateVideo(isNext);
       }, 200);
@@ -1150,8 +1179,12 @@ export default {
       }
 
       this.videoList.forEach((item, index) => {
+        // 设置当前视频的showSmallWindow为true
         this.$set(this.videoList[index], 'showSmallWindow', false);
       });
+
+      // console.log(this.videoDataList, this.videoList);
+
       this.isplay = false;
       this.isplayst = true;
       setTimeout(() => {
@@ -1986,7 +2019,7 @@ page {
   width: 750rpx;
   top: 0;
   left: 0;
-  /* width: 750rpx; */
+  background-color: #000;
 }
 
 .swiper {
@@ -2021,19 +2054,38 @@ page {
 
 .small-window-item {
   width: 50px;
+  height: 70px;
   margin: 4px auto;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 4px;
   text-align: center;
   pointer-events: auto;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.small-window-item::after {
+  content: ' ';
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.2);
+  z-index: 1;
 }
 
 .small-window-title {
   font-size: 12px;
   line-height: 14px;
+  height: auto;
   color: #fff;
   flex: 0 0 auto;
-  padding: 4px 0;
+  padding: 6px 0;
   background-color: rgba(255, 255, 255, 0.1);
 }
 
@@ -2048,8 +2100,19 @@ page {
 }
 
 .small-window-img {
-  height: 70px;
-  width: 100%;
+  height: 30px;
+  width: 30px;
+  opacity: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.small-window-item.small-window-item-active {
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.small-window-item.small-window-item-active .small-window-img {
+  opacity: 1;
 }
 
 .swipe-action {
@@ -2058,9 +2121,6 @@ page {
   background-color: #000;
   transition: all 0s;
   overflow: hidden;
-  height: calc(100vh - calc(calc(58px + 52px + 40px + 4px) * calc(1 - var(--smallWindowSwipeProgress))));
-  border-radius: calc(4px * calc(1 - var(--smallWindowSwipeProgress)));
-  margin-top: calc(4px * calc(1 - var(--smallWindowSwipeProgress)));
 }
 
 .flex-row {
@@ -2087,11 +2147,13 @@ page {
 
 .playbox {
   position: absolute;
-  width: 750rpx;
+  left: 0;
+  top: 0;
+  width: 100%;
   height: 100%;
   flex: 1;
   background: rgba(0, 0, 0, 0.5);
-  z-index: 3;
+  z-index: 450;
 }
 
 .playbox-img {
@@ -2105,14 +2167,11 @@ page {
 }
 .video-right-pos {
   position: absolute;
-  /* right: 26rpx; */
-  /* top: 80%; */
   bottom: calc(58px + 20px);
   right: 20px;
-  z-index: 4;
+  z-index: 400;
   transition: all 0.1s ease-in-out;
   opacity: 1;
-  /* transform: translateY(-50%); */
 }
 .video-right-pos .video-right-pos-options {
   display: flex;
@@ -2122,12 +2181,9 @@ page {
 }
 .video-left-pos {
   position: absolute;
-  /* left: 26rpx; */
-  /* top: 90%; */
   left: 20px;
   bottom: calc(58px + 20px);
-  z-index: 4;
-  /* transform: translateY(-50%); */
+  z-index: 400;
 }
 
 .video-left-pos.video-left-pos-small {

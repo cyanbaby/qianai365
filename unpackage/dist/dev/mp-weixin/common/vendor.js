@@ -14289,7 +14289,7 @@ function buildFullPath(baseURL, requestedURL) {
 
 /***/ }),
 
-/***/ 4733:
+/***/ 4731:
 /*!*************************************************************************!*\
   !*** D:/李爽/qianai365/components/uni-data-pickerview/uni-data-picker.js ***!
   \*************************************************************************/
@@ -14728,11 +14728,11 @@ var _default2 = {
   }
 };
 exports.default = _default2;
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/uni-cloud/dist/index.js */ 4734)["uniCloud"]))
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/uni-cloud/dist/index.js */ 4732)["uniCloud"]))
 
 /***/ }),
 
-/***/ 4734:
+/***/ 4732:
 /*!************************************************************************************!*\
   !*** ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/uni-cloud/dist/index.js ***!
   \************************************************************************************/
@@ -14748,19 +14748,19 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports.uniCloud = exports.default = exports.UniCloudError = void 0;
 var _regenerator = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/regenerator */ 30));
-var _assertThisInitialized2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/assertThisInitialized */ 4735));
+var _assertThisInitialized2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/assertThisInitialized */ 4733));
 var _slicedToArray2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/slicedToArray */ 5));
 var _typeof2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/typeof */ 13));
 var _toConsumableArray2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/toConsumableArray */ 18));
 var _asyncToGenerator2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/asyncToGenerator */ 32));
 var _defineProperty2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/defineProperty */ 11));
-var _inherits2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/inherits */ 4736));
-var _possibleConstructorReturn2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/possibleConstructorReturn */ 4737));
-var _getPrototypeOf2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/getPrototypeOf */ 4738));
-var _wrapNativeSuper2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/wrapNativeSuper */ 4739));
+var _inherits2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/inherits */ 4734));
+var _possibleConstructorReturn2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/possibleConstructorReturn */ 4735));
+var _getPrototypeOf2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/getPrototypeOf */ 4736));
+var _wrapNativeSuper2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/wrapNativeSuper */ 4737));
 var _classCallCheck2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/classCallCheck */ 23));
 var _createClass2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/createClass */ 24));
-var _pages = _interopRequireDefault(__webpack_require__(/*! @/pages.json */ 4741));
+var _pages = _interopRequireDefault(__webpack_require__(/*! @/pages.json */ 4739));
 function _createForOfIteratorHelper(o, allowArrayLike) { var it = typeof Symbol !== "undefined" && o[Symbol.iterator] || o["@@iterator"]; if (!it) { if (Array.isArray(o) || (it = _unsupportedIterableToArray(o)) || allowArrayLike && o && typeof o.length === "number") { if (it) o = it; var i = 0; var F = function F() {}; return { s: F, n: function n() { if (i >= o.length) return { done: true }; return { done: false, value: o[i++] }; }, e: function e(_e34) { throw _e34; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var normalCompletion = true, didErr = false, err; return { s: function s() { it = it.call(o); }, n: function n() { var step = it.next(); normalCompletion = step.done; return step; }, e: function e(_e35) { didErr = true; err = _e35; }, f: function f() { try { if (!normalCompletion && it.return != null) it.return(); } finally { if (didErr) throw err; } } }; }
 function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
 function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
@@ -15271,7 +15271,7 @@ var b = "development" === "development",
   x = true;
 var N = "";
 try {
-  N = (__webpack_require__(/*! uni-stat-config */ 4742).default || __webpack_require__(/*! uni-stat-config */ 4742)).appid;
+  N = (__webpack_require__(/*! uni-stat-config */ 4740).default || __webpack_require__(/*! uni-stat-config */ 4740)).appid;
 } catch (e) {}
 var R,
   L = {};
@@ -23142,7 +23142,7 @@ exports.default = er;
 
 /***/ }),
 
-/***/ 4735:
+/***/ 4733:
 /*!**********************************************************************!*\
   !*** ./node_modules/@babel/runtime/helpers/assertThisInitialized.js ***!
   \**********************************************************************/
@@ -23159,7 +23159,7 @@ module.exports = _assertThisInitialized, module.exports.__esModule = true, modul
 
 /***/ }),
 
-/***/ 4736:
+/***/ 4734:
 /*!*********************************************************!*\
   !*** ./node_modules/@babel/runtime/helpers/inherits.js ***!
   \*********************************************************/
@@ -23187,7 +23187,7 @@ module.exports = _inherits, module.exports.__esModule = true, module.exports["de
 
 /***/ }),
 
-/***/ 4737:
+/***/ 4735:
 /*!**************************************************************************!*\
   !*** ./node_modules/@babel/runtime/helpers/possibleConstructorReturn.js ***!
   \**************************************************************************/
@@ -23195,7 +23195,7 @@ module.exports = _inherits, module.exports.__esModule = true, module.exports["de
 /***/ (function(module, exports, __webpack_require__) {
 
 var _typeof = __webpack_require__(/*! ./typeof.js */ 13)["default"];
-var assertThisInitialized = __webpack_require__(/*! ./assertThisInitialized.js */ 4735);
+var assertThisInitialized = __webpack_require__(/*! ./assertThisInitialized.js */ 4733);
 function _possibleConstructorReturn(self, call) {
   if (call && (_typeof(call) === "object" || typeof call === "function")) {
     return call;
@@ -23208,7 +23208,7 @@ module.exports = _possibleConstructorReturn, module.exports.__esModule = true, m
 
 /***/ }),
 
-/***/ 4738:
+/***/ 4736:
 /*!***************************************************************!*\
   !*** ./node_modules/@babel/runtime/helpers/getPrototypeOf.js ***!
   \***************************************************************/
@@ -23225,16 +23225,16 @@ module.exports = _getPrototypeOf, module.exports.__esModule = true, module.expor
 
 /***/ }),
 
-/***/ 4739:
+/***/ 4737:
 /*!****************************************************************!*\
   !*** ./node_modules/@babel/runtime/helpers/wrapNativeSuper.js ***!
   \****************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-var getPrototypeOf = __webpack_require__(/*! ./getPrototypeOf.js */ 4738);
+var getPrototypeOf = __webpack_require__(/*! ./getPrototypeOf.js */ 4736);
 var setPrototypeOf = __webpack_require__(/*! ./setPrototypeOf.js */ 16);
-var isNativeFunction = __webpack_require__(/*! ./isNativeFunction.js */ 4740);
+var isNativeFunction = __webpack_require__(/*! ./isNativeFunction.js */ 4738);
 var construct = __webpack_require__(/*! ./construct.js */ 15);
 function _wrapNativeSuper(Class) {
   var _cache = typeof Map === "function" ? new Map() : undefined;
@@ -23266,7 +23266,7 @@ module.exports = _wrapNativeSuper, module.exports.__esModule = true, module.expo
 
 /***/ }),
 
-/***/ 4740:
+/***/ 4738:
 /*!*****************************************************************!*\
   !*** ./node_modules/@babel/runtime/helpers/isNativeFunction.js ***!
   \*****************************************************************/
@@ -23284,7 +23284,7 @@ module.exports = _isNativeFunction, module.exports.__esModule = true, module.exp
 
 /***/ }),
 
-/***/ 4741:
+/***/ 4739:
 /*!***************************************************************!*\
   !*** D:/李爽/qianai365/pages.json?{"type":"origin-pages-json"} ***!
   \***************************************************************/
@@ -27058,7 +27058,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4742:
+/***/ 4740:
 /*!**************************************************!*\
   !*** D:/李爽/qianai365/pages.json?{"type":"stat"} ***!
   \**************************************************/
@@ -27079,7 +27079,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4750:
+/***/ 4748:
 /*!***********************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-tabs/props.js ***!
   \***********************************************************************/
@@ -27162,7 +27162,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4758:
+/***/ 4756:
 /*!*************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-search/props.js ***!
   \*************************************************************************/
@@ -27299,7 +27299,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4766:
+/***/ 4764:
 /*!*************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-sticky/props.js ***!
   \*************************************************************************/
@@ -27352,7 +27352,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4774:
+/***/ 4772:
 /*!**********************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-row/props.js ***!
   \**********************************************************************/
@@ -27390,7 +27390,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4782:
+/***/ 4780:
 /*!**********************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-col/props.js ***!
   \**********************************************************************/
@@ -27438,7 +27438,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4790:
+/***/ 4788:
 /*!**********************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-tag/props.js ***!
   \**********************************************************************/
@@ -27570,7 +27570,7 @@ function isAbsoluteURL(url) {
 
 /***/ }),
 
-/***/ 4845:
+/***/ 4843:
 /*!**********************************************************!*\
   !*** D:/李爽/qianai365/components/parse/libs/html2json.js ***!
   \**********************************************************/
@@ -27585,8 +27585,8 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
-var _wxDiscode = _interopRequireDefault(__webpack_require__(/*! ./wxDiscode */ 4846));
-var _htmlparser = _interopRequireDefault(__webpack_require__(/*! ./htmlparser */ 4847));
+var _wxDiscode = _interopRequireDefault(__webpack_require__(/*! ./wxDiscode */ 4844));
+var _htmlparser = _interopRequireDefault(__webpack_require__(/*! ./htmlparser */ 4845));
 /**
  * html2Json 改造来自: https://github.com/Jxck/html2json
  *
@@ -27857,7 +27857,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4846:
+/***/ 4844:
 /*!**********************************************************!*\
   !*** D:/李爽/qianai365/components/parse/libs/wxDiscode.js ***!
   \**********************************************************/
@@ -28079,7 +28079,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4847:
+/***/ 4845:
 /*!***********************************************************!*\
   !*** D:/李爽/qianai365/components/parse/libs/htmlparser.js ***!
   \***********************************************************/
@@ -28237,7 +28237,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4853:
+/***/ 4851:
 /*!*****************************************************!*\
   !*** D:/李爽/qianai365/components/uni-popup/popup.js ***!
   \*****************************************************/
@@ -28252,7 +28252,7 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
-var _message = _interopRequireDefault(__webpack_require__(/*! ./message.js */ 4854));
+var _message = _interopRequireDefault(__webpack_require__(/*! ./message.js */ 4852));
 // 定义 type 类型:弹出类型：top/bottom/center
 var config = {
   // 顶部弹出
@@ -28300,7 +28300,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4854:
+/***/ 4852:
 /*!*******************************************************!*\
   !*** D:/李爽/qianai365/components/uni-popup/message.js ***!
   \*******************************************************/
@@ -28367,7 +28367,7 @@ function combineURLs(baseURL, relativeURL) {
 
 /***/ }),
 
-/***/ 4965:
+/***/ 4935:
 /*!*************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-navbar/props.js ***!
   \*************************************************************************/
@@ -28470,7 +28470,578 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4973:
+/***/ 4948:
+/*!************************************************************!*\
+  !*** D:/李爽/qianai365/components/fui-swipe-action/mpwxs.js ***!
+  \************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _default = {
+  data: function data() {
+    return {
+      isShow: false,
+      isDisabled: false,
+      thresholdVal: 30
+    };
+  },
+  watch: {
+    show: function show(newVal) {
+      this.isShow = this.show ? 'right' : 'none';
+    },
+    disabled: function disabled(val) {
+      this.isDisabled = this.disabled;
+    },
+    threshold: function threshold(val) {
+      this.thresholdVal = Number(this.threshold);
+    }
+  },
+  created: function created() {
+    this.group = this.getParent();
+    if (this.group.children !== undefined) {
+      this.group.children.push(this);
+    }
+  },
+  mounted: function mounted() {
+    var _this = this;
+    this.$nextTick(function () {
+      setTimeout(function () {
+        _this.isShow = _this.show ? 'right' : 'none';
+        _this.isDisabled = _this.disabled;
+        _this.thresholdVal = Number(_this.threshold);
+      }, 10);
+    });
+  },
+  methods: {
+    closeSwipe: function closeSwipe(e) {
+      if (!this.autoClose) return;
+      this.group && this.group.closeAuto(this);
+    },
+    change: function change(e) {
+      var isOpen = e.open === 'right';
+      this.$emit('change', {
+        isOpen: isOpen,
+        param: this.param
+      });
+      if (this.isShow !== e.open) {
+        this.isShow = e.open;
+      }
+    },
+    isPC: function isPC() {
+      var userAgentInfo = navigator.userAgent;
+      var Agents = ["Android", "iPhone", "SymbianOS", "Windows Phone", "iPad", "iPod"];
+      var flag = true;
+      for (var v = 0; v < Agents.length - 1; v++) {
+        if (userAgentInfo.indexOf(Agents[v]) > 0) {
+          flag = false;
+          break;
+        }
+      }
+      return flag;
+    },
+    //解决 ios 13 点击区域错位的问题
+    appTouchStart: function appTouchStart(e) {
+      var clientX = e.changedTouches[0].clientX;
+      this.clientX = clientX;
+      this.timestamp = new Date().getTime();
+    },
+    appTouchEnd: function appTouchEnd(e, index, item) {
+      var clientX = e.changedTouches[0].clientX;
+      var diff = Math.abs(this.clientX - clientX);
+      var time = new Date().getTime() - this.timestamp;
+      if (diff < 40 && time < 300) {
+        this.$emit('click', {
+          index: index,
+          item: item,
+          param: this.param
+        });
+      }
+    },
+    handleClick: function handleClick(index, item) {}
+  }
+};
+exports.default = _default;
+
+/***/ }),
+
+/***/ 4949:
+/*!***********************************************************!*\
+  !*** D:/李爽/qianai365/components/fui-swipe-action/mpjs.js ***!
+  \***********************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+/* WEBPACK VAR INJECTION */(function(uni) {
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var MIN_DISTANCE = 10;
+var _default = {
+  data: function data() {
+    var elClass = "fui_sa_".concat(Math.ceil(Math.random() * 10e5).toString(36));
+    return {
+      left: 0,
+      isShow: false,
+      ani: false,
+      moveLeft: '',
+      elClass: elClass
+    };
+  },
+  watch: {
+    show: function show(newVal) {
+      // if (this.autoClose) return
+      this.openState(newVal);
+    },
+    left: function left() {
+      this.moveLeft = "translateX(".concat(this.left, "px)");
+    },
+    isShow: function isShow(newVal) {
+      // if (this.autoClose) return
+      this.openState(newVal);
+    },
+    buttons: function buttons() {
+      this.init();
+    }
+  },
+  mounted: function mounted() {
+    var _this = this;
+    this.$nextTick(function () {
+      _this.group = _this.getParent();
+      if (_this.group.children !== undefined) {
+        _this.group.children.push(_this);
+      }
+      _this.init();
+    });
+  },
+  methods: {
+    init: function init() {
+      var _this2 = this;
+      clearTimeout(this.timer);
+      this.timer = setTimeout(function () {
+        _this2.getSelectorQuery();
+      }, 100);
+      this.left = 0;
+      this.x = 0;
+    },
+    closeSwipe: function closeSwipe(e) {
+      if (!this.autoClose) return;
+      this.group && this.group.closeAuto(this);
+    },
+    //解决 ios 13 点击区域错位的问题
+    appTouchStart: function appTouchStart(e) {
+      var clientX = e.changedTouches[0].clientX;
+      this.clientX = clientX;
+      this.timestamp = new Date().getTime();
+    },
+    appTouchEnd: function appTouchEnd(e, index, item) {
+      var clientX = e.changedTouches[0].clientX;
+      var diff = Math.abs(this.clientX - clientX);
+      var time = new Date().getTime() - this.timestamp;
+      if (diff < 40 && time < 300) {
+        this.$emit('click', {
+          item: item,
+          index: index,
+          param: this.param
+        });
+      }
+    },
+    touchstart: function touchstart(e) {
+      if (this.disabled) return;
+      this.ani = false;
+      this.x = this.left || 0;
+      this.stopTouchStart(e);
+      this.autoClose && this.closeSwipe();
+    },
+    touchmove: function touchmove(e) {
+      if (this.disabled) return;
+      // 是否可以滑动页面
+      this.stopTouchMove(e);
+      if (this.direction !== 'horizontal') {
+        return;
+      }
+      this.move(this.x + this.deltaX);
+      return false;
+    },
+    touchend: function touchend() {
+      if (this.disabled) return;
+      this.moveDirection(this.left);
+    },
+    move: function move(value) {
+      value = value || 0;
+      var rightWidth = this.rightWidth;
+      this.left = Math.min(Math.max(value, -rightWidth), 0);
+      uni.$emit('updateVideoSwipeActionState', this);
+    },
+    moveDirection: function moveDirection(left) {
+      var threshold = Number(this.threshold);
+      var open = this.open || false;
+      var leftWidth = this.leftWidth;
+      var rightWidth = this.rightWidth;
+      if (this.deltaX === 0 && this.clickClose) {
+        this.openState(false);
+        return;
+      }
+      if (!open && rightWidth > 0 && -left > threshold || open && rightWidth > 0 && rightWidth + left < threshold) {
+        this.openState(true);
+      } else {
+        this.openState(false);
+      }
+    },
+    openState: function openState(type) {
+      var _this3 = this;
+      var rightWidth = this.rightWidth;
+      var left = '';
+      this.open = this.open ? this.open : false;
+      if (type) {
+        left = -rightWidth;
+      } else {
+        left = 0;
+      }
+      if (this.open !== type) {
+        this.$emit('change', {
+          isOpen: type,
+          param: this.param
+        });
+      }
+      this.open = type;
+      // 添加动画类
+      this.ani = true;
+      this.$nextTick(function () {
+        _this3.move(left);
+      });
+    },
+    close: function close() {
+      this.openState(false);
+    },
+    getDirection: function getDirection(x, y) {
+      if (x > y && x > MIN_DISTANCE) {
+        return 'horizontal';
+      }
+      if (y > x && y > MIN_DISTANCE) {
+        return 'vertical';
+      }
+      return '';
+    },
+    resetTouchStatus: function resetTouchStatus() {
+      this.direction = '';
+      this.deltaX = 0;
+      this.deltaY = 0;
+      this.offsetX = 0;
+      this.offsetY = 0;
+    },
+    stopTouchStart: function stopTouchStart(event) {
+      this.resetTouchStatus();
+      var touch = event.touches[0];
+      this.startX = touch.clientX;
+      this.startY = touch.clientY;
+    },
+    stopTouchMove: function stopTouchMove(event) {
+      var touch = event.touches[0];
+      this.deltaX = touch.clientX - this.startX;
+      this.deltaY = touch.clientY - this.startY;
+      this.offsetX = Math.abs(this.deltaX);
+      this.offsetY = Math.abs(this.deltaY);
+      this.direction = this.direction || this.getDirection(this.offsetX, this.offsetY);
+    },
+    getSelectorQuery: function getSelectorQuery() {
+      var _this4 = this;
+      uni.createSelectorQuery().in(this).select('.' + this.elClass).boundingClientRect(function (data) {
+        if (data.length === 0) return;
+        _this4.rightWidth = data.width || 0;
+        _this4.isShow = _this4.show;
+      }).exec();
+    }
+  }
+}; // export default {}
+exports.default = _default;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
+
+/***/ }),
+
+/***/ 4950:
+/*!***************************************************************!*\
+  !*** D:/李爽/qianai365/components/fui-swipe-action/bindingx.js ***!
+  \***************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _default = {};
+exports.default = _default;
+
+/***/ }),
+
+/***/ 4960:
+/*!*****************************************************************!*\
+  !*** D:/李爽/qianai365/uni_modules/uview-ui/libs/mixin/button.js ***!
+  \*****************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _default = {
+  props: {
+    lang: String,
+    sessionFrom: String,
+    sendMessageTitle: String,
+    sendMessagePath: String,
+    sendMessageImg: String,
+    showMessageCard: Boolean,
+    appParameter: String,
+    formType: String,
+    openType: String
+  }
+};
+exports.default = _default;
+
+/***/ }),
+
+/***/ 4961:
+/*!*******************************************************************!*\
+  !*** D:/李爽/qianai365/uni_modules/uview-ui/libs/mixin/openType.js ***!
+  \*******************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _default = {
+  props: {
+    openType: String
+  },
+  methods: {
+    onGetUserInfo: function onGetUserInfo(event) {
+      this.$emit('getuserinfo', event.detail);
+    },
+    onContact: function onContact(event) {
+      this.$emit('contact', event.detail);
+    },
+    onGetPhoneNumber: function onGetPhoneNumber(event) {
+      this.$emit('getphonenumber', event.detail);
+    },
+    onError: function onError(event) {
+      this.$emit('error', event.detail);
+    },
+    onLaunchApp: function onLaunchApp(event) {
+      this.$emit('launchapp', event.detail);
+    },
+    onOpenSetting: function onOpenSetting(event) {
+      this.$emit('opensetting', event.detail);
+    }
+  }
+};
+exports.default = _default;
+
+/***/ }),
+
+/***/ 4962:
+/*!*************************************************************************!*\
+  !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-button/props.js ***!
+  \*************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+/* WEBPACK VAR INJECTION */(function(uni) {
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+/*
+ * @Author       : LQ
+ * @Description  :
+ * @version      : 1.0
+ * @Date         : 2021-08-16 10:04:04
+ * @LastAuthor   : LQ
+ * @lastTime     : 2021-08-16 10:04:24
+ * @FilePath     : /u-view2.0/uview-ui/components/u-button/props.js
+ */
+var _default = {
+  props: {
+    // 是否细边框
+    hairline: {
+      type: Boolean,
+      default: uni.$u.props.button.hairline
+    },
+    // 按钮的预置样式，info，primary，error，warning，success
+    type: {
+      type: String,
+      default: uni.$u.props.button.type
+    },
+    // 按钮尺寸，large，normal，small，mini
+    size: {
+      type: String,
+      default: uni.$u.props.button.size
+    },
+    // 按钮形状，circle（两边为半圆），square（带圆角）
+    shape: {
+      type: String,
+      default: uni.$u.props.button.shape
+    },
+    // 按钮是否镂空
+    plain: {
+      type: Boolean,
+      default: uni.$u.props.button.plain
+    },
+    // 是否禁止状态
+    disabled: {
+      type: Boolean,
+      default: uni.$u.props.button.disabled
+    },
+    // 是否加载中
+    loading: {
+      type: Boolean,
+      default: uni.$u.props.button.loading
+    },
+    // 加载中提示文字
+    loadingText: {
+      type: [String, Number],
+      default: uni.$u.props.button.loadingText
+    },
+    // 加载状态图标类型
+    loadingMode: {
+      type: String,
+      default: uni.$u.props.button.loadingMode
+    },
+    // 加载图标大小
+    loadingSize: {
+      type: [String, Number],
+      default: uni.$u.props.button.loadingSize
+    },
+    // 开放能力，具体请看uniapp稳定关于button组件部分说明
+    // https://uniapp.dcloud.io/component/button
+    openType: {
+      type: String,
+      default: uni.$u.props.button.openType
+    },
+    // 用于 <form> 组件，点击分别会触发 <form> 组件的 submit/reset 事件
+    // 取值为submit（提交表单），reset（重置表单）
+    formType: {
+      type: String,
+      default: uni.$u.props.button.formType
+    },
+    // 打开 APP 时，向 APP 传递的参数，open-type=launchApp时有效
+    // 只微信小程序、QQ小程序有效
+    appParameter: {
+      type: String,
+      default: uni.$u.props.button.appParameter
+    },
+    // 指定是否阻止本节点的祖先节点出现点击态，微信小程序有效
+    hoverStopPropagation: {
+      type: Boolean,
+      default: uni.$u.props.button.hoverStopPropagation
+    },
+    // 指定返回用户信息的语言，zh_CN 简体中文，zh_TW 繁体中文，en 英文。只微信小程序有效
+    lang: {
+      type: String,
+      default: uni.$u.props.button.lang
+    },
+    // 会话来源，open-type="contact"时有效。只微信小程序有效
+    sessionFrom: {
+      type: String,
+      default: uni.$u.props.button.sessionFrom
+    },
+    // 会话内消息卡片标题，open-type="contact"时有效
+    // 默认当前标题，只微信小程序有效
+    sendMessageTitle: {
+      type: String,
+      default: uni.$u.props.button.sendMessageTitle
+    },
+    // 会话内消息卡片点击跳转小程序路径，open-type="contact"时有效
+    // 默认当前分享路径，只微信小程序有效
+    sendMessagePath: {
+      type: String,
+      default: uni.$u.props.button.sendMessagePath
+    },
+    // 会话内消息卡片图片，open-type="contact"时有效
+    // 默认当前页面截图，只微信小程序有效
+    sendMessageImg: {
+      type: String,
+      default: uni.$u.props.button.sendMessageImg
+    },
+    // 是否显示会话内消息卡片，设置此参数为 true，用户进入客服会话会在右下角显示"可能要发送的小程序"提示，
+    // 用户点击后可以快速发送小程序消息，open-type="contact"时有效
+    showMessageCard: {
+      type: Boolean,
+      default: uni.$u.props.button.showMessageCard
+    },
+    // 额外传参参数，用于小程序的data-xxx属性，通过target.dataset.name获取
+    dataName: {
+      type: String,
+      default: uni.$u.props.button.dataName
+    },
+    // 节流，一定时间内只能触发一次
+    throttleTime: {
+      type: [String, Number],
+      default: uni.$u.props.button.throttleTime
+    },
+    // 按住后多久出现点击态，单位毫秒
+    hoverStartTime: {
+      type: [String, Number],
+      default: uni.$u.props.button.hoverStartTime
+    },
+    // 手指松开后点击态保留时间，单位毫秒
+    hoverStayTime: {
+      type: [String, Number],
+      default: uni.$u.props.button.hoverStayTime
+    },
+    // 按钮文字，之所以通过props传入，是因为slot传入的话
+    // nvue中无法控制文字的样式
+    text: {
+      type: [String, Number],
+      default: uni.$u.props.button.text
+    },
+    // 按钮图标
+    icon: {
+      type: String,
+      default: uni.$u.props.button.icon
+    },
+    // 按钮图标
+    iconColor: {
+      type: String,
+      default: uni.$u.props.button.icon
+    },
+    // 按钮颜色，支持传入linear-gradient渐变色
+    color: {
+      type: String,
+      default: uni.$u.props.button.color
+    }
+  }
+};
+exports.default = _default;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
+
+/***/ }),
+
+/***/ 4998:
 /*!*****************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-transition/props.js ***!
   \*****************************************************************************/
@@ -28513,7 +29084,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4974:
+/***/ 4999:
 /*!**********************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-transition/transition.js ***!
   \**********************************************************************************/
@@ -28530,7 +29101,7 @@ Object.defineProperty(exports, "__esModule", {
 exports.default = void 0;
 var _regenerator = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/regenerator */ 30));
 var _asyncToGenerator2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/asyncToGenerator */ 32));
-var _nvueAniMap = _interopRequireDefault(__webpack_require__(/*! ./nvue.ani-map.js */ 4975));
+var _nvueAniMap = _interopRequireDefault(__webpack_require__(/*! ./nvue.ani-map.js */ 5000));
 // 定义一个一定时间后自动成功的promise，让调用nextTick方法处，进入下一个then方法
 var nextTick = function nextTick() {
   return new Promise(function (resolve) {
@@ -28623,7 +29194,58 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4975:
+/***/ 5:
+/*!**************************************************************!*\
+  !*** ./node_modules/@babel/runtime/helpers/slicedToArray.js ***!
+  \**************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+var arrayWithHoles = __webpack_require__(/*! ./arrayWithHoles.js */ 6);
+var iterableToArrayLimit = __webpack_require__(/*! ./iterableToArrayLimit.js */ 7);
+var unsupportedIterableToArray = __webpack_require__(/*! ./unsupportedIterableToArray.js */ 8);
+var nonIterableRest = __webpack_require__(/*! ./nonIterableRest.js */ 10);
+function _slicedToArray(arr, i) {
+  return arrayWithHoles(arr) || iterableToArrayLimit(arr, i) || unsupportedIterableToArray(arr, i) || nonIterableRest();
+}
+module.exports = _slicedToArray, module.exports.__esModule = true, module.exports["default"] = module.exports;
+
+/***/ }),
+
+/***/ 50:
+/*!*****************************************************************************!*\
+  !*** D:/李爽/qianai365/uni_modules/uview-ui/libs/luch-request/core/settle.js ***!
+  \*****************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = settle;
+/**
+ * Resolve or reject a Promise based on response status.
+ *
+ * @param {Function} resolve A function that resolves the promise.
+ * @param {Function} reject A function that rejects the promise.
+ * @param {object} response The response.
+ */
+function settle(resolve, reject, response) {
+  var validateStatus = response.config.validateStatus;
+  var status = response.statusCode;
+  if (status && (!validateStatus || validateStatus(status))) {
+    resolve(response);
+  } else {
+    reject(response);
+  }
+}
+
+/***/ }),
+
+/***/ 5000:
 /*!************************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-transition/nvue.ani-map.js ***!
   \************************************************************************************/
@@ -28817,7 +29439,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4983:
+/***/ 5008:
 /*!***********************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-icon/icons.js ***!
   \***********************************************************************/
@@ -29049,7 +29671,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4984:
+/***/ 5009:
 /*!***********************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-icon/props.js ***!
   \***********************************************************************/
@@ -29154,311 +29776,6 @@ var _default = {
 };
 exports.default = _default;
 /* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
-
-/***/ }),
-
-/***/ 4992:
-/*!*****************************************************************!*\
-  !*** D:/李爽/qianai365/uni_modules/uview-ui/libs/mixin/button.js ***!
-  \*****************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-Object.defineProperty(exports, "__esModule", {
-  value: true
-});
-exports.default = void 0;
-var _default = {
-  props: {
-    lang: String,
-    sessionFrom: String,
-    sendMessageTitle: String,
-    sendMessagePath: String,
-    sendMessageImg: String,
-    showMessageCard: Boolean,
-    appParameter: String,
-    formType: String,
-    openType: String
-  }
-};
-exports.default = _default;
-
-/***/ }),
-
-/***/ 4993:
-/*!*******************************************************************!*\
-  !*** D:/李爽/qianai365/uni_modules/uview-ui/libs/mixin/openType.js ***!
-  \*******************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-Object.defineProperty(exports, "__esModule", {
-  value: true
-});
-exports.default = void 0;
-var _default = {
-  props: {
-    openType: String
-  },
-  methods: {
-    onGetUserInfo: function onGetUserInfo(event) {
-      this.$emit('getuserinfo', event.detail);
-    },
-    onContact: function onContact(event) {
-      this.$emit('contact', event.detail);
-    },
-    onGetPhoneNumber: function onGetPhoneNumber(event) {
-      this.$emit('getphonenumber', event.detail);
-    },
-    onError: function onError(event) {
-      this.$emit('error', event.detail);
-    },
-    onLaunchApp: function onLaunchApp(event) {
-      this.$emit('launchapp', event.detail);
-    },
-    onOpenSetting: function onOpenSetting(event) {
-      this.$emit('opensetting', event.detail);
-    }
-  }
-};
-exports.default = _default;
-
-/***/ }),
-
-/***/ 4994:
-/*!*************************************************************************!*\
-  !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-button/props.js ***!
-  \*************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-/* WEBPACK VAR INJECTION */(function(uni) {
-
-Object.defineProperty(exports, "__esModule", {
-  value: true
-});
-exports.default = void 0;
-/*
- * @Author       : LQ
- * @Description  :
- * @version      : 1.0
- * @Date         : 2021-08-16 10:04:04
- * @LastAuthor   : LQ
- * @lastTime     : 2021-08-16 10:04:24
- * @FilePath     : /u-view2.0/uview-ui/components/u-button/props.js
- */
-var _default = {
-  props: {
-    // 是否细边框
-    hairline: {
-      type: Boolean,
-      default: uni.$u.props.button.hairline
-    },
-    // 按钮的预置样式，info，primary，error，warning，success
-    type: {
-      type: String,
-      default: uni.$u.props.button.type
-    },
-    // 按钮尺寸，large，normal，small，mini
-    size: {
-      type: String,
-      default: uni.$u.props.button.size
-    },
-    // 按钮形状，circle（两边为半圆），square（带圆角）
-    shape: {
-      type: String,
-      default: uni.$u.props.button.shape
-    },
-    // 按钮是否镂空
-    plain: {
-      type: Boolean,
-      default: uni.$u.props.button.plain
-    },
-    // 是否禁止状态
-    disabled: {
-      type: Boolean,
-      default: uni.$u.props.button.disabled
-    },
-    // 是否加载中
-    loading: {
-      type: Boolean,
-      default: uni.$u.props.button.loading
-    },
-    // 加载中提示文字
-    loadingText: {
-      type: [String, Number],
-      default: uni.$u.props.button.loadingText
-    },
-    // 加载状态图标类型
-    loadingMode: {
-      type: String,
-      default: uni.$u.props.button.loadingMode
-    },
-    // 加载图标大小
-    loadingSize: {
-      type: [String, Number],
-      default: uni.$u.props.button.loadingSize
-    },
-    // 开放能力，具体请看uniapp稳定关于button组件部分说明
-    // https://uniapp.dcloud.io/component/button
-    openType: {
-      type: String,
-      default: uni.$u.props.button.openType
-    },
-    // 用于 <form> 组件，点击分别会触发 <form> 组件的 submit/reset 事件
-    // 取值为submit（提交表单），reset（重置表单）
-    formType: {
-      type: String,
-      default: uni.$u.props.button.formType
-    },
-    // 打开 APP 时，向 APP 传递的参数，open-type=launchApp时有效
-    // 只微信小程序、QQ小程序有效
-    appParameter: {
-      type: String,
-      default: uni.$u.props.button.appParameter
-    },
-    // 指定是否阻止本节点的祖先节点出现点击态，微信小程序有效
-    hoverStopPropagation: {
-      type: Boolean,
-      default: uni.$u.props.button.hoverStopPropagation
-    },
-    // 指定返回用户信息的语言，zh_CN 简体中文，zh_TW 繁体中文，en 英文。只微信小程序有效
-    lang: {
-      type: String,
-      default: uni.$u.props.button.lang
-    },
-    // 会话来源，open-type="contact"时有效。只微信小程序有效
-    sessionFrom: {
-      type: String,
-      default: uni.$u.props.button.sessionFrom
-    },
-    // 会话内消息卡片标题，open-type="contact"时有效
-    // 默认当前标题，只微信小程序有效
-    sendMessageTitle: {
-      type: String,
-      default: uni.$u.props.button.sendMessageTitle
-    },
-    // 会话内消息卡片点击跳转小程序路径，open-type="contact"时有效
-    // 默认当前分享路径，只微信小程序有效
-    sendMessagePath: {
-      type: String,
-      default: uni.$u.props.button.sendMessagePath
-    },
-    // 会话内消息卡片图片，open-type="contact"时有效
-    // 默认当前页面截图，只微信小程序有效
-    sendMessageImg: {
-      type: String,
-      default: uni.$u.props.button.sendMessageImg
-    },
-    // 是否显示会话内消息卡片，设置此参数为 true，用户进入客服会话会在右下角显示"可能要发送的小程序"提示，
-    // 用户点击后可以快速发送小程序消息，open-type="contact"时有效
-    showMessageCard: {
-      type: Boolean,
-      default: uni.$u.props.button.showMessageCard
-    },
-    // 额外传参参数，用于小程序的data-xxx属性，通过target.dataset.name获取
-    dataName: {
-      type: String,
-      default: uni.$u.props.button.dataName
-    },
-    // 节流，一定时间内只能触发一次
-    throttleTime: {
-      type: [String, Number],
-      default: uni.$u.props.button.throttleTime
-    },
-    // 按住后多久出现点击态，单位毫秒
-    hoverStartTime: {
-      type: [String, Number],
-      default: uni.$u.props.button.hoverStartTime
-    },
-    // 手指松开后点击态保留时间，单位毫秒
-    hoverStayTime: {
-      type: [String, Number],
-      default: uni.$u.props.button.hoverStayTime
-    },
-    // 按钮文字，之所以通过props传入，是因为slot传入的话
-    // nvue中无法控制文字的样式
-    text: {
-      type: [String, Number],
-      default: uni.$u.props.button.text
-    },
-    // 按钮图标
-    icon: {
-      type: String,
-      default: uni.$u.props.button.icon
-    },
-    // 按钮图标
-    iconColor: {
-      type: String,
-      default: uni.$u.props.button.icon
-    },
-    // 按钮颜色，支持传入linear-gradient渐变色
-    color: {
-      type: String,
-      default: uni.$u.props.button.color
-    }
-  }
-};
-exports.default = _default;
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
-
-/***/ }),
-
-/***/ 5:
-/*!**************************************************************!*\
-  !*** ./node_modules/@babel/runtime/helpers/slicedToArray.js ***!
-  \**************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-var arrayWithHoles = __webpack_require__(/*! ./arrayWithHoles.js */ 6);
-var iterableToArrayLimit = __webpack_require__(/*! ./iterableToArrayLimit.js */ 7);
-var unsupportedIterableToArray = __webpack_require__(/*! ./unsupportedIterableToArray.js */ 8);
-var nonIterableRest = __webpack_require__(/*! ./nonIterableRest.js */ 10);
-function _slicedToArray(arr, i) {
-  return arrayWithHoles(arr) || iterableToArrayLimit(arr, i) || unsupportedIterableToArray(arr, i) || nonIterableRest();
-}
-module.exports = _slicedToArray, module.exports.__esModule = true, module.exports["default"] = module.exports;
-
-/***/ }),
-
-/***/ 50:
-/*!*****************************************************************************!*\
-  !*** D:/李爽/qianai365/uni_modules/uview-ui/libs/luch-request/core/settle.js ***!
-  \*****************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-Object.defineProperty(exports, "__esModule", {
-  value: true
-});
-exports.default = settle;
-/**
- * Resolve or reject a Promise based on response status.
- *
- * @param {Function} resolve A function that resolves the promise.
- * @param {Function} reject A function that rejects the promise.
- * @param {object} response The response.
- */
-function settle(resolve, reject, response) {
-  var validateStatus = response.config.validateStatus;
-  var status = response.statusCode;
-  if (status && (!validateStatus || validateStatus(status))) {
-    resolve(response);
-  } else {
-    reject(response);
-  }
-}
 
 /***/ }),
 
@@ -29637,7 +29954,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5382:
+/***/ 5397:
 /*!************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-badge/props.js ***!
   \************************************************************************/
@@ -31783,7 +32100,7 @@ function isnan (val) {
 
 /***/ }),
 
-/***/ 5549:
+/***/ 5564:
 /*!*****************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-status-bar/props.js ***!
   \*****************************************************************************/
@@ -31810,7 +32127,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5557:
+/***/ 5572:
 /*!*******************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-loading-icon/props.js ***!
   \*******************************************************************************/
@@ -32050,7 +32367,7 @@ function fromByteArray (uint8) {
 
 /***/ }),
 
-/***/ 5649:
+/***/ 5664:
 /*!*************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-avatar/props.js ***!
   \*************************************************************************/
@@ -32243,7 +32560,7 @@ exports.write = function (buffer, value, offset, isLE, mLen, nBytes) {
 
 /***/ }),
 
-/***/ 5700:
+/***/ 5715:
 /*!***********************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-text/props.js ***!
   \***********************************************************************/
@@ -32372,7 +32689,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5711:
+/***/ 5726:
 /*!***********************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-text/value.js ***!
   \***********************************************************************/
@@ -32481,7 +32798,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5724:
+/***/ 5739:
 /*!***********************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-link/props.js ***!
   \***********************************************************************/

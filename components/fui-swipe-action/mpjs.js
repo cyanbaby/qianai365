@@ -1,4 +1,4 @@
-// #ifndef APP-PLUS|| MP-WEIXIN  ||  H5
+// #ifdef APP-PLUS|| MP-WEIXIN  ||  H5
 
 const MIN_DISTANCE = 10;
 export default {
@@ -97,6 +97,7 @@ export default {
 			value = value || 0
 			const rightWidth = this.rightWidth
 			this.left = Math.min(Math.max(value, -rightWidth), 0);
+			uni.$emit('updateVideoSwipeActionState', this);
 		},
 		moveDirection(left) {
 			const threshold = Number(this.threshold)
@@ -190,5 +191,5 @@ export default {
 // #endif
 
 // #ifdef APP-PLUS|| MP-WEIXIN  ||  H5
-export default {}
+// export default {}
 // #endif

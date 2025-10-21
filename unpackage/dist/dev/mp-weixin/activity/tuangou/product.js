@@ -101,28 +101,28 @@ var components
 try {
   components = {
     uniPopup: function () {
-      return Promise.all(/*! import() | components/uni-popup/uni-popup */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/uni-popup/uni-popup")]).then(__webpack_require__.bind(null, /*! @/components/uni-popup/uni-popup.vue */ 4848))
+      return Promise.all(/*! import() | components/uni-popup/uni-popup */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/uni-popup/uni-popup")]).then(__webpack_require__.bind(null, /*! @/components/uni-popup/uni-popup.vue */ 4846))
     },
     couponlist: function () {
-      return __webpack_require__.e(/*! import() | components/couponlist/couponlist */ "components/couponlist/couponlist").then(__webpack_require__.bind(null, /*! @/components/couponlist/couponlist.vue */ 4892))
+      return __webpack_require__.e(/*! import() | components/couponlist/couponlist */ "components/couponlist/couponlist").then(__webpack_require__.bind(null, /*! @/components/couponlist/couponlist.vue */ 4890))
     },
     dp: function () {
-      return __webpack_require__.e(/*! import() | components/dp/dp */ "components/dp/dp").then(__webpack_require__.bind(null, /*! @/components/dp/dp.vue */ 4828))
+      return __webpack_require__.e(/*! import() | components/dp/dp */ "components/dp/dp").then(__webpack_require__.bind(null, /*! @/components/dp/dp.vue */ 4826))
     },
     scrolltop: function () {
-      return __webpack_require__.e(/*! import() | components/scrolltop/scrolltop */ "components/scrolltop/scrolltop").then(__webpack_require__.bind(null, /*! @/components/scrolltop/scrolltop.vue */ 4885))
+      return __webpack_require__.e(/*! import() | components/scrolltop/scrolltop */ "components/scrolltop/scrolltop").then(__webpack_require__.bind(null, /*! @/components/scrolltop/scrolltop.vue */ 4883))
     },
     buydialogTuangou: function () {
-      return __webpack_require__.e(/*! import() | components/buydialog-tuangou/buydialog-tuangou */ "components/buydialog-tuangou/buydialog-tuangou").then(__webpack_require__.bind(null, /*! @/components/buydialog-tuangou/buydialog-tuangou.vue */ 4925))
+      return __webpack_require__.e(/*! import() | components/buydialog-tuangou/buydialog-tuangou */ "components/buydialog-tuangou/buydialog-tuangou").then(__webpack_require__.bind(null, /*! @/components/buydialog-tuangou/buydialog-tuangou.vue */ 4923))
     },
     loading: function () {
-      return __webpack_require__.e(/*! import() | components/loading/loading */ "components/loading/loading").then(__webpack_require__.bind(null, /*! @/components/loading/loading.vue */ 4814))
+      return __webpack_require__.e(/*! import() | components/loading/loading */ "components/loading/loading").then(__webpack_require__.bind(null, /*! @/components/loading/loading.vue */ 4812))
     },
     dpTabbar: function () {
-      return __webpack_require__.e(/*! import() | components/dp-tabbar/dp-tabbar */ "components/dp-tabbar/dp-tabbar").then(__webpack_require__.bind(null, /*! @/components/dp-tabbar/dp-tabbar.vue */ 4793))
+      return __webpack_require__.e(/*! import() | components/dp-tabbar/dp-tabbar */ "components/dp-tabbar/dp-tabbar").then(__webpack_require__.bind(null, /*! @/components/dp-tabbar/dp-tabbar.vue */ 4791))
     },
     popmsg: function () {
-      return __webpack_require__.e(/*! import() | components/popmsg/popmsg */ "components/popmsg/popmsg").then(__webpack_require__.bind(null, /*! @/components/popmsg/popmsg.vue */ 4807))
+      return __webpack_require__.e(/*! import() | components/popmsg/popmsg */ "components/popmsg/popmsg").then(__webpack_require__.bind(null, /*! @/components/popmsg/popmsg.vue */ 4805))
     },
   }
 } catch (e) {

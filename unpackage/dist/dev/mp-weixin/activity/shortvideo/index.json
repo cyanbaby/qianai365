@@ -1,6 +1,11 @@
 {
   "navigationBarTitleText": "短视频列表",
   "usingComponents": {
+    "u-navbar": "/uni_modules/uview-ui/components/u-navbar/u-navbar",
+    "u-tabs": "/uni_modules/uview-ui/components/u-tabs/u-tabs",
+    "fui-swipeaction-group": "/components/fui-swipeaction-group/fui-swipeaction-group",
+    "fui-swipe-action": "/components/fui-swipe-action/fui-swipe-action",
+    "u-button": "/uni_modules/uview-ui/components/u-button/u-button",
     "loading": "/components/loading/loading",
     "dp-tabbar": "/components/dp-tabbar/dp-tabbar",
     "popmsg": "/components/popmsg/popmsg",

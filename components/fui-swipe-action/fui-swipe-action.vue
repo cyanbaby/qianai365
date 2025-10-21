@@ -1,6 +1,6 @@
 <template>
 	<!-- #ifdef APP-VUE || MP-WEIXIN || H5 -->
-	<view class="fui-swipe__action-wrap" :style="{marginTop:marginTop+'rpx',marginBottom:marginBottom+'rpx'}">
+	<!-- <view class="fui-swipe__action-wrap" :style="{marginTop:marginTop+'rpx',marginBottom:marginBottom+'rpx'}">
 		<view class="fui-swipe__action-inner" :show="isShow" :change:show="handler.showChange" :threshold="thresholdVal"
 			:change:threshold="handler.thresholdChange" :clickclose="clickClose"
 			:change:clickclose="handler.clickCloseChange" :disabled="isDisabled"
@@ -21,11 +21,11 @@
 				</slot>
 			</view>
 		</view>
-	</view>
+	</view> -->
 	<!-- #endif -->
 
 	<!-- #ifdef APP-NVUE -->
-	<view class="fui-swipe__action-wrap" :style="{marginTop:marginTop+'rpx',marginBottom:marginBottom+'rpx'}"
+	<!-- <view class="fui-swipe__action-wrap" :style="{marginTop:marginTop+'rpx',marginBottom:marginBottom+'rpx'}"
 		ref="fui_swipea_wrap" @horizontalpan="touchstart" @touchend="touchend">
 		<view class="fui-swipe__action-right" ref="fui_swipea_buttons">
 			<slot name="buttons">
@@ -39,10 +39,10 @@
 		<view class="fui-swipe__action-left" ref="fui_swipea_content">
 			<slot></slot>
 		</view>
-	</view>
+	</view> -->
 	<!-- #endif -->
 
-	<!-- #ifndef APP-PLUS|| MP-WEIXIN  ||  H5 -->
+	<!-- #ifdef APP-PLUS|| MP-WEIXIN  ||  H5 -->
 	<view class="fui-swipe__action-wrap" :style="{marginTop:marginTop+'rpx',marginBottom:marginBottom+'rpx'}">
 		<view class="fui-swipe__action-inner" @touchstart="touchstart" @touchmove="touchmove" @touchend="touchend"
 			:style="{transform:moveLeft}" :class="{'fui-swipe__action-ani':ani}">
@@ -71,6 +71,7 @@
 <script>
 	import mpwxs from './mpwxs.js'
 	import mpjs from './mpjs.js'
+	console.log(mpjs);
 	import bindingx from './bindingx.js'
 	const dangerColor = (uni && uni.$fui && uni.$fui.color && uni.$fui.color.danger) || '#FF2B2B'
 	export default {

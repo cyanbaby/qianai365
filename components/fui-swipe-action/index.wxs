@@ -95,7 +95,6 @@ function move(value, ins, ownerInstance) {
 	// 获取可滑动范围
 	state.left = Math.min(Math.max(value, -rightWidth), 0);
 	ins.requestAnimationFrame(function() {
-		uni.$emit('updateVideoSwipeActionState', state)
 		ins.setStyle({
 			transform: 'translateX(' + state.left + 'px)',
 			'-webkit-transform': 'translateX(' + state.left + 'px)'
