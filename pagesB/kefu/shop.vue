@@ -1,7 +1,7 @@
 <template>
-<view>
+<view class="page">
 <block v-if="isload">
-	<view class="topsearch flex-y-center">
+	<!-- <view class="topsearch flex-y-center">
 		<image class="img" @tap="toIndex" mode="aspectFill" :src="pre_url+'/upload/1/20250818/ea24343ce040461d1037c79bd67cffef.png'"></image>
 		
 		<view class="f1 flex-y-center">
@@ -9,7 +9,17 @@
 			<input :value="keyword" :placeholder="'输入'+t('店铺')+'昵称搜索'" placeholder-style="font-size:24rpx;color:#C2C2C2" @confirm="searchConfirm" @input="searchChange"></input>
 		    
 		</view>
-	</view>
+	</view> -->
+	<u-navbar :safeAreaInsetTop="false" placeholder>
+		<template #left>
+			<u--text text="消息" color="#fff" size="18"></u--text>
+		</template>
+		<template #right>
+			<view>
+
+			</view>
+		</template>
+	</u-navbar>
 	<view class="content" v-if="datalist && datalist.length>0">
 		<block v-for="(item, index) in datalist" :key="index">
 			<view class="item" @tap="goto" :data-url="'index?bid=' + item.bid" @longpress="showdel" :data-mid="item.mid">
@@ -176,14 +186,14 @@ export default {
   }
 };
 </script>
-<style>
+<style scoped lang="scss">
 .topsearch{width:94%;margin:16rpx 3%;}
 .topsearch .f1{height:60rpx;border-radius:30rpx;border:0;background-color:#fff;flex:1}
 .topsearch .f1 .img{width:24rpx;height:24rpx;margin-left:10px}
 .topsearch  .img{width:40rpx;height:40rpx;margin-right:10px}
 .topsearch .f1 input{height:100%;flex:1;padding:0 20rpx;font-size:28rpx;color:#333;}
 
-.content{width: 94%;margin:0 3%;background: #fff;border-radius:16rpx}
+.content{width: 94%;margin:10px 3%;background: #fff;border-radius:16rpx}
 .content .label{display:flex;width: 100%;padding: 16rpx;color: #666;}
 .content .label .t1{flex:1}
 .content .label .t2{ width:300rpx;text-align:right}
@@ -202,4 +212,9 @@ export default {
 .content .item .f2 .t1{ font-size: 40rpx;color: #666;height: 40rpx;line-height: 40rpx;}
 .content .item .f2 .t2{ font-size: 28rpx;color: #999;height: 50rpx;line-height: 50rpx;}
 
+.page {
+	/deep/ .u-navbar__content {
+		background-image: linear-gradient(to bottom, #ad0100, #e71417, #fefdfd);
+	}
+}
 </style>

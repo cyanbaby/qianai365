@@ -144,10 +144,10 @@
           <u-button type="error" text="购买同款" size="small"></u-button>
         </view>
       </view>
-      <view style="clear: both"></view>
       <view class="flex video-left-commodity-label" :style="{ opacity: 1 - smallWindowSwipeProgress }">
         <u--text :lines="2" color="#fff" size="12" text="文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字"></u--text>
       </view>
+      <view style="clear: both"></view>
       <view class="flex" style="align-items: center">
         <view
           class="logo"
@@ -2250,8 +2250,10 @@ page {
   float: left;
 }
 .video-left-commodity-label {
-  margin-bottom: 8px;
   width: 100%;
+  position: absolute;
+  bottom: 52px;
+  left: 0;
 }
 .commodity-img {
   width: 40px;
