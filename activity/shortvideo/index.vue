@@ -29,9 +29,11 @@
         <view
           class="swipe-action"
           :style="{
-            height: `calc(100vh - ${safeAreaInsets.bottom}px - 58px - calc(calc(52px + 40px + 4px) * calc(1 - ${smallWindowSwipeProgress})))`,
+            height: `calc(100vh - ${safeAreaInsets.bottom}px - 58px - calc(116px * calc(1 - ${smallWindowSwipeProgress})))`,
             'border-radius': `calc(4px * calc(1 - ${smallWindowSwipeProgress}))`,
-            'margin-top': `calc(4px * calc(1 - ${smallWindowSwipeProgress}))`
+            'margin-top': `calc(4px * calc(1 - ${smallWindowSwipeProgress}))`,
+            left: `calc(65px * calc(1 - ${smallWindowSwipeProgress}))`,
+            width: `calc(100vw - calc(65px * calc(1 - ${smallWindowSwipeProgress})))`
           }">
           <swiper
             class="swiper"
@@ -108,20 +110,21 @@
 				</view> -->
       <view class="video-right-pos-options" @tap="dozan">
         <image
+          mode="aspectFit"
           :src="
             videoDataList[_videoDataIndex].iszan
-              ? pre_url + '/static/img/shortvideo_like2.png'
-              : pre_url + '/static/img/shortvideo_like.png'
+              ? '/static/img/shortvideo_like2.png'
+              : '/static/img/shortvideo_like.png'
           "
           class="likenum-img" />
         <text class="likenum-txt">{{ videoDataList[_videoDataIndex].zan_num }}</text>
       </view>
       <view class="video-right-pos-options" @tap="commentClick" v-if="videoDataList[_videoDataIndex].comment == 1">
-        <image :src="pre_url + '/static/img/shortvideo_comment.png'" class="commentnum-img" />
+        <image mode="aspectFit" :src="'/static/img/shortvideo_comment.png'" class="commentnum-img" />
         <text class="commentnum-txt">{{ videoDataList[_videoDataIndex].commentnum }}</text>
       </view>
       <view class="video-right-pos-options" @tap="shareClick">
-        <image :src="pre_url + '/static/img/shortvideo_share.png'" class="sharenum-img" />
+        <image mode="aspectFit" :src="'/static/img/shortvideo_share.png'" class="sharenum-img" />
         <text class="sharenum-txt">{{ videoDataList[_videoDataIndex].share_num }}</text>
       </view>
     </view>
@@ -142,6 +145,9 @@
         </view>
       </view>
       <view style="clear: both"></view>
+      <view class="flex video-left-commodity-label" :style="{ opacity: 1 - smallWindowSwipeProgress }">
+        <u--text :lines="2" color="#fff" size="12" text="文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字"></u--text>
+      </view>
       <view class="flex" style="align-items: center">
         <view
           class="logo"
@@ -154,13 +160,14 @@
           <image :src="videoDataList[_videoDataIndex].logo" class="logo-img" />
         </view>
         <view class="video-left-pos-options">
-          <!-- 	<image :src="videoDataList[_videoDataIndex].iszan ? `${pre_url}/static/img/shortvideo/dianzanactive.png`:`${pre_url}/static/img/shortvideo/dianzan.png`"	class="likenum-img" />
+          <!-- <image :src="videoDataList[_videoDataIndex].iszan ? `${pre_url}/static/img/shortvideo/dianzanactive.png`:`${pre_url}/static/img/shortvideo/dianzan.png`"	class="likenum-img" />
 					 -->
           <text class="likenum-txt1">{{ videoDataList[_videoDataIndex].name }}</text>
         </view>
         <view class="video-left-pos-options" @tap="followClick" v-if="videoDataList[_videoDataIndex].comment == 1">
           <view class="likenum-txt1" style="margin-left: 15px">
-            <u-button :plain="true" :hairline="true" text="关注" size="mini" icon="plus"></u-button>
+            <u-button v-if="isSmallWindow" class="yiguanzhu" type="error" text="已关注" size="mini"></u-button>
+            <u-button v-else class="guanzhu" :plain="true" :hairline="true" text="关注" size="mini" icon="plus"></u-button>
           </view>
         </view>
         <!--<view class="video-left-pos-options" @tap="shareClick">
@@ -172,17 +179,22 @@
           :style="{ opacity: `calc(1 - ${smallWindowSwipeProgress})` }">
           <view @tap="dozan">
             <image
+              mode="aspectFit"
               :src="
                 videoDataList[_videoDataIndex].iszan
-                  ? pre_url + '/static/img/shortvideo_like2.png'
-                  : pre_url + '/static/img/shortvideo_like.png'
+                  ? '/static/img/shortvideo_like2.png'
+                  : '/static/img/shortvideo_like3.png'
               "
               class="likenum-img" />
             <view class="likenum-txt">{{ videoDataList[_videoDataIndex].zan_num }}</view>
           </view>
-          <view style="margin-left: 15px" @tap="commentClick">
-            <image :src="pre_url + '/static/img/shortvideo_comment.png'" class="commentnum-img" />
+          <view style="margin-left: 20px" @tap="commentClick">
+            <image mode="aspectFit" :src="'/static/img/shortvideo_comment2.png'" class="commentnum-img" />
             <view class="commentnum-txt">{{ videoDataList[_videoDataIndex].commentnum }}</view>
+          </view>
+          <view style="margin-left: 20px" @tap="shareClick">
+            <image mode="aspectFit" :src="'/static/img/shortvideo_share2.png'" class="sharenum-img" />
+            <view class="sharenum-txt">{{ videoDataList[_videoDataIndex].share_num }}</view>
           </view>
         </view>
       </view>
@@ -2075,7 +2087,7 @@ page {
   top: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.2);
+  background-color: rgba(0, 0, 0, 0.1);
   z-index: 1;
 }
 
@@ -2109,6 +2121,10 @@ page {
 
 .small-window-item.small-window-item-active {
   border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.small-window-item.small-window-item-active::after {
+  background-color: rgba(0, 0, 0, 0.2);
 }
 
 .small-window-item.small-window-item-active .small-window-img {
@@ -2199,15 +2215,22 @@ page {
   text-align: center;
   margin-left: auto;
   .likenum-img,
-  .commentnum-img {
-    width: 30px;
-    height: 30px;
+  .commentnum-img,
+  .sharenum-img {
+    width: 24px;
+    height: 24px;
   }
 }
-.video-left-pos .video-left-pos-options /deep/ .u-button {
+.video-left-pos .video-left-pos-options /deep/ .guanzhu {
   background-color: transparent;
   color: #fff;
   border-radius: 6px;
+}
+.video-left-pos .video-left-pos-options /deep/ .yiguanzhu {
+  background-color: #ff2c57;
+  color: #fff;
+  border-radius: 6px;
+  border: none;
 }
 .video-left-pos .video-left-pos-options /deep/ .u-button .u-icon__icon {
   color: #fff;
@@ -2226,6 +2249,10 @@ page {
   opacity: 1;
   float: left;
 }
+.video-left-commodity-label {
+  margin-bottom: 8px;
+  width: 100%;
+}
 .commodity-img {
   width: 40px;
   height: 40px;
@@ -2237,7 +2264,7 @@ page {
   font-size: 14px;
   max-width: 36vw;
 }
-.u-line-2 {
+/deep/ .u-line-2 {
   lines: 2;
   text-overflow: ellipsis;
   overflow: hidden;
@@ -2284,9 +2311,12 @@ page {
   color: #fff;
   text-shadow: 0px 6px 12px rgba(0, 0, 0, 0.12);
 }
-.likenum-img {
-  width: 50px;
-  height: 50px;
+
+.likenum-img,
+.commentnum-img,
+.sharenum-img {
+  width: 36px;
+  height: 36px;
 }
 
 .likenum-txt {
@@ -2302,18 +2332,10 @@ page {
   text-align: center;
   text-shadow: 10px 6px 12px rgba(0, 0, 0, 0.12);
 }
-.commentnum-img {
-  width: 50px;
-  height: 50px;
-}
 .commentnum-txt {
   font-size: 14px;
   color: #fff;
   text-shadow: 0px 6px 12px rgba(0, 0, 0, 0.12);
-}
-.sharenum-img {
-  width: 50px;
-  height: 50px;
 }
 
 .sharenum-txt {
