@@ -944,7 +944,7 @@ export default {
 }
 
 .content-card-item4-enter-name {
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .content-card-item4-enter-kuaidi {
