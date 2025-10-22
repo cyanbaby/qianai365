@@ -51,16 +51,17 @@
       </view>
       <view class="header-box">
         <view class="header-box-top">
-          <view class="header-box-top-balance">
+          <view class="header-box-top-balance" data-url="/pagesExt/money/recharge" @tap="goto">
             <text>余额</text>
             <text class="header-box-top-balance-number">￥{{ data.userinfo.money }}</text>
+            <text><u-icon name="arrow-right" color="#fff" size="12"></u-icon></text>
           </view>
-          <view data-url="/pagesExt/money/recharge" @tap="goto">
+          <!-- <view data-url="/pagesExt/money/recharge" @tap="goto">
             <view class="header-box-top-button">
               <text class="span">立即提现</text>
               <u-icon name="arrow-right" color="#ffffff" size="12"></u-icon>
             </view>
-          </view>
+          </view> -->
           <view class="header-box-top-card">
             <navigator url="/pagesExt/my/levelinfo">
               <view class="header-box-top-card-content header-box-top-card-content1">
@@ -75,7 +76,7 @@
                 <view class="header-box-top-card-conten-img"></view>
               </view>
             </navigator>
-            <navigator>
+            <navigator url="/pagesExt/my/membercenter">
               <view class="header-box-top-card-content">
                 <view class="header-box-top-card-content-left">
                   <view class="header-box-top-card-content-left-title">会员VIP</view>
@@ -94,19 +95,19 @@
         </view>
         <view class="header-box-middle">
           <view class="header-box-middle-item">
-            <view class="header-box-middle-item-title">今日收入</view>
+            <view class="header-box-middle-item-title">今日收益</view>
             <view class="header-box-middle-item-number">￥{{ commYMD.upd }}</view>
           </view>
           <view class="header-box-middle-item">
-            <view class="header-box-middle-item-title">昨日收入</view>
+            <view class="header-box-middle-item-title">昨日收益</view>
             <view class="header-box-middle-item-number">￥{{ commYMD.upy }}</view>
           </view>
           <view class="header-box-middle-item">
-            <view class="header-box-middle-item-title">上月收入</view>
+            <view class="header-box-middle-item-title">上月收益</view>
             <view class="header-box-middle-item-number">￥{{ commYMD.upm }}</view>
           </view>
           <view class="header-box-middle-item">
-            <view class="header-box-middle-item-title">年度收入</view>
+            <view class="header-box-middle-item-title">年度收益</view>
             <view class="header-box-middle-item-number">￥{{ commYMD.upymd }}</view>
           </view>
         </view>
