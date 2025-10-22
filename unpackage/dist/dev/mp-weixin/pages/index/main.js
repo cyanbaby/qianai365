@@ -101,25 +101,25 @@ var components
 try {
   components = {
     dp: function () {
-      return __webpack_require__.e(/*! import() | components/dp/dp */ "components/dp/dp").then(__webpack_require__.bind(null, /*! @/components/dp/dp.vue */ 4826))
+      return __webpack_require__.e(/*! import() | components/dp/dp */ "components/dp/dp").then(__webpack_require__.bind(null, /*! @/components/dp/dp.vue */ 4834))
     },
     dpGuanggao: function () {
-      return __webpack_require__.e(/*! import() | components/dp-guanggao/dp-guanggao */ "components/dp-guanggao/dp-guanggao").then(__webpack_require__.bind(null, /*! @/components/dp-guanggao/dp-guanggao.vue */ 4798))
+      return __webpack_require__.e(/*! import() | components/dp-guanggao/dp-guanggao */ "components/dp-guanggao/dp-guanggao").then(__webpack_require__.bind(null, /*! @/components/dp-guanggao/dp-guanggao.vue */ 4806))
     },
     dpTabbar: function () {
-      return __webpack_require__.e(/*! import() | components/dp-tabbar/dp-tabbar */ "components/dp-tabbar/dp-tabbar").then(__webpack_require__.bind(null, /*! @/components/dp-tabbar/dp-tabbar.vue */ 4791))
+      return __webpack_require__.e(/*! import() | components/dp-tabbar/dp-tabbar */ "components/dp-tabbar/dp-tabbar").then(__webpack_require__.bind(null, /*! @/components/dp-tabbar/dp-tabbar.vue */ 4799))
     },
     dpSharegive: function () {
-      return __webpack_require__.e(/*! import() | components/dp-sharegive/dp-sharegive */ "components/dp-sharegive/dp-sharegive").then(__webpack_require__.bind(null, /*! @/components/dp-sharegive/dp-sharegive.vue */ 4831))
+      return __webpack_require__.e(/*! import() | components/dp-sharegive/dp-sharegive */ "components/dp-sharegive/dp-sharegive").then(__webpack_require__.bind(null, /*! @/components/dp-sharegive/dp-sharegive.vue */ 4839))
     },
     popmsg: function () {
-      return __webpack_require__.e(/*! import() | components/popmsg/popmsg */ "components/popmsg/popmsg").then(__webpack_require__.bind(null, /*! @/components/popmsg/popmsg.vue */ 4805))
+      return __webpack_require__.e(/*! import() | components/popmsg/popmsg */ "components/popmsg/popmsg").then(__webpack_require__.bind(null, /*! @/components/popmsg/popmsg.vue */ 4813))
     },
     loading: function () {
-      return __webpack_require__.e(/*! import() | components/loading/loading */ "components/loading/loading").then(__webpack_require__.bind(null, /*! @/components/loading/loading.vue */ 4812))
+      return __webpack_require__.e(/*! import() | components/loading/loading */ "components/loading/loading").then(__webpack_require__.bind(null, /*! @/components/loading/loading.vue */ 4820))
     },
     wxxieyi: function () {
-      return __webpack_require__.e(/*! import() | components/wxxieyi/wxxieyi */ "components/wxxieyi/wxxieyi").then(__webpack_require__.bind(null, /*! @/components/wxxieyi/wxxieyi.vue */ 4819))
+      return __webpack_require__.e(/*! import() | components/wxxieyi/wxxieyi */ "components/wxxieyi/wxxieyi").then(__webpack_require__.bind(null, /*! @/components/wxxieyi/wxxieyi.vue */ 4827))
     },
   }
 } catch (e) {

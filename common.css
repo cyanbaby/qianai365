@@ -13,7 +13,7 @@ page{font-size:28rpx;background:#f6f6f6}
 
 html {font-size: 2.5vw !important;}
 view, uni-view {box-sizing: content-box;}
-uni-page-body {font-size: inherit !important;}
+/* uni-page-body {font-size: inherit !important;} */
 
 button {padding-left: 0;padding-right: 0;background-color: transparent;font-size: 28rpx;border:0;border-radius: 0;overflow: visible;}
 button::after {border: none;}

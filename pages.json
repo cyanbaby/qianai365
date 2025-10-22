@@ -199,6 +199,7 @@
 			"root": "pagesExt",
 			"pages": [
 				{"path": "my/levelinfo","style": {"navigationBarTitleText": "等级说明","enablePullDownRefresh": true}},
+				{"path": "my/starscout","style": {"enablePullDownRefresh": false, "navigationStyle": "custom"}},
 				{"path": "my/levelup","style": {"enablePullDownRefresh": false}},
 				{"path": "my/scorelog","style": {"enablePullDownRefresh": true}},
 				{"path": "my/scoreTransfer","custom_file":"score_transfer","style": {"enablePullDownRefresh": false}},

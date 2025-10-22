@@ -1,0 +1,74 @@
+@charset "UTF-8";
+/**
+ * 下方引入的为uView UI的集成样式文件，为scss预处理器，其中包含了一些"u-"开头的自定义变量
+ * 使用的时候，请将下面的一行复制到您的uniapp项目根目录的uni.scss中即可
+ * uView自定义的css类名和scss变量，均以"u-"开头，不会造成冲突，请放心使用 
+ */
+.starscout.data-v-4604da3d {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease-in-out;
+}
+.starscout-header.data-v-4604da3d {
+  flex: 0 0 auto;
+}
+.swiper.data-v-4604da3d {
+  flex: 1 1 auto;
+  height: 0;
+}
+.swiper-item.data-v-4604da3d {
+  height: 100%;
+}
+.starscout-banner.data-v-4604da3d {
+  text-align: center;
+}
+.starscout-banner-img.data-v-4604da3d,
+.starscout-text-img.data-v-4604da3d {
+  width: 100%;
+}
+.starscout-banner-tag.data-v-4604da3d {
+  display: inline-block;
+  margin: 20px auto 40px;
+}
+.starscout-text.data-v-4604da3d {
+  padding: 0 30px 30px;
+}
+.starscout-footer.data-v-4604da3d {
+  flex: 0 0 auto;
+  padding: 10px 15px calc(20px + env(safe-area-inset-bottom));
+}
+.starscout-popup.data-v-4604da3d {
+  padding: 30px 15px 50px;
+}
+.starscout-popup-card.data-v-4604da3d {
+  margin: 10px 0 80px;
+  text-align: center;
+}
+.starscout-popup-card-title.data-v-4604da3d {
+  background-color: #f9dd94;
+  padding: 10px 0;
+}
+.starscout-popup-card-content.data-v-4604da3d {
+  background-color: #fce8b5;
+  padding: 20px 0;
+}
+.starscout-popup-card-content-big.data-v-4604da3d {
+  font-family: '黑体';
+}
+.starscout-popup-card-content-big-price.data-v-4604da3d .u-text::before {
+  content: '￥';
+  font-size: 22px;
+  -webkit-transform: translateY(4px);
+          transform: translateY(4px);
+}
+.starscout-popup-footer-read.data-v-4604da3d {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-transform: scale(0.8);
+          transform: scale(0.8);
+}
+

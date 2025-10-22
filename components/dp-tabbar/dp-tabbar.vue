@@ -13,8 +13,11 @@
 					<view class="dp-tabbar-text" :style="{color:item.color}">{{item.text}}</view>
 				</view>
 			</view>
-			<view @click="goto" :data-url="item.pagePath" :data-index="index" :data-opentype="index!=0 && getplatform()=='baidu'?'':opentype" v-for="(item,index) in menudata.list" :key="item.id" v-if="index==2" class="dp-tabbar-center" :style="'background-image: radial-gradient(circle at top, rgba(0,0,0,0) 55rpx, ' + menudata.backgroundColor +' 55rpx);'">
-				<image :src="item.iconPath"></image>
+			<view @click="goto" :data-url="item.pagePath" :data-index="index" :data-opentype="index!=0 && getplatform()=='baidu'?'':opentype" v-for="(item,index) in menudata.list" :key="item.id" v-if="index==2" class="dp-tabbar-center">
+				 <!-- :style="'background-image: radial-gradient(circle at top, rgba(0,0,0,0) 55rpx, ' + menudata.backgroundColor +' 55rpx);'" -->
+				<!-- <image :src="item.iconPath"></image> -->
+				<image v-if="currentIndex===index" :src="item.selectedIconPath"></image>
+				<image v-else :src="item.iconPath"></image>
 				<view :style="{color:item.color}">{{item.text}}</view>
 			</view>
 			<view class="dp-tabbar-sideR dp-tabbar-sideRP" :style="{backgroundColor:menudata.backgroundColor}">
@@ -59,7 +62,7 @@
 			
 			<view @click="goto" :data-url="item.pagePath" :data-index="index"
 				:data-opentype="index!=0 && getplatform()=='baidu'?'':opentype" class="dp-tabbar-item" 
-				v-for="(item,index) in menudata.list" :key="item.id">
+				v-for="(item,index) in menudata.list" :key="item.id" :class="{'dp-tabbar-item-big':index===2}">
 				
 				<view class="dp-tabbar-image-box">
 					<view class="unread" v-if="index===1&&unread>0" ></view>
@@ -160,6 +163,8 @@
 					
 					var hastabbar = false;
 					var menudata = JSON.parse(JSON.stringify(app.globalData.initdata.menudata));
+					console.log(menudata);
+					
 					var tablist = menudata['list'];
 					var bindBusiness = 0; //绑定商户 商户默认导航
 					if(app.globalData && app.globalData.initdata && app.globalData.initdata.bind_business){
@@ -266,13 +271,30 @@
 	.dp-tabbar-item {
 		flex: 1;
 		text-align: center;
-		overflow: hidden;
+		/* overflow: hidden; */
 		align-items: center
 	}
 	.dp-tabbar-image-box {
 		position:relative;
 		height: 54rpx;
 		margin-bottom: 4rpx;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.dp-tabbar-item-big {
+		transform: translateY(-20rpx);
+	}
+	.dp-tabbar-item-big .dp-tabbar-image-box {
+		height: auto;
+	}
+	.dp-tabbar-item-big .dp-tabbar-icon {
+		width: 90rpx;
+		height: 90rpx;
+		background-color: #fff;
+		border-radius: 100%;
+		padding: 10rpx;
+		box-shadow: 0 -10rpx 10rpx rgba(0, 0, 0, 0.1);
 	}
 	.dp-tabbar-text {
 		line-height: 30rpx;
@@ -310,7 +332,7 @@
 		flex: 1;
 		display: flex;
 		align-items: center;
-		border-radius: 0 28rpx 0 0;
+		/* border-radius: 0 28rpx 0 0; */
 	}
 	.dp-tabbar-sideLP{
 		padding-right: 40rpx;
@@ -322,7 +344,7 @@
 		flex: 1;
 		display: flex;
 		align-items: center;
-		border-radius: 28rpx 0 0 0;
+		/* border-radius: 28rpx 0 0 0; */
 	}
 	.dp-tabbar-sideRP{
 		padding-left: 40rpx;
@@ -332,6 +354,7 @@
 		width: 104rpx;
 		height: 100%;
 		margin: 0 -2rpx;
+		background: #fff;
 	}
 	.dp-tabbar-center image{
 		position: absolute;
@@ -339,9 +362,12 @@
 		left: 0;
 		right: 0;
 		margin: 0 auto;
-		height: 90rpx;
-		width: 90rpx;
+		height: 100rpx;
+		width: 100rpx;
 		border-radius: 100rpx;
+		background-color: #fff;
+		padding: 10rpx;
+		box-shadow: 0 -10rpx 10rpx rgba(0, 0, 0, 0.06);
 	}
 	.dp-tabbar-center view{
 		position: absolute;

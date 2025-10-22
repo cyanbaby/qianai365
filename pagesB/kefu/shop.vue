@@ -12,39 +12,68 @@
 	</view> -->
       <u-navbar :safeAreaInsetTop="false" placeholder height="52">
         <template #left>
-          <u--text text="消息" color="#fff" size="18"></u--text>
+          <view>
+            <u-icon v-if="show_search" size="20" color="#fff" name="arrow-leftward" @click="hideSearch"></u-icon>
+            <u--text v-else text="消息" color="#fff" size="18"></u--text>
+          </view>
+        </template>
+        <template #center>
+          <view>
+            <view v-if="show_search" style="position: absolute; left: 46px; top: 11px; width: calc(100vw - 135px)">
+              <u--input
+                :value="keyword"
+                clearable
+                :placeholder="'输入' + t('店铺') + '昵称搜索'"
+                prefixIcon="search"
+                prefixIconStyle="font-size:30rpx;color:#909399"
+                placeholderStyle="font-size:12px;color:#C2C2C2"
+                :customStyle="{ backgroundColor: '#F3F3F3', width: '100%', boxSizing: 'border-box', height: '30px' }"
+                @confirm="searchConfirm"
+                @input="searchChange"></u--input>
+            </view>
+          </view>
         </template>
         <template #right>
-          <view class="header-right">
-            <view class="header-right-item">
-              <image mode="aspectFit" class="header-right-img" src="/static/img/kefu-shop-1.png" />
+          <view v-if="!show_search">
+            <view class="header-right">
+              <view class="header-right-item" @click="show_search = true">
+                <image mode="aspectFit" class="header-right-img" src="/static/img/kefu-shop-1.png" />
+              </view>
+              <view class="header-right-item">
+                <image mode="aspectFit" class="header-right-img" src="/static/img/kefu-shop-2.png" />
+              </view>
+              <view class="header-right-item">
+                <fui-dropdown-menu
+                  :isCheckbox="false"
+                  splitLine
+                  ref="dropdownMenu"
+                  :size="28"
+                  minWidth="200"
+                  right="20"
+                  left="auto"
+                  radius="10"
+                  :options="[
+                    {
+                      text: '创建对话',
+                      value: 0
+                    },
+                    {
+                      text: '添加朋友',
+                      value: 1
+                    }
+                  ]"
+                  @click="dropdownMenuTapItemClick">
+                  <image
+                    mode="aspectFit"
+                    class="header-right-img"
+                    src="/static/img/kefu-shop-3.png"
+                    @tap="dropdownMenuTap" />
+                </fui-dropdown-menu>
+              </view>
             </view>
-            <view class="header-right-item">
-              <image mode="aspectFit" class="header-right-img" src="/static/img/kefu-shop-2.png" />
-            </view>
-            <view class="header-right-item">
-              <fui-dropdown-menu
-			   	:isCheckbox="false"
-				splitLine 
-				ref="dropdownMenu"
-                :size="28"
-				minWidth="200"
-				right="20"
-				left="auto"
-				radius="10"
-                :options="[
-                  {
-                    text: '创建对话',
-                    value: 0
-                  },
-                  {
-                    text: '添加朋友',
-                    value: 1
-                  }
-                ]" @click="dropdownMenuTapItemClick">
-                <image mode="aspectFit" class="header-right-img" src="/static/img/kefu-shop-3.png" @tap="dropdownMenuTap" />
-              </fui-dropdown-menu>
-            </view>
+          </view>
+          <view v-else>
+            <u-button text="搜索" size="small" @click="searchConfirm"></u-button>
           </view>
         </template>
       </u-navbar>
@@ -110,6 +139,8 @@ export default {
       nodata: false,
       nomore: false,
       auth_data: {},
+
+      show_search: false
     };
   },
   onUnload: function () {},
@@ -131,13 +162,12 @@ export default {
     }
   },
   methods: {
-	dropdownMenuTap() {
-		this.$refs.dropdownMenu.show()
-	},
-	dropdownMenuTapItemClick(e) {
-		console.log(e);
-		
-	},
+    dropdownMenuTap() {
+      this.$refs.dropdownMenu.show();
+    },
+    dropdownMenuTapItemClick(e) {
+      console.log(e);
+    },
     toIndex: function () {
       app.goto('/pages/index/index');
     },
@@ -221,13 +251,19 @@ export default {
       });
     },
     searchChange: function (e) {
-      this.keyword = e.detail.value;
+      // this.keyword = e.detail.value;
+      this.keyword = e;
     },
     searchConfirm: function (e) {
       var that = this;
-      var keyword = e.detail.value;
-      that.keyword = keyword;
+      // var keyword = e.detail.value;
+      // that.keyword = keyword;
       that.getdata();
+    },
+    hideSearch: function () {
+      this.show_search = false;
+      this.keyword = '';
+      this.getdata();
     }
   }
 };
@@ -411,14 +447,14 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
-	height: 100%;
+    height: 100%;
   }
 
   .header-right-item {
     margin-left: 20px;
-	height: 100%;
-	display: flex;
-	align-items: center;
+    height: 100%;
+    display: flex;
+    align-items: center;
   }
 
   .header-right-img {

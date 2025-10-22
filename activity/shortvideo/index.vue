@@ -29,7 +29,7 @@
         <view
           class="swipe-action"
           :style="{
-            height: `calc(100vh - ${safeAreaInsets.bottom}px - 58px - calc(116px * calc(1 - ${smallWindowSwipeProgress})))`,
+            height: `calc(100vh - ${safeAreaInsets.bottom}px - 110rpx - calc(116px * calc(1 - ${smallWindowSwipeProgress})))`,
             'border-radius': `calc(4px * calc(1 - ${smallWindowSwipeProgress}))`,
             'margin-top': `calc(4px * calc(1 - ${smallWindowSwipeProgress}))`,
             left: `calc(65px * calc(1 - ${smallWindowSwipeProgress}))`,
@@ -2107,10 +2107,6 @@ page {
   border-radius: 4px;
 }
 
-.small-window-footer {
-  // flex: 0 0 calc(58px + 52px + 40px);
-}
-
 .small-window-img {
   height: 30px;
   width: 30px;
@@ -2183,7 +2179,7 @@ page {
 }
 .video-right-pos {
   position: absolute;
-  bottom: calc(58px + 90px);
+  bottom: calc(110rpx + 90px);
   right: 20px;
   z-index: 400;
   transition: all 0.1s ease-in-out;
@@ -2198,7 +2194,7 @@ page {
 .video-left-pos {
   position: absolute;
   left: 20px;
-  bottom: calc(58px + 20px);
+  bottom: calc(110rpx + 20px);
   z-index: 400;
 }
 
@@ -2327,7 +2323,7 @@ page {
   text-shadow: 0px 6px 12px rgba(0, 0, 0, 0.12);
 }
 .likenum-txt1 {
-  font-size: 34rpx;
+  font-size: 18px;
   line-height: 80rpx;
   margin-left: 20rpx;
   color: #fff;

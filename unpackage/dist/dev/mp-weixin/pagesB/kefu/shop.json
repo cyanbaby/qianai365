@@ -2,6 +2,13 @@
   "navigationBarTitleText": "在线咨询",
   "enablePullDownRefresh": false,
   "usingComponents": {
+    "u-navbar": "/uni_modules/uview-ui/components/u-navbar/u-navbar",
+    "u-icon": "/uni_modules/uview-ui/components/u-icon/u-icon",
+    "u--text": "/uni_modules/uview-ui/components/u--text/u--text",
+    "u--input": "/uni_modules/uview-ui/components/u--input/u--input",
+    "fui-dropdown-menu": "/components/fui-dropdown-menu/fui-dropdown-menu",
+    "u-button": "/uni_modules/uview-ui/components/u-button/u-button",
+    "u-tag": "/uni_modules/uview-ui/components/u-tag/u-tag",
     "nomore": "/components/nomore/nomore",
     "nodata": "/components/nodata/nodata",
     "popmsg": "/components/popmsg/popmsg",

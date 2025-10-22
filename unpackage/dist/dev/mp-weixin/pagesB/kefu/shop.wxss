@@ -1,24 +1,192 @@
-
-.topsearch{width:94%;margin:16rpx 3%;}
-.topsearch .f1{height:60rpx;border-radius:30rpx;border:0;background-color:#fff;flex:1}
-.topsearch .f1 .img{width:24rpx;height:24rpx;margin-left:10px}
-.topsearch  .img{width:40rpx;height:40rpx;margin-right:10px}
-.topsearch .f1 input{height:100%;flex:1;padding:0 20rpx;font-size:28rpx;color:#333;}
-.content{width: 94%;margin:0 3%;background: #fff;border-radius:16rpx}
-.content .label{display:flex;width: 100%;padding: 16rpx;color: #666;}
-.content .label .t1{flex:1}
-.content .label .t2{ width:300rpx;text-align:right}
-.content .item{width: 100%;padding:20rpx;border-top: 1px #e5e5e5 solid;min-height: 112rpx;display:flex;align-items:center;position:relative}
-.content .item:first-child{border-top:0}
-.content .item image{width:110rpx;height:110rpx;border-radius:10rpx;flex-shrink:0;}
-.content .item .f1{display:flex;flex:1;overflow:hidden}
-.content .item .f1 .t2{display:flex;flex-direction:column;padding-left:20rpx}
-.content .item .f1 .t2 .x1{color: #666;font-size: 32rpx;}
-.content .item .f1 .t2 .x2{color: #999;}
-.content .item .f1 .t2 .x3{font-size:24rpx;color: #999;}
-.content .item .unread{position:absolute;width:30rpx;height:30rpx;color:#fff;background:#ff5620;text-align:center;border-radius:50%;font-size:20rpx;top:8rpx;left:110rpx}
-.content .item .f2{display:flex;flex-direction:column;width:200rpx;text-align:right;border-left:1px solid #eee}
-.content .item .f2 .t1{ font-size: 40rpx;color: #666;height: 40rpx;line-height: 40rpx;}
-.content .item .f2 .t2{ font-size: 28rpx;color: #999;height: 50rpx;line-height: 50rpx;}
-
+@charset "UTF-8";
+/**
+ * 下方引入的为uView UI的集成样式文件，为scss预处理器，其中包含了一些"u-"开头的自定义变量
+ * 使用的时候，请将下面的一行复制到您的uniapp项目根目录的uni.scss中即可
+ * uView自定义的css类名和scss变量，均以"u-"开头，不会造成冲突，请放心使用 
+ */
+.topsearch.data-v-df72584e {
+  width: 94%;
+  margin: 16rpx 3%;
+}
+.topsearch .f1.data-v-df72584e {
+  height: 60rpx;
+  border-radius: 30rpx;
+  border: 0;
+  background-color: #fff;
+  flex: 1;
+}
+.topsearch .f1 .img.data-v-df72584e {
+  width: 24rpx;
+  height: 24rpx;
+  margin-left: 10px;
+}
+.topsearch .img.data-v-df72584e {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 10px;
+}
+.topsearch .f1 input.data-v-df72584e {
+  height: 100%;
+  flex: 1;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+.content.data-v-df72584e {
+  width: 100%;
+  background: #fff;
+}
+.content .label.data-v-df72584e {
+  display: flex;
+  width: 100%;
+  padding: 16rpx;
+  color: #666;
+}
+.content .label .t1.data-v-df72584e {
+  flex: 1;
+}
+.content .label .t2.data-v-df72584e {
+  width: 300rpx;
+  text-align: right;
+}
+.content .item.data-v-df72584e {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 20rpx;
+  min-height: 112rpx;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.content .item.data-v-df72584e::after {
+  content: '';
+  position: absolute;
+  left: 20rpx;
+  right: 20rpx;
+  bottom: 0;
+  height: 1px;
+  background-color: #e5e5e5;
+  -webkit-transform: scaleY(0.5);
+          transform: scaleY(0.5);
+}
+.content .item.data-v-df72584e:first-child {
+  border-top: 0;
+}
+.content .item image.data-v-df72584e {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 10rpx;
+  flex-shrink: 0;
+}
+.content .item .f1.data-v-df72584e {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+.content .item .f1 .t2.data-v-df72584e {
+  display: flex;
+  flex-direction: column;
+  padding-left: 20rpx;
+}
+.content .item .f1 .t2 .x1.data-v-df72584e {
+  color: #191917;
+  font-size: 32rpx;
+  margin-bottom: 10rpx;
+}
+.content .item .f1 .t2 .x2.data-v-df72584e {
+  color: #999;
+}
+.content .item .f1 .t2 .x3.data-v-df72584e {
+  font-size: 24rpx;
+  color: #999;
+}
+.content .item .unread.data-v-df72584e {
+  position: absolute;
+  width: 30rpx;
+  height: 30rpx;
+  color: #fff;
+  background: #ff5620;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 20rpx;
+  top: 8rpx;
+  left: 110rpx;
+}
+.content .item .f2.data-v-df72584e {
+  display: flex;
+  flex-direction: column;
+  width: 200rpx;
+  text-align: right;
+  border-left: 1px solid #eee;
+}
+.content .item .f2 .t1.data-v-df72584e {
+  font-size: 40rpx;
+  color: #666;
+  height: 40rpx;
+  line-height: 40rpx;
+}
+.content .item .f2 .t2.data-v-df72584e {
+  font-size: 28rpx;
+  color: #999;
+  height: 50rpx;
+  line-height: 50rpx;
+}
+.content .item .r1.data-v-df72584e {
+  margin-left: auto;
+}
+.content .item .r1.data-v-df72584e .u-tag {
+  opacity: 0.4;
+}
+.content .content-buttons.data-v-df72584e {
+  width: 100%;
+  display: flex;
+  justify-content: start;
+}
+.content .content-buttons-item.data-v-df72584e {
+  padding: 20rpx 40rpx;
+  font-size: 32rpx;
+  color: #444;
+  position: relative;
+  line-height: 1;
+}
+.content .content-buttons-item.data-v-df72584e::after {
+  content: '';
+  position: absolute;
+  top: 20rpx;
+  left: 0;
+  height: 32rpx;
+  width: 1px;
+  background-color: #999;
+  -webkit-transform: scaleX(0.5);
+          transform: scaleX(0.5);
+}
+.content .content-buttons-item.data-v-df72584e:first-child::after {
+  display: none;
+}
+.content .content-buttons-item.active.data-v-df72584e {
+  color: #000;
+}
+.page.data-v-df72584e {
+  min-height: 100vh;
+  background: #fff;
+}
+.page.data-v-df72584e .u-navbar__content {
+  background-image: linear-gradient(to bottom, #ad0100, #e71417, #fefdfd);
+}
+.page .header-right.data-v-df72584e {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+.page .header-right-item.data-v-df72584e {
+  margin-left: 20px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.page .header-right-img.data-v-df72584e {
+  width: 20px;
+  height: 20px;
+}
 

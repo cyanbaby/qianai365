@@ -42,6 +42,9 @@
 .header.data-v-2eb18983 .u-icon__icon {
   color: #fff !important;
 }
+.header.data-v-2eb18983 .u-tabs__wrapper__nav__item{
+  padding: 0 8px;
+}
 .vip-content.data-v-2eb18983 {
   padding: 15px;
   position: relative;
@@ -54,7 +57,7 @@
   border-radius: 16px;
   padding: 15px;
   color: #fff;
-  margin-top: 20px;
+  margin-top: 30px;
   position: relative;
 }
 .card-cat.data-v-2eb18983 {

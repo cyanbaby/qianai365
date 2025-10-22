@@ -107,6 +107,7 @@
       "root": "pagesExt",
       "pages": [
         "my/levelinfo",
+        "my/starscout",
         "my/levelup",
         "my/scorelog",
         "my/scoreTransfer",

@@ -26,7 +26,9 @@
           <template #right>
             <view>
               <view v-show="activeIndex == 5">
-                <image mode="heightFix" :src="'/static/img/vip-title-right-star.png'" style="height: 40px;" />
+                <navigator url="/pagesExt/my/starscout">
+                  <image mode="heightFix" :src="'/static/img/vip-title-right-star.png'" style="height: 40px;" />
+                </navigator>
               </view>
             </view>
           </template>
@@ -715,7 +717,7 @@ export default {
 }
 
 .introduce {
-  background: #fff;
+  background: #faf9ff;
   border-radius: 16px;
   position: relative;
   overflow: hidden;
