@@ -1,4 +1,5 @@
 {
+  "navigationBarTitleText": "星探",
   "enablePullDownRefresh": false,
   "navigationStyle": "custom",
   "usingComponents": {

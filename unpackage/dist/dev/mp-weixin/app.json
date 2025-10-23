@@ -108,6 +108,7 @@
       "pages": [
         "my/levelinfo",
         "my/starscout",
+        "my/membercenter",
         "my/levelup",
         "my/scorelog",
         "my/scoreTransfer",

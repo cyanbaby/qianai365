@@ -10,7 +10,7 @@
 		    
 		</view>
 	</view> -->
-      <u-navbar :safeAreaInsetTop="false" placeholder height="52">
+      <u-navbar :safeAreaInsetTop="false" :placeholder="false" height="52">
         <template #left>
           <view>
             <u-icon v-if="show_search" size="20" color="#fff" name="arrow-leftward" @click="hideSearch"></u-icon>
@@ -77,7 +77,7 @@
           </view>
         </template>
       </u-navbar>
-      <view style="height: 10px; background-color: #f3f3f3"></view>
+      <view style="height: 62px; background-color: #f3f3f3"></view>
       <view class="content" v-if="datalist && datalist.length > 0">
         <view class="content-buttons">
           <view class="content-buttons-item active">全部</view>

@@ -1,14 +1,14 @@
 /* view{box-sizing: border-box;overflow:visible} */
 text{box-sizing: border-box;}
 input{box-sizing: border-box;}
-image{box-sizing: border-box;}
+image{box-sizing: border-box;vertical-align: bottom;}
 picker{box-sizing: border-box;}
 icon{box-sizing: border-box;}
 label{box-sizing: border-box;}
 textarea{box-sizing: border-box;}
-video{box-sizing: border-box;}
+video{box-sizing: border-box;vertical-align: bottom;}
 scroll-view{box-sizing: border-box;}
-view, uni-view {box-sizing: border-box;}
+view {box-sizing: border-box;}
 
 page{font-size:28rpx;background:#f6f6f6}
 

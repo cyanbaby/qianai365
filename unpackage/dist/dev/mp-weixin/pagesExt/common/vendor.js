@@ -1,6 +1,6 @@
 (global["webpackJsonp"] = global["webpackJsonp"] || []).push([["pagesExt/common/vendor"],{
 
-/***/ 5076:
+/***/ 5098:
 /*!****************************************************************!*\
   !*** D:/李爽/qianai365/pagesExt/sign/uni-calendar/i18n/index.js ***!
   \****************************************************************/
@@ -15,9 +15,9 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
-var _en = _interopRequireDefault(__webpack_require__(/*! ./en.json */ 5077));
-var _zhHans = _interopRequireDefault(__webpack_require__(/*! ./zh-Hans.json */ 5078));
-var _zhHant = _interopRequireDefault(__webpack_require__(/*! ./zh-Hant.json */ 5079));
+var _en = _interopRequireDefault(__webpack_require__(/*! ./en.json */ 5099));
+var _zhHans = _interopRequireDefault(__webpack_require__(/*! ./zh-Hans.json */ 5100));
+var _zhHant = _interopRequireDefault(__webpack_require__(/*! ./zh-Hant.json */ 5101));
 var _default = {
   en: _en.default,
   'zh-Hans': _zhHans.default,
@@ -27,7 +27,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5077:
+/***/ 5099:
 /*!***************************************************************!*\
   !*** D:/李爽/qianai365/pagesExt/sign/uni-calendar/i18n/en.json ***!
   \***************************************************************/
@@ -38,7 +38,7 @@ module.exports = JSON.parse("{\"uni-calender.ok\":\"确定\",\"uni-calender.canc
 
 /***/ }),
 
-/***/ 5078:
+/***/ 5100:
 /*!********************************************************************!*\
   !*** D:/李爽/qianai365/pagesExt/sign/uni-calendar/i18n/zh-Hans.json ***!
   \********************************************************************/
@@ -49,7 +49,7 @@ module.exports = JSON.parse("{\"uni-calender.ok\":\"确定\",\"uni-calender.canc
 
 /***/ }),
 
-/***/ 5079:
+/***/ 5101:
 /*!********************************************************************!*\
   !*** D:/李爽/qianai365/pagesExt/sign/uni-calendar/i18n/zh-Hant.json ***!
   \********************************************************************/

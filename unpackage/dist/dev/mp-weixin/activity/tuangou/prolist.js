@@ -101,28 +101,28 @@ var components
 try {
   components = {
     uniDrawer: function () {
-      return __webpack_require__.e(/*! import() | components/uni-drawer/uni-drawer */ "components/uni-drawer/uni-drawer").then(__webpack_require__.bind(null, /*! @/components/uni-drawer/uni-drawer.vue */ 4910))
+      return __webpack_require__.e(/*! import() | components/uni-drawer/uni-drawer */ "components/uni-drawer/uni-drawer").then(__webpack_require__.bind(null, /*! @/components/uni-drawer/uni-drawer.vue */ 4918))
     },
     dpTuangouItem: function () {
-      return __webpack_require__.e(/*! import() | components/dp-tuangou-item/dp-tuangou-item */ "components/dp-tuangou-item/dp-tuangou-item").then(__webpack_require__.bind(null, /*! @/components/dp-tuangou-item/dp-tuangou-item.vue */ 4917))
+      return __webpack_require__.e(/*! import() | components/dp-tuangou-item/dp-tuangou-item */ "components/dp-tuangou-item/dp-tuangou-item").then(__webpack_require__.bind(null, /*! @/components/dp-tuangou-item/dp-tuangou-item.vue */ 4925))
     },
     dpTuangouItemlist: function () {
-      return __webpack_require__.e(/*! import() | components/dp-tuangou-itemlist/dp-tuangou-itemlist */ "components/dp-tuangou-itemlist/dp-tuangou-itemlist").then(__webpack_require__.bind(null, /*! @/components/dp-tuangou-itemlist/dp-tuangou-itemlist.vue */ 4924))
+      return __webpack_require__.e(/*! import() | components/dp-tuangou-itemlist/dp-tuangou-itemlist */ "components/dp-tuangou-itemlist/dp-tuangou-itemlist").then(__webpack_require__.bind(null, /*! @/components/dp-tuangou-itemlist/dp-tuangou-itemlist.vue */ 4932))
     },
     nomore: function () {
-      return __webpack_require__.e(/*! import() | components/nomore/nomore */ "components/nomore/nomore").then(__webpack_require__.bind(null, /*! @/components/nomore/nomore.vue */ 4884))
+      return __webpack_require__.e(/*! import() | components/nomore/nomore */ "components/nomore/nomore").then(__webpack_require__.bind(null, /*! @/components/nomore/nomore.vue */ 4892))
     },
     nodata: function () {
-      return __webpack_require__.e(/*! import() | components/nodata/nodata */ "components/nodata/nodata").then(__webpack_require__.bind(null, /*! @/components/nodata/nodata.vue */ 4877))
+      return __webpack_require__.e(/*! import() | components/nodata/nodata */ "components/nodata/nodata").then(__webpack_require__.bind(null, /*! @/components/nodata/nodata.vue */ 4885))
     },
     loading: function () {
-      return __webpack_require__.e(/*! import() | components/loading/loading */ "components/loading/loading").then(__webpack_require__.bind(null, /*! @/components/loading/loading.vue */ 4820))
+      return __webpack_require__.e(/*! import() | components/loading/loading */ "components/loading/loading").then(__webpack_require__.bind(null, /*! @/components/loading/loading.vue */ 4828))
     },
     dpTabbar: function () {
-      return __webpack_require__.e(/*! import() | components/dp-tabbar/dp-tabbar */ "components/dp-tabbar/dp-tabbar").then(__webpack_require__.bind(null, /*! @/components/dp-tabbar/dp-tabbar.vue */ 4799))
+      return __webpack_require__.e(/*! import() | components/dp-tabbar/dp-tabbar */ "components/dp-tabbar/dp-tabbar").then(__webpack_require__.bind(null, /*! @/components/dp-tabbar/dp-tabbar.vue */ 4807))
     },
     popmsg: function () {
-      return __webpack_require__.e(/*! import() | components/popmsg/popmsg */ "components/popmsg/popmsg").then(__webpack_require__.bind(null, /*! @/components/popmsg/popmsg.vue */ 4813))
+      return __webpack_require__.e(/*! import() | components/popmsg/popmsg */ "components/popmsg/popmsg").then(__webpack_require__.bind(null, /*! @/components/popmsg/popmsg.vue */ 4821))
     },
   }
 } catch (e) {

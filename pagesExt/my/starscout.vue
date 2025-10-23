@@ -160,7 +160,7 @@
                 <u-checkbox name="read" label="开通前阅读"></u-checkbox>
               </u-checkbox-group>
             </view>
-            <view>
+            <view style="margin: 0 10px;">
               <u--text mode="link" href="https://www.uviewui.com" text="《会员服务协议》" size="12"></u--text>
             </view>
             <view>

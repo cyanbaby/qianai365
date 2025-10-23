@@ -988,7 +988,7 @@
 				{"path": "address/address","style": {"navigationBarTitleText": "收货地址","enablePullDownRefresh": true}},
 				{"path": "address/addressadd","style": {"navigationBarTitleText": "编辑收货地址","enablePullDownRefresh": false}},
 				{"path": "kefu/index","style": {"navigationBarTitleText": "在线咨询","enablePullDownRefresh":false}},
-				{"path": "kefu/shop","style": {"navigationBarTitleText": "在线咨询","enablePullDownRefresh":false}},
+				{"path": "kefu/shop","style": {"navigationBarTitleText": "在线咨询","enablePullDownRefresh":false,"navigationStyle": "default"}},
 				{"path": "index/getpwd","style": {"navigationBarTitleText": "找回密码","enablePullDownRefresh": true}},
 				{"path": "index/bind","style": {"navigationBarTitleText": "绑定管理员","enablePullDownRefresh": true}},//2.6.5
         {"path": "kecheng/lecturerapply","custom_file":"kecheng_lecturer","style": {"navigationBarTitleText": "","enablePullDownRefresh": false}},

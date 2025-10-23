@@ -14289,7 +14289,7 @@ function buildFullPath(baseURL, requestedURL) {
 
 /***/ }),
 
-/***/ 4739:
+/***/ 4747:
 /*!*************************************************************************!*\
   !*** D:/李爽/qianai365/components/uni-data-pickerview/uni-data-picker.js ***!
   \*************************************************************************/
@@ -14728,11 +14728,11 @@ var _default2 = {
   }
 };
 exports.default = _default2;
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/uni-cloud/dist/index.js */ 4740)["uniCloud"]))
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/uni-cloud/dist/index.js */ 4748)["uniCloud"]))
 
 /***/ }),
 
-/***/ 4740:
+/***/ 4748:
 /*!************************************************************************************!*\
   !*** ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/uni-cloud/dist/index.js ***!
   \************************************************************************************/
@@ -14748,19 +14748,19 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports.uniCloud = exports.default = exports.UniCloudError = void 0;
 var _regenerator = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/regenerator */ 30));
-var _assertThisInitialized2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/assertThisInitialized */ 4741));
+var _assertThisInitialized2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/assertThisInitialized */ 4749));
 var _slicedToArray2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/slicedToArray */ 5));
 var _typeof2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/typeof */ 13));
 var _toConsumableArray2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/toConsumableArray */ 18));
 var _asyncToGenerator2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/asyncToGenerator */ 32));
 var _defineProperty2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/defineProperty */ 11));
-var _inherits2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/inherits */ 4742));
-var _possibleConstructorReturn2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/possibleConstructorReturn */ 4743));
-var _getPrototypeOf2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/getPrototypeOf */ 4744));
-var _wrapNativeSuper2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/wrapNativeSuper */ 4745));
+var _inherits2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/inherits */ 4750));
+var _possibleConstructorReturn2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/possibleConstructorReturn */ 4751));
+var _getPrototypeOf2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/getPrototypeOf */ 4752));
+var _wrapNativeSuper2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/wrapNativeSuper */ 4753));
 var _classCallCheck2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/classCallCheck */ 23));
 var _createClass2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/createClass */ 24));
-var _pages = _interopRequireDefault(__webpack_require__(/*! @/pages.json */ 4747));
+var _pages = _interopRequireDefault(__webpack_require__(/*! @/pages.json */ 4755));
 function _createForOfIteratorHelper(o, allowArrayLike) { var it = typeof Symbol !== "undefined" && o[Symbol.iterator] || o["@@iterator"]; if (!it) { if (Array.isArray(o) || (it = _unsupportedIterableToArray(o)) || allowArrayLike && o && typeof o.length === "number") { if (it) o = it; var i = 0; var F = function F() {}; return { s: F, n: function n() { if (i >= o.length) return { done: true }; return { done: false, value: o[i++] }; }, e: function e(_e34) { throw _e34; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var normalCompletion = true, didErr = false, err; return { s: function s() { it = it.call(o); }, n: function n() { var step = it.next(); normalCompletion = step.done; return step; }, e: function e(_e35) { didErr = true; err = _e35; }, f: function f() { try { if (!normalCompletion && it.return != null) it.return(); } finally { if (didErr) throw err; } } }; }
 function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
 function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
@@ -15271,7 +15271,7 @@ var b = "development" === "development",
   x = true;
 var N = "";
 try {
-  N = (__webpack_require__(/*! uni-stat-config */ 4748).default || __webpack_require__(/*! uni-stat-config */ 4748)).appid;
+  N = (__webpack_require__(/*! uni-stat-config */ 4756).default || __webpack_require__(/*! uni-stat-config */ 4756)).appid;
 } catch (e) {}
 var R,
   L = {};
@@ -23142,7 +23142,7 @@ exports.default = er;
 
 /***/ }),
 
-/***/ 4741:
+/***/ 4749:
 /*!**********************************************************************!*\
   !*** ./node_modules/@babel/runtime/helpers/assertThisInitialized.js ***!
   \**********************************************************************/
@@ -23159,7 +23159,7 @@ module.exports = _assertThisInitialized, module.exports.__esModule = true, modul
 
 /***/ }),
 
-/***/ 4742:
+/***/ 4750:
 /*!*********************************************************!*\
   !*** ./node_modules/@babel/runtime/helpers/inherits.js ***!
   \*********************************************************/
@@ -23187,7 +23187,7 @@ module.exports = _inherits, module.exports.__esModule = true, module.exports["de
 
 /***/ }),
 
-/***/ 4743:
+/***/ 4751:
 /*!**************************************************************************!*\
   !*** ./node_modules/@babel/runtime/helpers/possibleConstructorReturn.js ***!
   \**************************************************************************/
@@ -23195,7 +23195,7 @@ module.exports = _inherits, module.exports.__esModule = true, module.exports["de
 /***/ (function(module, exports, __webpack_require__) {
 
 var _typeof = __webpack_require__(/*! ./typeof.js */ 13)["default"];
-var assertThisInitialized = __webpack_require__(/*! ./assertThisInitialized.js */ 4741);
+var assertThisInitialized = __webpack_require__(/*! ./assertThisInitialized.js */ 4749);
 function _possibleConstructorReturn(self, call) {
   if (call && (_typeof(call) === "object" || typeof call === "function")) {
     return call;
@@ -23208,7 +23208,7 @@ module.exports = _possibleConstructorReturn, module.exports.__esModule = true, m
 
 /***/ }),
 
-/***/ 4744:
+/***/ 4752:
 /*!***************************************************************!*\
   !*** ./node_modules/@babel/runtime/helpers/getPrototypeOf.js ***!
   \***************************************************************/
@@ -23225,16 +23225,16 @@ module.exports = _getPrototypeOf, module.exports.__esModule = true, module.expor
 
 /***/ }),
 
-/***/ 4745:
+/***/ 4753:
 /*!****************************************************************!*\
   !*** ./node_modules/@babel/runtime/helpers/wrapNativeSuper.js ***!
   \****************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-var getPrototypeOf = __webpack_require__(/*! ./getPrototypeOf.js */ 4744);
+var getPrototypeOf = __webpack_require__(/*! ./getPrototypeOf.js */ 4752);
 var setPrototypeOf = __webpack_require__(/*! ./setPrototypeOf.js */ 16);
-var isNativeFunction = __webpack_require__(/*! ./isNativeFunction.js */ 4746);
+var isNativeFunction = __webpack_require__(/*! ./isNativeFunction.js */ 4754);
 var construct = __webpack_require__(/*! ./construct.js */ 15);
 function _wrapNativeSuper(Class) {
   var _cache = typeof Map === "function" ? new Map() : undefined;
@@ -23266,7 +23266,7 @@ module.exports = _wrapNativeSuper, module.exports.__esModule = true, module.expo
 
 /***/ }),
 
-/***/ 4746:
+/***/ 4754:
 /*!*****************************************************************!*\
   !*** ./node_modules/@babel/runtime/helpers/isNativeFunction.js ***!
   \*****************************************************************/
@@ -23284,7 +23284,7 @@ module.exports = _isNativeFunction, module.exports.__esModule = true, module.exp
 
 /***/ }),
 
-/***/ 4747:
+/***/ 4755:
 /*!***************************************************************!*\
   !*** D:/李爽/qianai365/pages.json?{"type":"origin-pages-json"} ***!
   \***************************************************************/
@@ -23896,8 +23896,15 @@ var _default = {
     }, {
       "path": "my/starscout",
       "style": {
+        "navigationBarTitleText": "星探",
         "enablePullDownRefresh": false,
         "navigationStyle": "custom"
+      }
+    }, {
+      "path": "my/membercenter",
+      "style": {
+        "navigationBarTitleText": "会员中心",
+        "enablePullDownRefresh": false
       }
     }, {
       "path": "my/levelup",
@@ -26265,7 +26272,8 @@ var _default = {
       "path": "kefu/shop",
       "style": {
         "navigationBarTitleText": "在线咨询",
-        "enablePullDownRefresh": false
+        "enablePullDownRefresh": false,
+        "navigationStyle": "default"
       }
     }, {
       "path": "index/getpwd",
@@ -27064,7 +27072,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4748:
+/***/ 4756:
 /*!**************************************************!*\
   !*** D:/李爽/qianai365/pages.json?{"type":"stat"} ***!
   \**************************************************/
@@ -27085,7 +27093,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4756:
+/***/ 4764:
 /*!***********************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-tabs/props.js ***!
   \***********************************************************************/
@@ -27168,7 +27176,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4764:
+/***/ 4772:
 /*!*************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-search/props.js ***!
   \*************************************************************************/
@@ -27305,7 +27313,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4772:
+/***/ 4780:
 /*!*************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-sticky/props.js ***!
   \*************************************************************************/
@@ -27358,7 +27366,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4780:
+/***/ 4788:
 /*!**********************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-row/props.js ***!
   \**********************************************************************/
@@ -27396,7 +27404,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4788:
+/***/ 4796:
 /*!**********************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-col/props.js ***!
   \**********************************************************************/
@@ -27444,7 +27452,36 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4796:
+/***/ 48:
+/*!***************************************************************************************!*\
+  !*** D:/李爽/qianai365/uni_modules/uview-ui/libs/luch-request/helpers/isAbsoluteURL.js ***!
+  \***************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+/**
+ * Determines whether the specified URL is absolute
+ *
+ * @param {string} url The URL to test
+ * @returns {boolean} True if the specified URL is absolute, otherwise false
+ */
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = isAbsoluteURL;
+function isAbsoluteURL(url) {
+  // A URL is considered absolute if it begins with "<scheme>://" or "//" (protocol-relative URL).
+  // RFC 3986 defines scheme name as a sequence of characters beginning with a letter and followed
+  // by any combination of letters, digits, plus, period, or hyphen.
+  return /^([a-z][a-z\d+\-.]*:)?\/\//i.test(url);
+}
+
+/***/ }),
+
+/***/ 4804:
 /*!**********************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-tag/props.js ***!
   \**********************************************************************/
@@ -27547,36 +27584,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 48:
-/*!***************************************************************************************!*\
-  !*** D:/李爽/qianai365/uni_modules/uview-ui/libs/luch-request/helpers/isAbsoluteURL.js ***!
-  \***************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-/**
- * Determines whether the specified URL is absolute
- *
- * @param {string} url The URL to test
- * @returns {boolean} True if the specified URL is absolute, otherwise false
- */
-Object.defineProperty(exports, "__esModule", {
-  value: true
-});
-exports.default = isAbsoluteURL;
-function isAbsoluteURL(url) {
-  // A URL is considered absolute if it begins with "<scheme>://" or "//" (protocol-relative URL).
-  // RFC 3986 defines scheme name as a sequence of characters beginning with a letter and followed
-  // by any combination of letters, digits, plus, period, or hyphen.
-  return /^([a-z][a-z\d+\-.]*:)?\/\//i.test(url);
-}
-
-/***/ }),
-
-/***/ 4851:
+/***/ 4859:
 /*!**********************************************************!*\
   !*** D:/李爽/qianai365/components/parse/libs/html2json.js ***!
   \**********************************************************/
@@ -27591,8 +27599,8 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
-var _wxDiscode = _interopRequireDefault(__webpack_require__(/*! ./wxDiscode */ 4852));
-var _htmlparser = _interopRequireDefault(__webpack_require__(/*! ./htmlparser */ 4853));
+var _wxDiscode = _interopRequireDefault(__webpack_require__(/*! ./wxDiscode */ 4860));
+var _htmlparser = _interopRequireDefault(__webpack_require__(/*! ./htmlparser */ 4861));
 /**
  * html2Json 改造来自: https://github.com/Jxck/html2json
  *
@@ -27863,7 +27871,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4852:
+/***/ 4860:
 /*!**********************************************************!*\
   !*** D:/李爽/qianai365/components/parse/libs/wxDiscode.js ***!
   \**********************************************************/
@@ -28085,7 +28093,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4853:
+/***/ 4861:
 /*!***********************************************************!*\
   !*** D:/李爽/qianai365/components/parse/libs/htmlparser.js ***!
   \***********************************************************/
@@ -28243,7 +28251,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4859:
+/***/ 4867:
 /*!*****************************************************!*\
   !*** D:/李爽/qianai365/components/uni-popup/popup.js ***!
   \*****************************************************/
@@ -28258,7 +28266,7 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
-var _message = _interopRequireDefault(__webpack_require__(/*! ./message.js */ 4860));
+var _message = _interopRequireDefault(__webpack_require__(/*! ./message.js */ 4868));
 // 定义 type 类型:弹出类型：top/bottom/center
 var config = {
   // 顶部弹出
@@ -28306,7 +28314,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4860:
+/***/ 4868:
 /*!*******************************************************!*\
   !*** D:/李爽/qianai365/components/uni-popup/message.js ***!
   \*******************************************************/
@@ -28373,7 +28381,7 @@ function combineURLs(baseURL, relativeURL) {
 
 /***/ }),
 
-/***/ 4943:
+/***/ 4951:
 /*!*************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-navbar/props.js ***!
   \*************************************************************************/
@@ -28476,7 +28484,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4956:
+/***/ 4964:
 /*!************************************************************!*\
   !*** D:/李爽/qianai365/components/fui-swipe-action/mpwxs.js ***!
   \************************************************************/
@@ -28577,7 +28585,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4957:
+/***/ 4965:
 /*!***********************************************************!*\
   !*** D:/李爽/qianai365/components/fui-swipe-action/mpjs.js ***!
   \***********************************************************/
@@ -28774,7 +28782,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4958:
+/***/ 4966:
 /*!***************************************************************!*\
   !*** D:/李爽/qianai365/components/fui-swipe-action/bindingx.js ***!
   \***************************************************************/
@@ -28793,7 +28801,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4968:
+/***/ 4976:
 /*!*****************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/libs/mixin/button.js ***!
   \*****************************************************************/
@@ -28824,7 +28832,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4969:
+/***/ 4977:
 /*!*******************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/libs/mixin/openType.js ***!
   \*******************************************************************/
@@ -28867,7 +28875,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4970:
+/***/ 4978:
 /*!*************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-button/props.js ***!
   \*************************************************************************/
@@ -29047,7 +29055,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 4978:
+/***/ 4986:
 /*!***********************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-text/props.js ***!
   \***********************************************************************/
@@ -29227,7 +29235,7 @@ function settle(resolve, reject, response) {
 
 /***/ }),
 
-/***/ 5012:
+/***/ 5020:
 /*!*****************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-transition/props.js ***!
   \*****************************************************************************/
@@ -29270,7 +29278,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5013:
+/***/ 5021:
 /*!**********************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-transition/transition.js ***!
   \**********************************************************************************/
@@ -29287,7 +29295,7 @@ Object.defineProperty(exports, "__esModule", {
 exports.default = void 0;
 var _regenerator = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/regenerator */ 30));
 var _asyncToGenerator2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/asyncToGenerator */ 32));
-var _nvueAniMap = _interopRequireDefault(__webpack_require__(/*! ./nvue.ani-map.js */ 5014));
+var _nvueAniMap = _interopRequireDefault(__webpack_require__(/*! ./nvue.ani-map.js */ 5022));
 // 定义一个一定时间后自动成功的promise，让调用nextTick方法处，进入下一个then方法
 var nextTick = function nextTick() {
   return new Promise(function (resolve) {
@@ -29380,7 +29388,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5014:
+/***/ 5022:
 /*!************************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-transition/nvue.ani-map.js ***!
   \************************************************************************************/
@@ -29574,7 +29582,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5022:
+/***/ 5030:
 /*!***********************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-icon/icons.js ***!
   \***********************************************************************/
@@ -29806,7 +29814,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5023:
+/***/ 5031:
 /*!***********************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-icon/props.js ***!
   \***********************************************************************/
@@ -29914,7 +29922,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5031:
+/***/ 5039:
 /*!************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-popup/props.js ***!
   \************************************************************************/
@@ -30012,7 +30020,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5039:
+/***/ 5047:
 /*!*********************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-checkbox-group/props.js ***!
   \*********************************************************************************/
@@ -30110,7 +30118,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5047:
+/***/ 5055:
 /*!***************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-checkbox/props.js ***!
   \***************************************************************************/
@@ -30190,6 +30198,309 @@ var _default = {
     labelDisabled: {
       type: [String, Boolean],
       default: uni.$u.props.checkbox.labelDisabled
+    }
+  }
+};
+exports.default = _default;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
+
+/***/ }),
+
+/***/ 5063:
+/*!*************************************************************************!*\
+  !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-avatar/props.js ***!
+  \*************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+/* WEBPACK VAR INJECTION */(function(uni) {
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _default = {
+  props: {
+    // 头像图片路径(不能为相对路径)
+    src: {
+      type: String,
+      default: uni.$u.props.avatar.src
+    },
+    // 头像形状，circle-圆形，square-方形
+    shape: {
+      type: String,
+      default: uni.$u.props.avatar.shape
+    },
+    // 头像尺寸
+    size: {
+      type: [String, Number],
+      default: uni.$u.props.avatar.size
+    },
+    // 裁剪模式
+    mode: {
+      type: String,
+      default: uni.$u.props.avatar.mode
+    },
+    // 显示的文字
+    text: {
+      type: String,
+      default: uni.$u.props.avatar.text
+    },
+    // 背景色
+    bgColor: {
+      type: String,
+      default: uni.$u.props.avatar.bgColor
+    },
+    // 文字颜色
+    color: {
+      type: String,
+      default: uni.$u.props.avatar.color
+    },
+    // 文字大小
+    fontSize: {
+      type: [String, Number],
+      default: uni.$u.props.avatar.fontSize
+    },
+    // 显示的图标
+    icon: {
+      type: String,
+      default: uni.$u.props.avatar.icon
+    },
+    // 显示小程序头像，只对百度，微信，QQ小程序有效
+    mpAvatar: {
+      type: Boolean,
+      default: uni.$u.props.avatar.mpAvatar
+    },
+    // 是否使用随机背景色
+    randomBgColor: {
+      type: Boolean,
+      default: uni.$u.props.avatar.randomBgColor
+    },
+    // 加载失败的默认头像(组件有内置默认图片)
+    defaultUrl: {
+      type: String,
+      default: uni.$u.props.avatar.defaultUrl
+    },
+    // 如果配置了randomBgColor为true，且配置了此值，则从默认的背景色数组中取出对应索引的颜色值，取值0-19之间
+    colorIndex: {
+      type: [String, Number],
+      // 校验参数规则，索引在0-19之间
+      validator: function validator(n) {
+        return uni.$u.test.range(n, [0, 19]) || n === '';
+      },
+      default: uni.$u.props.avatar.colorIndex
+    },
+    // 组件标识符
+    name: {
+      type: String,
+      default: uni.$u.props.avatar.name
+    }
+  }
+};
+exports.default = _default;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
+
+/***/ }),
+
+/***/ 5071:
+/*!************************************************************************!*\
+  !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-input/props.js ***!
+  \************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+/* WEBPACK VAR INJECTION */(function(uni) {
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _default = {
+  props: {
+    // 输入的值
+    value: {
+      type: [String, Number],
+      default: uni.$u.props.input.value
+    },
+    // 输入框类型
+    // number-数字输入键盘，app-vue下可以输入浮点数，app-nvue和小程序平台下只能输入整数
+    // idcard-身份证输入键盘，微信、支付宝、百度、QQ小程序
+    // digit-带小数点的数字键盘，App的nvue页面、微信、支付宝、百度、头条、QQ小程序
+    // text-文本输入键盘
+    type: {
+      type: String,
+      default: uni.$u.props.input.type
+    },
+    // 如果 textarea 是在一个 position:fixed 的区域，需要显示指定属性 fixed 为 true，
+    // 兼容性：微信小程序、百度小程序、字节跳动小程序、QQ小程序
+    fixed: {
+      type: Boolean,
+      default: uni.$u.props.input.fixed
+    },
+    // 是否禁用输入框
+    disabled: {
+      type: Boolean,
+      default: uni.$u.props.input.disabled
+    },
+    // 禁用状态时的背景色
+    disabledColor: {
+      type: String,
+      default: uni.$u.props.input.disabledColor
+    },
+    // 是否显示清除控件
+    clearable: {
+      type: Boolean,
+      default: uni.$u.props.input.clearable
+    },
+    // 是否密码类型
+    password: {
+      type: Boolean,
+      default: uni.$u.props.input.password
+    },
+    // 最大输入长度，设置为 -1 的时候不限制最大长度
+    maxlength: {
+      type: [String, Number],
+      default: uni.$u.props.input.maxlength
+    },
+    // 	输入框为空时的占位符
+    placeholder: {
+      type: String,
+      default: uni.$u.props.input.placeholder
+    },
+    // 指定placeholder的样式类，注意页面或组件的style中写了scoped时，需要在类名前写/deep/
+    placeholderClass: {
+      type: String,
+      default: uni.$u.props.input.placeholderClass
+    },
+    // 指定placeholder的样式
+    placeholderStyle: {
+      type: [String, Object],
+      default: uni.$u.props.input.placeholderStyle
+    },
+    // 是否显示输入字数统计，只在 type ="text"或type ="textarea"时有效
+    showWordLimit: {
+      type: Boolean,
+      default: uni.$u.props.input.showWordLimit
+    },
+    // 设置右下角按钮的文字，有效值：send|search|next|go|done，兼容性详见uni-app文档
+    // https://uniapp.dcloud.io/component/input
+    // https://uniapp.dcloud.io/component/textarea
+    confirmType: {
+      type: String,
+      default: uni.$u.props.input.confirmType
+    },
+    // 点击键盘右下角按钮时是否保持键盘不收起，H5无效
+    confirmHold: {
+      type: Boolean,
+      default: uni.$u.props.input.confirmHold
+    },
+    // focus时，点击页面的时候不收起键盘，微信小程序有效
+    holdKeyboard: {
+      type: Boolean,
+      default: uni.$u.props.input.holdKeyboard
+    },
+    // 自动获取焦点
+    // 在 H5 平台能否聚焦以及软键盘是否跟随弹出，取决于当前浏览器本身的实现。nvue 页面不支持，需使用组件的 focus()、blur() 方法控制焦点
+    focus: {
+      type: Boolean,
+      default: uni.$u.props.input.focus
+    },
+    // 键盘收起时，是否自动失去焦点，目前仅App3.0.0+有效
+    autoBlur: {
+      type: Boolean,
+      default: uni.$u.props.input.autoBlur
+    },
+    // 是否去掉 iOS 下的默认内边距，仅微信小程序，且type=textarea时有效
+    disableDefaultPadding: {
+      type: Boolean,
+      default: uni.$u.props.input.disableDefaultPadding
+    },
+    // 指定focus时光标的位置
+    cursor: {
+      type: [String, Number],
+      default: uni.$u.props.input.cursor
+    },
+    // 输入框聚焦时底部与键盘的距离
+    cursorSpacing: {
+      type: [String, Number],
+      default: uni.$u.props.input.cursorSpacing
+    },
+    // 光标起始位置，自动聚集时有效，需与selection-end搭配使用
+    selectionStart: {
+      type: [String, Number],
+      default: uni.$u.props.input.selectionStart
+    },
+    // 光标结束位置，自动聚集时有效，需与selection-start搭配使用
+    selectionEnd: {
+      type: [String, Number],
+      default: uni.$u.props.input.selectionEnd
+    },
+    // 键盘弹起时，是否自动上推页面
+    adjustPosition: {
+      type: Boolean,
+      default: uni.$u.props.input.adjustPosition
+    },
+    // 输入框内容对齐方式，可选值为：left|center|right
+    inputAlign: {
+      type: String,
+      default: uni.$u.props.input.inputAlign
+    },
+    // 输入框字体的大小
+    fontSize: {
+      type: [String, Number],
+      default: uni.$u.props.input.fontSize
+    },
+    // 输入框字体颜色
+    color: {
+      type: String,
+      default: uni.$u.props.input.color
+    },
+    // 输入框前置图标
+    prefixIcon: {
+      type: String,
+      default: uni.$u.props.input.prefixIcon
+    },
+    // 前置图标样式，对象或字符串
+    prefixIconStyle: {
+      type: [String, Object],
+      default: uni.$u.props.input.prefixIconStyle
+    },
+    // 输入框后置图标
+    suffixIcon: {
+      type: String,
+      default: uni.$u.props.input.suffixIcon
+    },
+    // 后置图标样式，对象或字符串
+    suffixIconStyle: {
+      type: [String, Object],
+      default: uni.$u.props.input.suffixIconStyle
+    },
+    // 边框类型，surround-四周边框，bottom-底部边框，none-无边框
+    border: {
+      type: String,
+      default: uni.$u.props.input.border
+    },
+    // 是否只读，与disabled不同之处在于disabled会置灰组件，而readonly则不会
+    readonly: {
+      type: Boolean,
+      default: uni.$u.props.input.readonly
+    },
+    // 输入框形状，circle-圆形，square-方形
+    shape: {
+      type: String,
+      default: uni.$u.props.input.shape
+    },
+    // 用于处理或者过滤输入框内容的方法
+    formatter: {
+      type: [Function, null],
+      default: uni.$u.props.input.formatter
+    },
+    // 是否忽略组件内对文本合成系统事件的处理
+    ignoreCompositionEvent: {
+      type: Boolean,
+      default: true
     }
   }
 };
@@ -30626,213 +30937,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5400:
-/*!************************************************************************!*\
-  !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-input/props.js ***!
-  \************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-/* WEBPACK VAR INJECTION */(function(uni) {
-
-Object.defineProperty(exports, "__esModule", {
-  value: true
-});
-exports.default = void 0;
-var _default = {
-  props: {
-    // 输入的值
-    value: {
-      type: [String, Number],
-      default: uni.$u.props.input.value
-    },
-    // 输入框类型
-    // number-数字输入键盘，app-vue下可以输入浮点数，app-nvue和小程序平台下只能输入整数
-    // idcard-身份证输入键盘，微信、支付宝、百度、QQ小程序
-    // digit-带小数点的数字键盘，App的nvue页面、微信、支付宝、百度、头条、QQ小程序
-    // text-文本输入键盘
-    type: {
-      type: String,
-      default: uni.$u.props.input.type
-    },
-    // 如果 textarea 是在一个 position:fixed 的区域，需要显示指定属性 fixed 为 true，
-    // 兼容性：微信小程序、百度小程序、字节跳动小程序、QQ小程序
-    fixed: {
-      type: Boolean,
-      default: uni.$u.props.input.fixed
-    },
-    // 是否禁用输入框
-    disabled: {
-      type: Boolean,
-      default: uni.$u.props.input.disabled
-    },
-    // 禁用状态时的背景色
-    disabledColor: {
-      type: String,
-      default: uni.$u.props.input.disabledColor
-    },
-    // 是否显示清除控件
-    clearable: {
-      type: Boolean,
-      default: uni.$u.props.input.clearable
-    },
-    // 是否密码类型
-    password: {
-      type: Boolean,
-      default: uni.$u.props.input.password
-    },
-    // 最大输入长度，设置为 -1 的时候不限制最大长度
-    maxlength: {
-      type: [String, Number],
-      default: uni.$u.props.input.maxlength
-    },
-    // 	输入框为空时的占位符
-    placeholder: {
-      type: String,
-      default: uni.$u.props.input.placeholder
-    },
-    // 指定placeholder的样式类，注意页面或组件的style中写了scoped时，需要在类名前写/deep/
-    placeholderClass: {
-      type: String,
-      default: uni.$u.props.input.placeholderClass
-    },
-    // 指定placeholder的样式
-    placeholderStyle: {
-      type: [String, Object],
-      default: uni.$u.props.input.placeholderStyle
-    },
-    // 是否显示输入字数统计，只在 type ="text"或type ="textarea"时有效
-    showWordLimit: {
-      type: Boolean,
-      default: uni.$u.props.input.showWordLimit
-    },
-    // 设置右下角按钮的文字，有效值：send|search|next|go|done，兼容性详见uni-app文档
-    // https://uniapp.dcloud.io/component/input
-    // https://uniapp.dcloud.io/component/textarea
-    confirmType: {
-      type: String,
-      default: uni.$u.props.input.confirmType
-    },
-    // 点击键盘右下角按钮时是否保持键盘不收起，H5无效
-    confirmHold: {
-      type: Boolean,
-      default: uni.$u.props.input.confirmHold
-    },
-    // focus时，点击页面的时候不收起键盘，微信小程序有效
-    holdKeyboard: {
-      type: Boolean,
-      default: uni.$u.props.input.holdKeyboard
-    },
-    // 自动获取焦点
-    // 在 H5 平台能否聚焦以及软键盘是否跟随弹出，取决于当前浏览器本身的实现。nvue 页面不支持，需使用组件的 focus()、blur() 方法控制焦点
-    focus: {
-      type: Boolean,
-      default: uni.$u.props.input.focus
-    },
-    // 键盘收起时，是否自动失去焦点，目前仅App3.0.0+有效
-    autoBlur: {
-      type: Boolean,
-      default: uni.$u.props.input.autoBlur
-    },
-    // 是否去掉 iOS 下的默认内边距，仅微信小程序，且type=textarea时有效
-    disableDefaultPadding: {
-      type: Boolean,
-      default: uni.$u.props.input.disableDefaultPadding
-    },
-    // 指定focus时光标的位置
-    cursor: {
-      type: [String, Number],
-      default: uni.$u.props.input.cursor
-    },
-    // 输入框聚焦时底部与键盘的距离
-    cursorSpacing: {
-      type: [String, Number],
-      default: uni.$u.props.input.cursorSpacing
-    },
-    // 光标起始位置，自动聚集时有效，需与selection-end搭配使用
-    selectionStart: {
-      type: [String, Number],
-      default: uni.$u.props.input.selectionStart
-    },
-    // 光标结束位置，自动聚集时有效，需与selection-start搭配使用
-    selectionEnd: {
-      type: [String, Number],
-      default: uni.$u.props.input.selectionEnd
-    },
-    // 键盘弹起时，是否自动上推页面
-    adjustPosition: {
-      type: Boolean,
-      default: uni.$u.props.input.adjustPosition
-    },
-    // 输入框内容对齐方式，可选值为：left|center|right
-    inputAlign: {
-      type: String,
-      default: uni.$u.props.input.inputAlign
-    },
-    // 输入框字体的大小
-    fontSize: {
-      type: [String, Number],
-      default: uni.$u.props.input.fontSize
-    },
-    // 输入框字体颜色
-    color: {
-      type: String,
-      default: uni.$u.props.input.color
-    },
-    // 输入框前置图标
-    prefixIcon: {
-      type: String,
-      default: uni.$u.props.input.prefixIcon
-    },
-    // 前置图标样式，对象或字符串
-    prefixIconStyle: {
-      type: [String, Object],
-      default: uni.$u.props.input.prefixIconStyle
-    },
-    // 输入框后置图标
-    suffixIcon: {
-      type: String,
-      default: uni.$u.props.input.suffixIcon
-    },
-    // 后置图标样式，对象或字符串
-    suffixIconStyle: {
-      type: [String, Object],
-      default: uni.$u.props.input.suffixIconStyle
-    },
-    // 边框类型，surround-四周边框，bottom-底部边框，none-无边框
-    border: {
-      type: String,
-      default: uni.$u.props.input.border
-    },
-    // 是否只读，与disabled不同之处在于disabled会置灰组件，而readonly则不会
-    readonly: {
-      type: Boolean,
-      default: uni.$u.props.input.readonly
-    },
-    // 输入框形状，circle-圆形，square-方形
-    shape: {
-      type: String,
-      default: uni.$u.props.input.shape
-    },
-    // 用于处理或者过滤输入框内容的方法
-    formatter: {
-      type: [Function, null],
-      default: uni.$u.props.input.formatter
-    },
-    // 是否忽略组件内对文本合成系统事件的处理
-    ignoreCompositionEvent: {
-      type: Boolean,
-      default: true
-    }
-  }
-};
-exports.default = _default;
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
-
-/***/ }),
-
-/***/ 5448:
+/***/ 5464:
 /*!************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-badge/props.js ***!
   \************************************************************************/
@@ -32887,7 +32992,7 @@ function fromByteArray (uint8) {
 
 /***/ }),
 
-/***/ 5615:
+/***/ 5631:
 /*!*****************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-status-bar/props.js ***!
   \*****************************************************************************/
@@ -32914,7 +33019,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5623:
+/***/ 5639:
 /*!*******************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-loading-icon/props.js ***!
   \*******************************************************************************/
@@ -32992,7 +33097,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5631:
+/***/ 5647:
 /*!***********************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-text/value.js ***!
   \***********************************************************************/
@@ -33101,7 +33206,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5639:
+/***/ 5655:
 /*!**************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-overlay/props.js ***!
   \**************************************************************************/
@@ -33144,7 +33249,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5647:
+/***/ 5663:
 /*!******************************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-safe-bottom/props.js ***!
   \******************************************************************************/
@@ -33261,104 +33366,7 @@ exports.write = function (buffer, value, offset, isLE, mLen, nBytes) {
 
 /***/ }),
 
-/***/ 5746:
-/*!*************************************************************************!*\
-  !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-avatar/props.js ***!
-  \*************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-/* WEBPACK VAR INJECTION */(function(uni) {
-
-Object.defineProperty(exports, "__esModule", {
-  value: true
-});
-exports.default = void 0;
-var _default = {
-  props: {
-    // 头像图片路径(不能为相对路径)
-    src: {
-      type: String,
-      default: uni.$u.props.avatar.src
-    },
-    // 头像形状，circle-圆形，square-方形
-    shape: {
-      type: String,
-      default: uni.$u.props.avatar.shape
-    },
-    // 头像尺寸
-    size: {
-      type: [String, Number],
-      default: uni.$u.props.avatar.size
-    },
-    // 裁剪模式
-    mode: {
-      type: String,
-      default: uni.$u.props.avatar.mode
-    },
-    // 显示的文字
-    text: {
-      type: String,
-      default: uni.$u.props.avatar.text
-    },
-    // 背景色
-    bgColor: {
-      type: String,
-      default: uni.$u.props.avatar.bgColor
-    },
-    // 文字颜色
-    color: {
-      type: String,
-      default: uni.$u.props.avatar.color
-    },
-    // 文字大小
-    fontSize: {
-      type: [String, Number],
-      default: uni.$u.props.avatar.fontSize
-    },
-    // 显示的图标
-    icon: {
-      type: String,
-      default: uni.$u.props.avatar.icon
-    },
-    // 显示小程序头像，只对百度，微信，QQ小程序有效
-    mpAvatar: {
-      type: Boolean,
-      default: uni.$u.props.avatar.mpAvatar
-    },
-    // 是否使用随机背景色
-    randomBgColor: {
-      type: Boolean,
-      default: uni.$u.props.avatar.randomBgColor
-    },
-    // 加载失败的默认头像(组件有内置默认图片)
-    defaultUrl: {
-      type: String,
-      default: uni.$u.props.avatar.defaultUrl
-    },
-    // 如果配置了randomBgColor为true，且配置了此值，则从默认的背景色数组中取出对应索引的颜色值，取值0-19之间
-    colorIndex: {
-      type: [String, Number],
-      // 校验参数规则，索引在0-19之间
-      validator: function validator(n) {
-        return uni.$u.test.range(n, [0, 19]) || n === '';
-      },
-      default: uni.$u.props.avatar.colorIndex
-    },
-    // 组件标识符
-    name: {
-      type: String,
-      default: uni.$u.props.avatar.name
-    }
-  }
-};
-exports.default = _default;
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
-
-/***/ }),
-
-/***/ 5790:
+/***/ 5798:
 /*!***********************************************************************!*\
   !*** D:/李爽/qianai365/uni_modules/uview-ui/components/u-link/props.js ***!
   \***********************************************************************/

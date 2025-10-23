@@ -435,7 +435,7 @@ page.data-v-cad2feb8 {
 }
 .video-right-pos.data-v-cad2feb8 {
   position: absolute;
-  bottom: calc(110rpx + 90px);
+  bottom: calc(110rpx + 50px);
   right: 20px;
   z-index: 400;
   transition: all 0.1s ease-in-out;
@@ -472,12 +472,12 @@ page.data-v-cad2feb8 {
   width: 24px;
   height: 24px;
 }
-.video-left-pos .video-left-pos-options.data-v-cad2feb8 .guanzhu {
+.video-left-pos .video-left-pos-options .guanzhu.data-v-cad2feb8 .u-button {
   background-color: transparent;
   color: #fff;
   border-radius: 6px;
 }
-.video-left-pos .video-left-pos-options.data-v-cad2feb8 .yiguanzhu {
+.video-left-pos .video-left-pos-options .yiguanzhu.data-v-cad2feb8 .u-button {
   background-color: #ff2c57;
   color: #fff;
   border-radius: 6px;
@@ -495,7 +495,7 @@ page.data-v-cad2feb8 {
   background-color: rgba(0, 0, 0, 0.2);
   padding: 10px;
   border-radius: 6px;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
   transition: all 0.1s ease-in-out;
   opacity: 1;
   float: left;
