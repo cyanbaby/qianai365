@@ -175,7 +175,7 @@
                 <view class="content-card-item4-title-cell-icon">
                   <image class="img" mode="heightFix" :src="`${pre_url}/static/taobao/assets/kuaidi.png`" />
                 </view>
-                <view class="content-card-item4-title-cell-name">快递</view>
+                <view class="content-card-item4-title-cell-name">足迹</view>
               </view>
               <view style="color: #999">共{{ orderNum }}件包裹</view>
             </view>
@@ -201,8 +201,10 @@
               <view style="color: #999">{{ favorite.count }}宝贝收藏</view>
             </view>
             <view class="content-card-item4-enter" v-if="favorite.data">
+               <!--  -->
               <view class="content-card-item4-enter-img">
                 <image class="img" mode="heightFix" :src="favorite.data.product.pic" />
+                <!-- <image class="img" mode="heightFix" :src="`${pre_url}/static/taobao/assets/面.png`" /> -->
               </view>
               <view class="content-card-item4-enter-name" style="color: red">{{ favorite.count }}人收藏</view>
             </view>
@@ -213,7 +215,7 @@
                 <view class="content-card-item4-title-cell-icon">
                   <image class="img" mode="heightFix" :src="`${pre_url}/static/taobao/assets/dianpu.png`" />
                 </view>
-                <view class="content-card-item4-title-cell-name">关注店铺</view>
+                <view class="content-card-item4-title-cell-name">生活服务</view>
               </view>
               <view style="color: #999">看店铺动态</view>
             </view>
@@ -236,7 +238,7 @@
                 <view class="content-card-item4-title-cell-icon">
                   <image class="img" mode="heightFix" :src="`${pre_url}/static/taobao/assets/zuji.png`" />
                 </view>
-                <view class="content-card-item4-title-cell-name">足迹</view>
+                <view class="content-card-item4-title-cell-name">朋友圈</view>
               </view>
               <view style="color: #999">看过的内容</view>
             </view>

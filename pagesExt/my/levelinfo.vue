@@ -621,7 +621,7 @@ export default {
 }
 
 .header /deep/ .u-tabs__wrapper__nav__item{
-  padding: 0 8px;
+  padding: 0 2vw;
 }
 
 .vip-content {
@@ -793,16 +793,11 @@ export default {
 
 .introduce-active-box-tabs-img {
   width: 100%;
-  height: auto;
-}
-
-.introduce-active-box-tabs {
-  margin-bottom: 20px;
 }
 
 .introduce-active-box-tab-item {
   font-size: 14px;
-  line-height: 45px;
+  line-height: calc(calc(100vw - 60px) * 0.1355);
   position: relative;
   color: #fff;
   text-align: center;
@@ -827,6 +822,16 @@ export default {
 
 .introduce-active-box-tab-item.active::after {
   height: 5px;
+}
+
+.introduce-active-box-content {
+  height: calc(calc(100vw - 60px) * 0.3785);
+  display: flex;
+  align-items: center;
+}
+
+.introduce-active-box-content /deep/ .u-row {
+  width: 100%;
 }
 
 .introduce-active-box-content-item {
