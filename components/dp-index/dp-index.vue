@@ -197,7 +197,11 @@ var app = getApp();
 			clickM(){
 				console.log("ok...",this.data[4].hrefurl)
 				app.goto(this.data[4].hrefurl);
+			},
+			cclick(i,e){
+				this.typeIndex=i
 			}
+			
 		}
 	}
 </script>
