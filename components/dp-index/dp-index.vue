@@ -5,8 +5,8 @@
 					<view class="index-content-header-tabs">
 						<u-tabs :inactiveStyle="{color:'#fff'}" :activeStyle="{color:'#fff',fontSize:'17px'}" lineColor="#fff" @click="click" :list="tlist"></u-tabs>
 						<view class="index-content-header-tabs-right" @click="clickM">
-							<image class="index-content-header-tabs-right-bg" mode="widthFix" :src="changeImageSrc(pre_url+'/static/img/index-content-header-tabs-right-1.png')"></image>
-							<image class="index-content-header-tabs-right-text" mode="heightFix" :src="changeImageSrc(pre_url+'/static/img/index-content-header-tabs-right-2.png')"></image>
+							<image class="index-content-header-tabs-right-bg" mode="widthFix" :src="changeImageSrc('/static/img/index-content-header-tabs-right-1.png')"></image>
+							<image class="index-content-header-tabs-right-text" mode="heightFix" :src="changeImageSrc('/static/img/index-content-header-tabs-right-2.png')"></image>
 						</view>
 					</view>
 					<view class="index-content-header-search">
@@ -16,37 +16,37 @@
 					<view class="index-content-header-types">
 						<view class="index-content-header-types-item" :class="{'active': typeIndex == 0}" @click="typeIndex = 0">
 							<view class="index-content-header-types-item-icon">
-								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="pre_url+'/static/img/index-content-header-types-item-icon-img-1.png'"></image>
+								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-1.png'"></image>
 							</view>
 							<view class="index-content-header-types-item-text">每日大促</view>
 						</view>
 						<view class="index-content-header-types-item" :class="{'active': typeIndex == 1}" @click="typeIndex = 1">
 							<view class="index-content-header-types-item-icon">
-								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="pre_url+'/static/img/index-content-header-types-item-icon-img-2.png'"></image>
+								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-2.png'"></image>
 							</view>
 							<view class="index-content-header-types-item-text">活动砍价</view>
 						</view>
 						<view class="index-content-header-types-item" :class="{'active': typeIndex == 2}" @click="typeIndex = 2">
 							<view class="index-content-header-types-item-icon">
-								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="pre_url+'/static/img/index-content-header-types-item-icon-img-3.png'"></image>
+								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-3.png'"></image>
 							</view>
 							<view class="index-content-header-types-item-text">自营补贴</view>
 						</view>
 						<view class="index-content-header-types-item" :class="{'active': typeIndex == 3}" @click="typeIndex = 3">
 							<view class="index-content-header-types-item-icon">
-								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="pre_url+'/static/img/index-content-header-types-item-icon-img-4.png'"></image>
+								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-4.png'"></image>
 							</view>
 							<view class="index-content-header-types-item-text">幸运拼团</view>
 						</view>
 						<view class="index-content-header-types-item" :class="{'active': typeIndex == 4}" @click="typeIndex = 4">
 							<view class="index-content-header-types-item-icon">
-								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="pre_url+'/static/img/index-content-header-types-item-icon-img-5.png'"></image>
+								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-5.png'"></image>
 							</view>
 							<view class="index-content-header-types-item-text">领券中心</view>
 						</view>
 						<view style="clear: both;"></view>
 						<view class="index-content-header-types-bg">
-							<image class="index-content-header-types-bg-img" mode="widthFix" :src="pre_url+`/static/img/index-content-header-types-${typeIndex+1}.png`"></image>
+							<image class="index-content-header-types-bg-img" mode="widthFix" :src="`/static/img/index-content-header-types-${typeIndex+1}.png`"></image>
 						</view>
 					</view>
 				</view>
@@ -60,7 +60,7 @@
 				</view> -->
 				
 				<view class="index-content-banner">
-					<image class="index-content-banner-img" mode="widthFix" :src="pre_url+'/static/img/index-content-banner.png'"></image>
+					<image class="index-content-banner-img" mode="widthFix" :src="'/static/img/index-content-banner.png'"></image>
 					<view class="index-content-banner-tabs">
 						<u-sticky bgColor="#eeedf3">
 							<u-tabs lineColor="#191917" :activeStyle="{color:'#191917',fontWeight:'bold'}" scrollable :list="[{name: '推荐'}, {name: '特价床品'}, {name: '个人护理'}, {name: '临期清仓'}, {name: '医疗护理'}, {name: '数码产品'}]"></u-tabs>
@@ -76,7 +76,7 @@
 									千爱优选
 								</view>
 								<view class="index-content-three-item-icon">
-									<image class="index-content-three-item-icon-img" mode="heightFix" :src="pre_url+'/static/img/index-content-three-item-icon-img-1.png'"></image>
+									<image class="index-content-three-item-icon-img" mode="heightFix" :src="'/static/img/index-content-three-item-icon-img-1.png'"></image>
 								</view>
 								<view class="index-content-three-item-price">
 									<u-tag text="￥699" borderColor="transparent"></u-tag>
@@ -89,7 +89,7 @@
 									百亿补贴
 								</view>
 								<view class="index-content-three-item-icon">
-									<image class="index-content-three-item-icon-img" mode="heightFix" :src="pre_url+'/static/img/index-content-three-item-icon-img-2.png'"></image>
+									<image class="index-content-three-item-icon-img" mode="heightFix" :src="'/static/img/index-content-three-item-icon-img-2.png'"></image>
 								</view>
 								<view class="index-content-three-item-price">
 									<u-tag text="￥129" borderColor="transparent"></u-tag>
@@ -102,7 +102,7 @@
 									千爱秒杀
 								</view>
 								<view class="index-content-three-item-icon">
-									<image class="index-content-three-item-icon-img" mode="heightFix" :src="pre_url+'/static/img/index-content-three-item-icon-img-3.png'"></image>
+									<image class="index-content-three-item-icon-img" mode="heightFix" :src="'/static/img/index-content-three-item-icon-img-3.png'"></image>
 								</view>
 								<view class="index-content-three-item-price">
 									<u-tag text="￥318" borderColor="transparent"></u-tag>
@@ -116,27 +116,27 @@
 				<view class="index-content-card">
 					<view class="index-content-card-title">
 						<view class="index-content-card-title-item">
-							<image class="index-content-card-title-item-logo" mode="heightFix" :src="pre_url+'/static/img/index-content-card-title-item-logo.png'"></image>
+							<image class="index-content-card-title-item-logo" mode="heightFix" :src="'/static/img/index-content-card-title-item-logo.png'"></image>
 							<view class="index-content-card-title-item-title">
 								券后低至<text class="big">6.6</text>折起
 							</view>
 						</view>
 						<view class="index-content-card-title-item">
-							<image class="index-content-card-title-item-go" mode="heightFix" :src="pre_url+'/static/img/index-content-card-title-item-go.png'"></image>
+							<image class="index-content-card-title-item-go" mode="heightFix" :src="'/static/img/index-content-card-title-item-go.png'"></image>
 						</view>
 					</view>
 					<view class="index-content-card-boxs">
 						<u-row gutter="5">
 							<u-col span="6">
-								<image class="index-content-card-boxs-img" mode="widthFix" :src="pre_url+'/static/img/index-content-card-boxs-img-1.png'"></image>
+								<image class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-1.png'"></image>
 							</u-col>
 							<u-col span="6">
-								<image class="index-content-card-boxs-img" mode="widthFix" :src="pre_url+'/static/img/index-content-card-boxs-img-2.png'"></image>
+								<image class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-2.png'"></image>
 							</u-col>
 						</u-row>
 						<u-row gutter="5">
 							<u-col span="3">
-								<image class="index-content-card-boxs-img" mode="widthFix" :src="pre_url+'/static/img/index-content-card-boxs-img-3.png'"></image>
+								<image class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-3.png'"></image>
 								<!-- 直播间 -->
 								<view class="index-content-card-boxs-live">
 									<view class="index-content-card-boxs-live-red">
@@ -148,13 +148,13 @@
 								</view>
 							</u-col>
 							<u-col span="3">
-								<image class="index-content-card-boxs-img" mode="widthFix" :src="pre_url+'/static/img/index-content-card-boxs-img-4.png'"></image>
+								<image class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-4.png'"></image>
 							</u-col>
 							<u-col span="3">
-								<image class="index-content-card-boxs-img" mode="widthFix" :src="pre_url+'/static/img/index-content-card-boxs-img-5.png'"></image>
+								<image class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-5.png'"></image>
 							</u-col>
 							<u-col span="3">
-								<image class="index-content-card-boxs-img" mode="widthFix" :src="pre_url+'/static/img/index-content-card-boxs-img-6.png'"></image>
+								<image class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-6.png'"></image>
 							</u-col>
 						</u-row>
 					</view>
