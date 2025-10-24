@@ -1050,7 +1050,7 @@ export default {
 }
 
 .introduce-active-box-info-title {
-    margin: 0 0 10px; 
+    margin: 0 0 10px;
 }
 
 .introduce-active-box-info-title .img {
