@@ -14,31 +14,31 @@
 						<!-- 组件文档https://uviewui.com/components/search.html -->
 					</view>
 					<view class="index-content-header-types">
-						<view class="index-content-header-types-item" :class="{'active': typeIndex == 0}" @click="typeIndex = 0">
+						<view class="index-content-header-types-item"  :class="{'active': typeIndex == 0}" @click="cclick(0,6)">
 							<view class="index-content-header-types-item-icon">
 								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-1.png'"></image>
 							</view>
 							<view class="index-content-header-types-item-text">每日大促</view>
 						</view>
-						<view class="index-content-header-types-item" :class="{'active': typeIndex == 1}" @click="typeIndex = 1">
+						<view class="index-content-header-types-item" :class="{'active': typeIndex == 1}" @click="cclick(1,7)">
 							<view class="index-content-header-types-item-icon">
 								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-2.png'"></image>
 							</view>
 							<view class="index-content-header-types-item-text">活动砍价</view>
 						</view>
-						<view class="index-content-header-types-item" :class="{'active': typeIndex == 2}" @click="typeIndex = 2">
+						<view class="index-content-header-types-item" :class="{'active': typeIndex == 2}" @click="cclick(2,8)">
 							<view class="index-content-header-types-item-icon">
 								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-3.png'"></image>
 							</view>
 							<view class="index-content-header-types-item-text">自营补贴</view>
 						</view>
-						<view class="index-content-header-types-item" :class="{'active': typeIndex == 3}" @click="typeIndex = 3">
+						<view class="index-content-header-types-item" :class="{'active': typeIndex == 3}" @click="cclick(3,9)">
 							<view class="index-content-header-types-item-icon">
 								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-4.png'"></image>
 							</view>
 							<view class="index-content-header-types-item-text">幸运拼团</view>
 						</view>
-						<view class="index-content-header-types-item" :class="{'active': typeIndex == 4}" @click="typeIndex = 4">
+						<view class="index-content-header-types-item" :class="{'active': typeIndex == 4}" @click="cclick(4,10)">
 							<view class="index-content-header-types-item-icon">
 								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-5.png'"></image>
 							</view>
