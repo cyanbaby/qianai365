@@ -1031,7 +1031,7 @@ export default {
 
 .introduce-active-box-button-hongbao {
     position: absolute;
-    top: 80px;
+    top: 75px;
     left: 0;
     width: 100%;
     font-size: 14px;
@@ -1041,7 +1041,7 @@ export default {
 
 .introduce-active-box-button-shenhe {
     position: absolute;
-    top: 62px;
+    top: 57px;
     left: 0;
     width: 100%;
     font-size: 14px;
