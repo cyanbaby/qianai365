@@ -2842,7 +2842,7 @@ page {
 .pinglun {
     width: 750rpx;
     padding: 0 20rpx;
-    margin: 0 auto;
+    margin: 0 auto 40rpx;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -2890,9 +2890,9 @@ page {
 .plbox {
     width: 750rpx;
     height: 700rpx;
-    padding: 20rpx 0rpx;
+    padding: 20rpx 0rpx 40rpx;
     background: #fff;
-    z-index: 6;
+    z-index: 600;
     position: absolute;
 }
 

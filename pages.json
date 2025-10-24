@@ -198,9 +198,9 @@
 		{
 			"root": "pagesExt",
 			"pages": [
-				{"path": "my/levelinfo","style": {"navigationBarTitleText": "等级说明","enablePullDownRefresh": true}},
+				{"path": "my/levelinfo","style": {"navigationBarTitleText": "个人中心","enablePullDownRefresh": true}},
 				{"path": "my/starscout","style": {"navigationBarTitleText": "星探","enablePullDownRefresh": false, "navigationStyle": "custom"}},
-				{"path": "my/membercenter","style": {"navigationBarTitleText": "会员中心","enablePullDownRefresh": false, "navigationStyle": "custom"}},
+				{"path": "my/membercenter","style": {"navigationBarTitleText": "会员VIP","enablePullDownRefresh": false, "navigationStyle": "custom"}},
 				
 				
 				

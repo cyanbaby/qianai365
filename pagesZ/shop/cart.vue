@@ -526,7 +526,7 @@ export default {
   }
 };
 </script>
-<style>
+<style scoped>
 .container{height:100%;box-sizing: border-box;}
 .container view{box-sizing: border-box;}
 .cartmain .item {width: 94%;margin:20rpx 3%;background: #fff;border-radius:20rpx;padding:30rpx 3%;}
@@ -560,7 +560,7 @@ export default {
 .cartmain .item .bottom .f1 image{width:40rpx;height:40rpx;border-radius:4px;margin-right:4px}
 .cartmain .item .bottom .op {border: 1px #ff4246 solid;border-radius: 10rpx;color: #ff4246;padding: 0 10rpx;height: 46rpx;line-height: 46rpx;margin-left: 10rpx;}
 
-.footer {width: 100%;background: #fff;margin-top: 5px;position: fixed;left: 0px;bottom: 0px;z-index:8;display:flex;align-items:center;padding:0 20rpx;border-top:1px solid #EFEFEF}
+.footer {width: 100%;background: #fff;margin-top: 5px;position: fixed;left: 0px;bottom: 0px;z-index:8;display:flex;align-items:center;padding:0 20rpx 40rpx;border-top:1px solid #EFEFEF}
 .footer .radio{flex-shrink:0;width: 32rpx;height: 32rpx;background: #FFFFFF;border: 2rpx solid #BFBFBF;border-radius: 50%;margin-right:10rpx}
 .footer .radio .radio-img{width:100%;height:100%}
 .footer .text0{color:#666666;font-size:24rpx;}
@@ -575,7 +575,7 @@ export default {
 .xihuan-text .txt{color:#111;font-size:30rpx}
 .xihuan-text .img{text-align:center;width:36rpx;height:36rpx;margin-right:12rpx}
 
-.prolist{width: 100%;height:auto;padding: 8rpx 20rpx;}
+.prolist{width: 100%;height:auto;padding: 8rpx 20rpx 40rpx;}
 
 .data-empty {width: 100%; text-align: center; padding-top:100rpx;padding-bottom:100rpx}
 .data-empty-img{ width: 300rpx; height: 300rpx; display: inline-block; }

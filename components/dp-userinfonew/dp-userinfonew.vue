@@ -228,8 +228,8 @@
                                     v-if="favorite.data"
                                     class="img"
                                     mode="heightFix"
-                                    :src="favorite.data.product.pic" />
-                                <image v-else class="img" mode="heightFix" :src="`/static/img/my-icon-2.png`" />
+                                    :src="favorite.data.product.pic" style="border: 2px solid #eb7628; border-radius: 100%" />
+                                <image v-else class="img" mode="heightFix" :src="`/static/img/my-icon-2.png`" style="border: 2px solid #eb7628; border-radius: 100%" />
                             </view>
                             <view class="content-card-item4-enter-name" style="color: red">
                                 {{ favorite.count }}人收藏
@@ -257,7 +257,7 @@
                                     mode="heightFix"
                                     :src="follow.data.business.logo"
                                     style="border: 2px solid #eb7628; border-radius: 100%" />
-                                <image v-else class="img" mode="heightFix" :src="`/static/img/my-icon-3.png`" />
+                                <image v-else class="img" mode="heightFix" :src="`/static/img/my-icon-3.png`" style="border: 2px solid #eb7628; border-radius: 100%" />
                             </view>
                             <view class="content-card-item4-enter-name" style="color: red" v-if="follow.data">
                                 {{ follow.data.business.name }}

@@ -18,6 +18,9 @@
     </view>
     <swiper class="swiper" :current="current" @change="change" ref="swiper">
       <swiper-item>
+        <!-- 返回上一页专用 -->
+      </swiper-item>
+      <swiper-item>
         <scroll-view class="swiper-item" scroll-y>
           <view class="starscout-banner">
             <image class="starscout-banner-img" mode="widthFix" :src="'/static/img/starscout-banner-1.png'" />
@@ -74,7 +77,7 @@
           <u--text text="开通加盟权益" bold size="12"></u--text>
 
           <!-- （星探）经纪人 -->
-          <template v-if="current === 0">
+          <template v-if="current === 1">
             <view class="starscout-popup-card">
               <view class="starscout-popup-card-title">
                 <u--text text="（星探）经纪人" size="20" bold align="center"></u--text>
@@ -101,7 +104,7 @@
           </template>
 
           <!-- 启航合伙人 -->
-          <template v-if="current === 1">
+          <template v-if="current === 2">
             <view class="starscout-popup-card">
               <view class="starscout-popup-card-title">
                 <u--text text="启航合伙人" size="20" bold align="center"></u--text>
@@ -128,7 +131,7 @@
           </template>
 
           <!-- 全域合伙人 -->
-          <template v-if="current === 2">
+          <template v-if="current === 3">
             <view class="starscout-popup-card">
               <view class="starscout-popup-card-title">
                 <u--text text="全域合伙人" size="20" bold align="center"></u--text>
@@ -177,7 +180,7 @@ var app = getApp();
 export default {
   data() {
     return {
-      current: 0,
+      current: 1,
       showPay: false,
       checkboxValue: [],
       isRead: false
@@ -185,31 +188,31 @@ export default {
   },
   computed: {
     titleColor() {
-      return this.current === 2 ? '#fff' : '#070508';
+      return this.current === 3 ? '#fff' : '#070508';
     },
     backgroundColor() {
-      if (this.current === 0) {
+      if (this.current === 0 || this.current === 1) {
         return '#fbf7f6';
-      } else if (this.current === 1) {
-        return '#f9f4fa';
       } else if (this.current === 2) {
+        return '#f9f4fa';
+      } else if (this.current === 3) {
         return '#161207';
       }
     },
     footerStyle() {
-      if (this.current === 0) {
+      if (this.current === 0 || this.current === 1) {
         return {
           backgroundColor: '#402a1f',
           color: '#fff',
           borderColor: 'transparent'
         };
-      } else if (this.current === 1) {
+      } else if (this.current === 2) {
         return {
           backgroundColor: '#290d40',
           color: '#fff',
           borderColor: 'transparent'
         };
-      } else if (this.current === 2) {
+      } else if (this.current === 3) {
         return {
           backgroundColor: '#cba366',
           color: '#000',
@@ -218,11 +221,11 @@ export default {
       }
     },
     title() {
-      if (this.current === 0) {
+      if (this.current === 0 || this.current === 1) {
         return '星探经纪人成长体系';
-      } else if (this.current === 1) {
-        return '启航合伙人';
       } else if (this.current === 2) {
+        return '启航合伙人';
+      } else if (this.current === 3) {
         return '全域合伙人';
       }
     }
@@ -233,6 +236,9 @@ export default {
     change(e) {
       var { current } = e.target;
       this.current = current;
+      if (this.current === 0) {
+        uni.navigateBack();
+      }
     },
     checkboxChange(e) {
       this.isRead = e[0] === 'read';
