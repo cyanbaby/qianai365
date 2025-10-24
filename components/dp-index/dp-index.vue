@@ -170,6 +170,7 @@ var app = getApp();
 				keyword:'',
 				tlist:[],
 				pre_url:app.globalData.pre_url,
+				typeIndex: 0
 			};
 		},
 		mounted() {

@@ -1006,7 +1006,7 @@ export default {
 }
 
 .introduce-active-box-button-img {
-    margin: 15px 0 20px;
+    margin: 15px 0 10px;
     position: relative;
 }
 
@@ -1050,7 +1050,7 @@ export default {
 }
 
 .introduce-active-box-info-title {
-    margin: 0 0 15px;
+    margin: 0 0 10px;
 }
 
 .introduce-active-box-info-title .img {
