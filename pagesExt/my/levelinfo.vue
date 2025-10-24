@@ -581,7 +581,7 @@ export default {
   background-color: #333;
 }
 
-.page::after {
+/* .page::after {
   position: absolute;
   top: 0;
   left: 0;
@@ -592,6 +592,19 @@ export default {
   pointer-events: none;
   background: url(/static/img/vip-bg-1.png) no-repeat left 28vw;
   background-size: 60vmin;
+} */
+
+.page::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  content: ' ';
+  z-index: 1;
+  pointer-events: none;
+  background: url(/static/img/vip-bg-4.png) no-repeat left 28vw;
+  background-size: 100%;
 }
 
 .page::before {
