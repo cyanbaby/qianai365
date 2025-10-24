@@ -140,7 +140,7 @@
                 style="align-items: center"
                 :style="{ opacity: smallWindowSwipeProgress }">
                 <view class="flex" style="align-items: center">
-                    <image :src="videoDataList[_videoDataIndex].logo" class="commodity-img" />
+                    <image mode="aspectFit" :src="videoDataList[_videoDataIndex].logo" class="commodity-img" />
                     <view>
                         <view class="commodity-name u-line-2">《加绒带护耳》</view>
                         <view class="commodity-yellow">爆卖6万+件</view>
@@ -167,7 +167,7 @@
                             ? '/pages/index/index'
                             : '/pages/business/index?id=' + videoDataList[_videoDataIndex].bid
                     ">
-                    <image :src="videoDataList[_videoDataIndex].logo" class="logo-img" />
+                    <image mode="aspectFit" :src="videoDataList[_videoDataIndex].logo" class="logo-img" />
                 </view>
                 <view class="video-left-pos-options">
                     <!-- <image :src="videoDataList[_videoDataIndex].iszan ? `${pre_url}/static/img/shortvideo/dianzanactive.png`:`${pre_url}/static/img/shortvideo/dianzan.png`"	class="likenum-img" />
@@ -2140,6 +2140,7 @@ page {
     text-align: center;
     pointer-events: auto;
     background-size: cover;
+    background-position: center center;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2362,8 +2363,8 @@ page {
     background: linear-gradient(180deg, #ff2775 0%, #ff2f4b 100%);
 }
 .logo-img {
-    width: 40px;
-    height: 40px;
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
 }
 .viewnum-img {

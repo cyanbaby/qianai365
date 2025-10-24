@@ -479,7 +479,7 @@
                     </view>
                     <!-- 蒙板 -->
                     <view class="introduce-mask" v-show="activeTab.showUnlock">您已解锁更高权益！</view>
-                    <view class="introduce-mask" v-show="activeTab.showOver">您已超越该级别！</view>
+                    <!-- <view class="introduce-mask" v-show="activeTab.showOver">您已超越该级别！</view> -->
                 </view>
             </view>
         </view>
@@ -511,7 +511,6 @@ export default {
                     progress: 10, // 进度条
                     progressColor: '#b1957e',
                     showUnlock: false, // 您已解锁更高权益
-                    showOver: false, // 您已超越该级别
                     showActivity: true, // 活动中心
                     activityIndex: 1 // 活动中心默认选中第2个
                 },
@@ -530,7 +529,6 @@ export default {
                     progress: 20,
                     progressColor: '#848d96',
                     showUnlock: false,
-                    showOver: false,
                     showActivity: true,
                     activityIndex: 1
                 },
@@ -549,7 +547,6 @@ export default {
                     progress: 40,
                     progressColor: '#ce8d49',
                     showUnlock: true,
-                    showOver: false,
                     showActivity: false,
                     activityIndex: 1
                 },
@@ -567,8 +564,7 @@ export default {
                     backgroundColor2: '#3d3751',
                     progress: 60,
                     progressColor: '#b8b6cc',
-                    showUnlock: false,
-                    showOver: true,
+                    showUnlock: true,
                     showActivity: false,
                     activityIndex: 1
                 },
@@ -587,7 +583,6 @@ export default {
                     progress: 80,
                     progressColor: '#5b8747',
                     showUnlock: false,
-                    showOver: false,
                     showActivity: false,
                     activityIndex: 1
                 },
@@ -606,7 +601,6 @@ export default {
                     progress: 90,
                     progressColor: '#0c147a',
                     showUnlock: false,
-                    showOver: false,
                     showActivity: false,
                     activityIndex: 1
                 }
@@ -1017,7 +1011,7 @@ export default {
 }
 
 .introduce-active-box-button-img .img {
-    height: 150px;
+    height: 140px;
     width: auto;
     transform: translateX(2.5%);
 }
