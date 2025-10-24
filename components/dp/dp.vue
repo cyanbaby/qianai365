@@ -128,6 +128,9 @@
 		<block v-if="setData.temp=='userinfonew'">
 			<dp-userinfonew :params="setData.params" :data="setData.data" :content="setData.content"></dp-userinfonew> 
 		</block>
+		<block v-if="setData.temp=='index'">
+			<dp-index :params="setData.params" :data="setData.data"></dp-index> 
+		</block>
 		<block v-if="setData.temp=='wxad'">
 			<dp-wxad :params="setData.params" :data="setData.data"></dp-wxad> 
 		</block>
@@ -175,6 +178,9 @@
 			navigationHieght:{default:0},
 			isapplymendian:{default:0},
       htsignatureurl:'',
+		},
+		mounted() {
+		    console.log(this.pagecontent)
 		},
         methods: {
             getdata:function(){

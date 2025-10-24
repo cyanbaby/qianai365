@@ -487,6 +487,7 @@
 				if (tourl.indexOf('/pages/kefu/index') === 0) tourl = tourl.replace('/pages/kefu/index/','/pagesB/kefu/index/');//2.6.1
 				if (tourl.indexOf('/pages/index/getpwd') === 0) tourl = tourl.replace('/pages/index/getpwd/','/pagesB/index/getpwd/');//2.6.1
 				if (tourl.indexOf('/pages/maidan/') === 0) tourl = tourl.replace('/pages/maidan/','/pagesB/maidan/');//2.6.2
+				if (tourl.indexOf('/pages/shop/prolist') === 0) tourl = tourl.replace('/pages/shop/prolist','/pagesZ/shop/prolist');//2.6.2
 				if (tourl.indexOf('/pagesZ/shop/commentlist') === 0) tourl = tourl.replace('/pagesZ/shop/commentlist','/pagesB/shop/commentlist');//2.6.2
 				if (tourl.indexOf('/pagesZ/shop/classify2') === 0) tourl = tourl.replace('/pagesZ/shop/classify2','/pagesB/shop/classify2');//2.6.4
 				if (tourl.indexOf('/activity/yuyue/') === 0) tourl = tourl.replace('/activity/yuyue/','/yuyue/yuyue/');//2.6.6

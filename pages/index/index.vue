@@ -1,21 +1,19 @@
 <template>
-	<scroll-view :scroll-y="sysset.mode==3?(isshowmendianmodal?false:true):true" class="pageContainer" :style="{backgroundColor:'#fff'}" @scroll="pagescroll"> <!-- pageinfo.bgcolor -->
+	<scroll-view :scroll-y="sysset.mode==3?(isshowmendianmodal?false:true):true" class="pageContainer" :style="{backgroundColor:pageinfo.bgcolor}" @scroll="pagescroll">
 		<block v-if="!show_nearbyarea">
 			<!-- ！！！！！其他内容请放在自定义导航后面！！！！ -->
 			<!-- #ifdef MP-WEIXIN  -->
 			<block v-if="platform=='wx' && (homeNavigationCustom>1)">
-				<view class="navigation" :style="{'background':navigationBarBackgroundColor}">
+				<view class="navigation"
+					:style="{'background':navigationBarBackgroundColor}">
 					<!-- <view :style="{height:statusBarHeight+'px'}"></view> -->
-					<view class='navcontent'
-						:style="{color:navigationBarTextStyle,marginTop:navigationMenu.top+'px',width:(navigationMenu.left-5)+'px'}">
+					<view class='navcontent' :style="{color:navigationBarTextStyle,marginTop:navigationMenu.top+'px',width:(navigationMenu.left-5)+'px'}">
 						<!-- 标题+搜索框 -->
-						<view class="header-location-top"
-							:style="{height:navigationMenu.height+'px',background:navigationBarBackgroundColor}">
+						<view class="header-location-top" :style="{height:navigationMenu.height+'px',background:navigationBarBackgroundColor}">
 							<block v-if="homeNavigationCustom==2">
 								<view class="topinfo">
 									<image class="topinfoicon" :src="sysset.logo" />
-									<view class="topinfotxt" :style="{color:navigationBarTextStyle}">{{sysset.name}}
-									</view>
+									<view class="topinfotxt" :style="{color:navigationBarTextStyle}">{{sysset.name}}</view>
 								</view>
 								<view class="topsearch" :style="{width:(screenWidth-210)+'px'}" @tap="goto"
 									data-url="/pagesZ/shop/search">
@@ -23,69 +21,55 @@
 									<text style="font-size:24rpx;color:#999">搜索感兴趣的商品</text>
 								</view>
 							</block>
-
+						
 							<!-- 定位模式门店模式 显示定位或门店 -->
-							<block
-								v-if="(homeNavigationCustom==3 || homeNavigationCustom==5 || homeNavigationCustom==7) && show_location==1">
+							<block v-if="(homeNavigationCustom==3 || homeNavigationCustom==5 || homeNavigationCustom==7) && show_location==1">
 								<!-- 显示定位：城市|地标 Start -->
 								<!-- 当前城市 -->
-								<view v-if="sysset.loc_area_type==0 && curent_address"
-									:class="homeNavigationCustom>3?'header-location-weixin-fixedwidth':'header-location-weixin'">
+								<view v-if="sysset.loc_area_type==0 && curent_address" :class="homeNavigationCustom>3?'header-location-weixin-fixedwidth':'header-location-weixin'">
 									<!-- <image class="header-icon" :src="pre_url+'/static/img/location/address-dark.png'"> -->
-									<uni-data-picker class="header-address header-area-picker" :localdata="arealist"
-										popup-title="地区" @change="areachange" :placeholder="'地区'">
+									<uni-data-picker class="header-address header-area-picker" :localdata="arealist" popup-title="地区" @change="areachange"  :placeholder="'地区'">
 										<view>{{curent_address?curent_address:'请选择定位'}}</view>
 									</uni-data-picker>
-									<image class="header-more"
-										:src="pre_url+'/static/img/location/down-'+navigationBarTextStyle+'.png'">
-									</image>
+									<image class="header-more" :src="pre_url+'/static/img/location/down-'+navigationBarTextStyle+'.png'"></image>
 								</view>
 								<!-- 当前地址（商圈地址等） -->
-								<view v-if="sysset.loc_area_type==1 && curent_address"
-									:class="homeNavigationCustom>3?'header-location-weixin-fixedwidth':'header-location-weixin'">
+								<view v-if="sysset.loc_area_type==1 && curent_address" :class="homeNavigationCustom>3?'header-location-weixin-fixedwidth':'header-location-weixin'">
 									<!-- <image class="header-icon" :src="pre_url+'/static/img/location/address-dark.png'"> -->
 									<view class="flex-y-center" @tap="showNearbyBox">
 										<view class="header-address">{{curent_address?curent_address:'请选择定位'}}</view>
-										<image class="header-more"
-											:src="pre_url+'/static/img/location/down-'+navigationBarTextStyle+'.png'">
+										<image class="header-more" :src="pre_url+'/static/img/location/down-'+navigationBarTextStyle+'.png'">
 									</view>
 								</view>
-								<view class="header-location-title" v-if="homeNavigationCustom==5">{{sysset.name}}
-								</view>
-								<view class="header-location-search" :style="{height:navigationMenu.height+'px'}"
-									v-if="homeNavigationCustom==7" @tap="goto" data-url="/pagesZ/shop/search">
+								<view class="header-location-title" v-if="homeNavigationCustom==5">{{sysset.name}}</view>
+								<view class="header-location-search" :style="{height:navigationMenu.height+'px'}" v-if="homeNavigationCustom==7" @tap="goto"
+									data-url="/pagesZ/shop/search">
 									<image :src="pre_url+'/static/img/search.png'" />
 									<text style="font-size:24rpx;color:#999">搜索感兴趣的商品</text>
 								</view>
 							</block>
 							<!-- 显示定位：城市|地标 End -->
 							<!-- 显示门店 Start -->
-							<block
-								v-if="(homeNavigationCustom==4 || homeNavigationCustom==6 || homeNavigationCustom==8) && show_mendian==1">
-								<view
-									:class="homeNavigationCustom>4?'header-location-weixin-fixedwidth':'header-location-weixin'">
+							<block v-if="(homeNavigationCustom==4 || homeNavigationCustom==6 || homeNavigationCustom==8) && show_mendian==1">
+								<view :class="homeNavigationCustom>4?'header-location-weixin-fixedwidth':'header-location-weixin'">
 									<!-- <image class="header-icon" :src="pre_url+'/static/img/location/mendian.png'"> -->
-									<view class="flex-y-center header-location-f1" @tap="showMendianModal">
-										<view class="header-address">
-											{{locationCache.mendian_name?locationCache.mendian_name:'请选择门店'}}
-										</view>
-										<image class="header-more"
-											:src="pre_url+'/static/img/location/down-'+navigationBarTextStyle+'.png'">
+									<view class="flex-y-center header-location-f1" @tap="showMendianModal" >
+										<view class="header-address">{{locationCache.mendian_name?locationCache.mendian_name:'请选择门店'}}</view>
+										<image class="header-more" :src="pre_url+'/static/img/location/down-'+navigationBarTextStyle+'.png'">
 									</view>
 								</view>
-								<view class="header-location-title" v-if="homeNavigationCustom==6">{{sysset.name}}
-								</view>
-								<view class="header-location-search" :style="{height:navigationMenu.height+'px'}"
-									v-if="homeNavigationCustom==8" @tap="goto" data-url="/pagesZ/shop/search">
+								<view class="header-location-title" v-if="homeNavigationCustom==6">{{sysset.name}}</view>
+								<view class="header-location-search" :style="{height:navigationMenu.height+'px'}" v-if="homeNavigationCustom==8" @tap="goto"
+									data-url="/pagesZ/shop/search">
 									<image :src="pre_url+'/static/img/search.png'" />
 									<text style="font-size:24rpx;color:#999">搜索感兴趣的商品</text>
 								</view>
 							</block>
 							<!-- 显示门店 Start -->
-
+					
 						</view>
 					</view>
-				</view>
+				</view>				
 				<view style="width:100%;" :style="{height:(44+statusBarHeight)+'px'}"></view>
 			</block>
 			<!-- 公众号关注组件 -->
@@ -94,12 +78,8 @@
 			</block>
 			<!-- #endif -->
 			<!-- ！！！！！其他内容请放在自定义导航后面！！！！ -->
-
-
-			<!-- ===========原版开始=========== -->
-
-
-			<!-- <view class="mendianupbg" v-if="mendian_upgrade && show_mendian==1" :style="'background:rgba('+t('color1rgb')+',0.8);color:#FFF'"></view>
+		
+		<view class="mendianupbg" v-if="mendian_upgrade && show_mendian==1" :style="'background:rgba('+t('color1rgb')+',0.8);color:#FFF'"></view>
 		<view class="mendianup" v-if="mendian_upgrade && show_mendian==1">
 			<view class="left flex flex-col">
 				<view v-if="mendian_change" class="f1 flex flex-y-center"  @tap="goto" data-url='/pagesB/mendianup/list' >
@@ -118,10 +98,10 @@
 				</view>
 			</view>
 		</view>
-		<view style="height: 170rpx;" v-if="mendian_upgrade && show_mendian==1"></view> -->
-
-			<!-- 代理卡片 -->
-			<!-- <block v-if="sysset.agent_card == 1 && sysset.agent_card_info">
+		<view style="height: 170rpx;" v-if="mendian_upgrade && show_mendian==1"></view>
+		
+		<!-- 代理卡片 -->
+			<block v-if="sysset.agent_card == 1 && sysset.agent_card_info">
 				<view style="height: 10rpx;"></view>
 				<view class="agent-card">
 					<view class="flex-y-center row1">
@@ -152,10 +132,10 @@
 						</view>
 					</view>
 				</view>
-			</block> -->
+			</block>
 			<!-- 代理卡片 end-->
 
-			<!-- <block v-if="sysset.mode == 1 && (isNull(sysset.loc_business_show_type) || sysset.loc_business_show_type < 2)">
+			<block v-if="sysset.mode == 1 && (isNull(sysset.loc_business_show_type) || sysset.loc_business_show_type < 2)">
 				<view class="header" :style="{'background':navigationBarBackgroundColor}">
 					<view class="header_title flex-y-center flex-bt">
 						<view class="flex-y-center " @click="toBusiness" :data-url="'/pagesExt/business/clist2'">
@@ -215,195 +195,17 @@
 						</view>
 					</swiper-item>
 				</swiper>
-			</view> -->
-
-			<!-- <view v-if="copyright!=''" class="copyright" @tap="goto" :data-url="copyright_link">{{copyright}}</view> -->
-
-
-
-
-			<!-- ===========原版结束=========== -->
-
-
-			<!-- ===========新版开始=========== -->
-
-
-			<view class="index-content">
-				<view class="index-content-header">
-					<!-- <u-status-bar></u-status-bar> -->
-					<view class="index-content-header-tabs">
-						<u-tabs :inactiveStyle="{color:'#fff'}" :activeStyle="{color:'#fff',fontSize:'17px'}" lineColor="#fff" :list="[{name: '推荐'}, {name: '特价'}, {name: '关注'}, {name: '新品'}]"></u-tabs>
-						<view class="index-content-header-tabs-right">
-							<image class="index-content-header-tabs-right-bg" mode="widthFix" :src="changeImageSrc('/static/img/index-content-header-tabs-right-1.png')"></image>
-							<image class="index-content-header-tabs-right-text" mode="heightFix" :src="changeImageSrc('/static/img/index-content-header-tabs-right-2.png')"></image>
-						</view>
-					</view>
-					<view class="index-content-header-search">
-						<u-search v-model="keyword" clearabled color="#333" borderColor="#c12a35" searchIconColor="#c12a35" bgColor="#fff" shape="square" placeholder="眼药水千爱自营" searchIcon="scan" actionText="搜索" @clickIcon="()=>{}" @search="()=>{}" @custom="()=>{}"></u-search>
-						<!-- 组件文档https://uviewui.com/components/search.html -->
-					</view>
-					<view class="index-content-header-types">
-						<view class="index-content-header-types-item" :class="{'active': typeIndex == 0}" @click="typeIndex = 0">
-							<view class="index-content-header-types-item-icon">
-								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-1.png'"></image>
-							</view>
-							<view class="index-content-header-types-item-text">每日大促</view>
-						</view>
-						<view class="index-content-header-types-item" :class="{'active': typeIndex == 1}" @click="typeIndex = 1">
-							<view class="index-content-header-types-item-icon">
-								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-2.png'"></image>
-							</view>
-							<view class="index-content-header-types-item-text">活动砍价</view>
-						</view>
-						<view class="index-content-header-types-item" :class="{'active': typeIndex == 2}" @click="typeIndex = 2">
-							<view class="index-content-header-types-item-icon">
-								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-3.png'"></image>
-							</view>
-							<view class="index-content-header-types-item-text">自营补贴</view>
-						</view>
-						<view class="index-content-header-types-item" :class="{'active': typeIndex == 3}" @click="typeIndex = 3">
-							<view class="index-content-header-types-item-icon">
-								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-4.png'"></image>
-							</view>
-							<view class="index-content-header-types-item-text">幸运拼团</view>
-						</view>
-						<view class="index-content-header-types-item" :class="{'active': typeIndex == 4}" @click="typeIndex = 4">
-							<view class="index-content-header-types-item-icon">
-								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-5.png'"></image>
-							</view>
-							<view class="index-content-header-types-item-text">领券中心</view>
-						</view>
-						<view style="clear: both;"></view>
-						<view class="index-content-header-types-bg">
-							<image class="index-content-header-types-bg-img" mode="widthFix" :src="`/static/img/index-content-header-types-${typeIndex+1}.png`"></image>
-						</view>
-					</view>
-				</view>
-				
-				<view style="height: 10px;background-color: #fff;"></view>
-
-				<!-- <view>
-					<navigator url="/pagesExt/my/levelinfo"><view>/pagesExt/my/levelinfo</view></navigator>
-					<navigator url="/pagesExt/my/starscout"><view>/pagesExt/my/starscout</view></navigator>
-					<navigator url="/pagesExt/my/membercenter"><view>/pagesExt/my/membercenter</view></navigator>
-				</view> -->
-				
-				<view class="index-content-banner">
-					<image class="index-content-banner-img" mode="widthFix" :src="'/static/img/index-content-banner.png'"></image>
-					<view class="index-content-banner-tabs">
-						<u-sticky bgColor="#eeedf3">
-							<u-tabs lineColor="#191917" :activeStyle="{color:'#191917',fontWeight:'bold'}" scrollable :list="[{name: '推荐'}, {name: '特价床品'}, {name: '个人护理'}, {name: '临期清仓'}, {name: '医疗护理'}, {name: '数码产品'}]"></u-tabs>
-						</u-sticky>
-					</view>
-				</view>
-				
-				<view class="index-content-three">
-					<u-row gutter="10">
-						<u-col span="4">
-							<view class="index-content-three-item">
-								<view class="index-content-three-item-name">
-									千爱优选
-								</view>
-								<view class="index-content-three-item-icon">
-									<image class="index-content-three-item-icon-img" mode="heightFix" :src="'/static/img/index-content-three-item-icon-img-1.png'"></image>
-								</view>
-								<view class="index-content-three-item-price">
-									<u-tag text="￥699" borderColor="transparent"></u-tag>
-								</view>
-							</view>
-						</u-col>
-						<u-col span="4">
-							<view class="index-content-three-item">
-								<view class="index-content-three-item-name">
-									百亿补贴
-								</view>
-								<view class="index-content-three-item-icon">
-									<image class="index-content-three-item-icon-img" mode="heightFix" :src="'/static/img/index-content-three-item-icon-img-2.png'"></image>
-								</view>
-								<view class="index-content-three-item-price">
-									<u-tag text="￥129" borderColor="transparent"></u-tag>
-								</view>
-							</view>
-						</u-col>
-						<u-col span="4">
-							<view class="index-content-three-item">
-								<view class="index-content-three-item-name">
-									千爱秒杀
-								</view>
-								<view class="index-content-three-item-icon">
-									<image class="index-content-three-item-icon-img" mode="heightFix" :src="'/static/img/index-content-three-item-icon-img-3.png'"></image>
-								</view>
-								<view class="index-content-three-item-price">
-									<u-tag text="￥318" borderColor="transparent"></u-tag>
-								</view>
-							</view>
-						</u-col>
-					</u-row>
-				</view>
-				
-				
-				<view class="index-content-card">
-					<view class="index-content-card-title">
-						<view class="index-content-card-title-item">
-							<image class="index-content-card-title-item-logo" mode="heightFix" :src="'/static/img/index-content-card-title-item-logo.png'"></image>
-							<view class="index-content-card-title-item-title">
-								券后低至<text class="big">6.6</text>折起
-							</view>
-						</view>
-						<view class="index-content-card-title-item">
-							<image class="index-content-card-title-item-go" mode="heightFix" :src="'/static/img/index-content-card-title-item-go.png'"></image>
-						</view>
-					</view>
-					<view class="index-content-card-boxs">
-						<u-row gutter="5">
-							<u-col span="6">
-								<image class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-1.png'"></image>
-							</u-col>
-							<u-col span="6">
-								<image class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-2.png'"></image>
-							</u-col>
-						</u-row>
-						<u-row gutter="5">
-							<u-col span="3">
-								<image class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-3.png'"></image>
-								<!-- 直播间 -->
-								<view class="index-content-card-boxs-live">
-									<view class="index-content-card-boxs-live-red">
-										500万优惠券
-									</view>
-									<view class="index-content-card-boxs-live-name">
-										悠悠
-									</view>
-								</view>
-							</u-col>
-							<u-col span="3">
-								<image class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-4.png'"></image>
-							</u-col>
-							<u-col span="3">
-								<image class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-5.png'"></image>
-							</u-col>
-							<u-col span="3">
-								<image class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-6.png'"></image>
-							</u-col>
-						</u-row>
-					</view>
-				</view>
-
-				
 			</view>
-
-
-			<!-- ===========新版结束=========== -->
-
+					
+			<view v-if="copyright!=''" class="copyright" @tap="goto" :data-url="copyright_link">{{copyright}}</view>
 			<dp-tabbar :opt="opt" @getmenuindex="getmenuindex"></dp-tabbar>
-			<block v-if="ggsx">
-				<dp-guanggao :guanggaopic="guanggaopic" :guanggaourl="guanggaourl" :guanggaotype="guanggaotype"
-					:param="guanggaoparam"></dp-guanggao>
-			</block>
+    <block v-if="ggsx">
+			<dp-guanggao :guanggaopic="guanggaopic" :guanggaourl="guanggaourl" :guanggaotype="guanggaotype" :param="guanggaoparam" ></dp-guanggao>
+    </block>
 		</block>
 		<popmsg ref="popmsg"></popmsg>
 		<loading v-if="loading"></loading>
-
+		
 		<!-- 附近商圈地址 -->
 		<!-- #ifdef MP-WEIXIN  -->
 		<block v-if="show_location==1 && sysset.loc_area_type==1 && show_nearbyarea">
@@ -411,15 +213,10 @@
 			<view class="header-nearby-box">
 				<view class="header-nearby-body">
 					<view class="header-nearby-search">
-						<view class="header-nearby-close" @tap="closeNearbyBox">
-							<image :src="pre_url+'/static/img/location/close-dark.png'"></image>
-						</view>
-						<view class="header-nearby-input">
-							<input type="text" class="input" placeholder="商圈/大厦/住宅" placeholder-style="font-size:26rpx"
-								:value="placekeyword" @input="placekeywordInput" @confirm="searchPlace" />
-							<button class="searchbtn"
-								:style="{borderColor:t('color1'),color:'#FFF',backgroundColor:t('color1')}"
-								@tap="searchPlace">搜索</button>
+						<view class="header-nearby-close" @tap="closeNearbyBox"><image :src="pre_url+'/static/img/location/close-dark.png'"></image></view>
+						<view class="header-nearby-input" >
+							<input type="text" class="input" placeholder="商圈/大厦/住宅" placeholder-style="font-size:26rpx" :value="placekeyword" @input="placekeywordInput" @confirm="searchPlace"/>
+							<button class="searchbtn" :style="{borderColor:t('color1'),color:'#FFF',backgroundColor:t('color1')}" @tap="searchPlace">搜索</button>
 						</view>
 					</view>
 					<view class="suggestion-box" v-if="suggestionplacelist.length>0">
@@ -439,30 +236,24 @@
 					<view class="header-nearby-content flex-bt">
 						<view>已选：{{curent_address}}</view>
 						<view class="flex-xy-center" @tap="refreshAddress">
-							<image class="header-nearby-imgicon"
-								:src="pre_url+'/static/img/location/location-dark.png'">
-								<text class="header-nearby-tip">重新定位</text>
+							<image class="header-nearby-imgicon" :src="pre_url+'/static/img/location/location-dark.png'">
+							<text class="header-nearby-tip">重新定位</text>
 						</view>
 					</view>
 					<view class="header-nearby-content" style="margin-top: 20rpx;">
 						<view class="header-nearby-title flex-y-center">
-							<image class="header-nearby-imgicon" :src="pre_url+'/static/img/location/home-dark.png'">
-							</image>
+							<image class="header-nearby-imgicon" :src="pre_url+'/static/img/location/home-dark.png'"></image>
 							<text>我的地址</text>
 						</view>
 						<block v-for="(item,index) in myaddresslist" :key="index">
-							<view class="header-nearby-info" v-if="index>3?(isshowalladdress?1==1:1==2):1==1"
-								@tap="chooseMyAddress" :data-index="index">
-								<view class="">{{item.address}}</view>
-								<view class="header-nearby-txt">{{item.name}} {{item.tel}}</view>
+							<view class="header-nearby-info" v-if="index>3?(isshowalladdress?1==1:1==2):1==1" @tap="chooseMyAddress" :data-index="index">
+									<view class="">{{item.address}}</view>
+									<view class="header-nearby-txt">{{item.name}} {{item.tel}}</view>
 							</view>
 						</block>
 						<view class="header-nearby-all flex-y-center" @tap="showAllAddress">
 							<block v-if="myaddresslist.length>0">
-								<text>{{isshowalladdress?'收起全部地址':'展开更多地址'}} </text>
-								<image
-									:src="pre_url+'/static/img/location/'+(isshowalladdress?'up-grey.png':'down-grey.png')">
-								</image>
+								<text>{{isshowalladdress?'收起全部地址':'展开更多地址'}} </text><image :src="pre_url+'/static/img/location/'+(isshowalladdress?'up-grey.png':'down-grey.png')"></image>
 							</block>
 							<text v-else>-暂无地址-</text>
 						</view>
@@ -470,12 +261,11 @@
 					<!-- 附近地址 -->
 					<view class="header-nearby-content" style="margin-top: 20rpx;">
 						<view class="header-nearby-title flex-y-center">
-							<image class="header-nearby-imgicon" :src="pre_url+'/static/img/location/address-dark.png'">
-							</image>
+							<image class="header-nearby-imgicon" :src="pre_url+'/static/img/location/address-dark.png'"></image>
 							<text>附近地址</text>
 						</view>
 						<block v-for="(item,index) in nearbyplacelist" :key="index">
-							<view class="header-nearby-info" @tap="chooseNearbyAddress" :data-index="index">
+							<view class="header-nearby-info"  @tap="chooseNearbyAddress" :data-index="index">
 								<view class="">{{item.title}}</view>
 								<view class="header-nearby-txt">{{item.address}}</view>
 							</view>
@@ -495,24 +285,19 @@
 				<view class="popup__modal">
 					<view class="popup__title">
 						<text class="popup__title-text">请选择门店</text>
-						<image :src="pre_url+'/static/img/close.png'" class="popup__close"
-							style="width:36rpx;height:36rpx" @tap.stop="hideMendianModal" />
+						<image :src="pre_url+'/static/img/close.png'" class="popup__close" style="width:36rpx;height:36rpx" @tap.stop="hideMendianModal"/>
 					</view>
 					<view class="popup__content">
 						<block v-for="(item,index) in mendianlist" :key="index">
-							<view class="mendian-info" @tap="changeMendian" :data-index="index" :data-id="item.id"
-								:style="{background:(item.id==mendian.id?'rgba('+t('color1rgb')+',0.1)':'')}">
-								<view class="b1">
-									<image :src="item.pic"></image>
-								</view>
+							<view class="mendian-info" @tap="changeMendian" :data-index="index" :data-id="item.id" :style="{background:(item.id==mendian.id?'rgba('+t('color1rgb')+',0.1)':'')}">
+								<view class="b1"><image :src="item.pic"></image></view>
 								<view class="b2">
 									<view class="t1">{{item.name}}</view>
 									<view class="t2 flex-y-center">
 										<view class="mendian-distance">{{item.distance}}</view>
 										<block v-if="item.address || item.area">
 											<view class="line" v-if="item.distance"> </view>
-											<view class="mendian-address"> {{item.address?item.address:item.area}}
-											</view>
+											<view class="mendian-address"> {{item.address?item.address:item.area}}</view>
 										</block>
 									</view>
 								</view>
@@ -524,23 +309,17 @@
 		</block>
 		<!-- 门店选择end -->
 		<!-- #endif  -->
-
-		<block v-if="show_indextip && !indextipstatus">
-			<view @tap="closeindextip"
-				style="position: fixed;right: 0rpx;top: 0rpx;width: 100%;height: 100%;background-color: #000;opacity: 0.45;z-index: 998;">
-			</view>
-			<image @tap="closeindextip" :src="pre_url+'/static/img/indextip.png'"
-				style="position: fixed;right: 20rpx;top: 0rpx;width: 360rpx;height: 424rpx;z-index: 999;"></image>
-		</block>
+    
+    <block v-if="show_indextip && !indextipstatus">
+    <view  @tap="closeindextip" style="position: fixed;right: 0rpx;top: 0rpx;width: 100%;height: 100%;background-color: #000;opacity: 0.45;z-index: 998;"></view>
+    <image @tap="closeindextip" :src="pre_url+'/static/img/indextip.png'" style="position: fixed;right: 20rpx;top: 0rpx;width: 360rpx;height: 424rpx;z-index: 999;"></image>
+    </block>
 		<wxxieyi></wxxieyi>
 	</scroll-view>
 </template>
 <script>
 	var app = getApp();
 	export default {
-		
-		mixins: [uni.$u.mixin],
-		
 		data() {
 			return {
 				opt: {},
@@ -553,7 +332,7 @@
 				navigationBarBackgroundColor: app.globalData.navigationBarBackgroundColor,
 				navigationBarTextStyle: app.globalData.navigationBarTextStyle,
 				statusBarHeight: 20,
-				navigationMenu: {},
+				navigationMenu:{},
 				id: 0,
 				pageinfo: [],
 				pagecontent: [],
@@ -563,65 +342,59 @@
 				guanggaopic: "",
 				guanggaourl: "",
 				guanggaotype: 1,
-				guanggaoparam: {},
+				guanggaoparam:{},
 				copyright: '',
-				copyright_link: '',
+				copyright_link:'',
 				latitude: '',
 				longitude: '',
-				area: '',
+				area:'',
 
 				screenWidth: 375,
-				business: [],
-				xixie: false,
-				xdata: '',
-				display_buy: '',
-				cartnum: 0,
-				cartprice: 0,
-				code: '',
-				agent_juli: '',
-
+				business: [],  
+				xixie:false,
+				xdata:'',
+				display_buy:'',
+				cartnum:0,
+				cartprice:0,
+				code:'',
+				agent_juli:'',
+				
 				//定位模式
-				mid: app.globalData.mid,
-				showlevel: 2,
-				show_location: 0,
-				curent_address: '', //当前位置: 城市或者收货地址
-				arealist: [],
-				show_nearbyarea: false,
-				ischangeaddress: false,
-				nearbyplacelist: [],
-				myaddresslist: [],
-				isshowalladdress: false,
-				placekeyword: '',
-				suggestionplacelist: [],
-
+				mid:app.globalData.mid,
+				showlevel:2,
+				show_location:0,
+				curent_address:'',//当前位置: 城市或者收货地址
+				arealist:[],
+				show_nearbyarea:false,
+				ischangeaddress:false,
+				nearbyplacelist:[],
+				myaddresslist:[],
+				isshowalladdress:false,
+				placekeyword:'',
+				suggestionplacelist:[],
+				
 				//门店模式 显示最近的一个门店
-				show_mendian: 0,
-				mendianid: 0,
-				mendian: {},
-				mendianlist: [],
-				mendianindex: -1,
-				isshowmendianmodal: false,
-				needRefreshMyaddress: false,
-				headericonlist: [],
-				cacheExpireTime: 10, //缓存过期时间10分钟
-				locationCache: {},
-				trid: 0,
-				show_indextip: false,
-				indextipstatus: false,
-
-				mendian_upgrade: false,
-				mendian_change: true,
-				mendian_show_address: false,
-				navigationHieght: 0,
-				ggsx: false, //广告热加载
-
-				loc_business_title_color: '#333333', //商户标题颜色
+				show_mendian:0,
+				mendianid:0,
+				mendian:{},
+				mendianlist:[],
+				mendianindex:-1,
+				isshowmendianmodal:false,
+				needRefreshMyaddress:false,
+				headericonlist:[],
+				cacheExpireTime:10,//缓存过期时间10分钟
+				locationCache:{},
+        trid:0,
+        show_indextip:false,
+        indextipstatus:false,
 				
-				
-				
-				
-				keyword: '', // 搜索框内容
-				typeIndex: 0, // 每日大促切换
+				mendian_upgrade:false,
+				mendian_change:true,
+				mendian_show_address:false,
+				navigationHieght:0,
+        ggsx: false,//广告热加载
+        
+        loc_business_title_color:'#333333',//商户标题颜色
 			}
 		},
 		onLoad: function(opt) {
@@ -631,25 +404,25 @@
 			this.wxNavigationBarMenu();
 			this.screenWidth = sysinfo.screenWidth;
 			var locationCache = app.getLocationCache();
-			if (locationCache) {
-				if (locationCache.latitude) {
+			if(locationCache){
+				if(locationCache.latitude){
 					this.latitude = locationCache.latitude
 					this.longitude = locationCache.longitude
 				}
-				if (locationCache.area) {
+				if(locationCache.area){
 					this.area = locationCache.area
 					this.curent_address = locationCache.address
 				}
-				if (locationCache.mendian_id) {
+				if(locationCache.mendian_id){
 					this.mendianid = locationCache.mendian_id
 				}
 			}
 			console.log(locationCache);
-			if (this.opt && this.opt.trid) {
-				this.trid = this.opt.trid;
-			} else {
-				this.trid = app.globalData.trid
-			}
+      if(this.opt && this.opt.trid){
+        this.trid = this.opt.trid;
+      }else{
+        this.trid = app.globalData.trid
+      }
 			// this.getdata();
 
 			// #ifdef APP-PLUS
@@ -657,12 +430,12 @@
 			uni.onNetworkStatusChange((res) => {
 				console.log('-----onNetworkStatusChange---')
 				console.log(res)
-				if (res.isConnected == true) {
+				if(res.isConnected == true){
 					that.getdata();
 				}
 			});
 			// #endif
-			if (this.platform == 'wx' && (this.homeNavigationCustom > 1)) {
+			if(this.platform=='wx' && (this.homeNavigationCustom>1)){
 				let that = this;
 				that.$nextTick(() => {
 					uni.createSelectorQuery().select('.navigation').boundingClientRect((rect) => {
@@ -671,41 +444,41 @@
 				})
 			}
 		},
-		onShow: function(opt) {
+		onShow:function(opt){
 			console.log('index onshow')
 			this.mid = app.globalData.mid
-			if (this.needRefreshMyaddress) {
+			if(this.needRefreshMyaddress){
 				this.getMyAddress()
 				that.needRefreshMyaddress = false
 			}
-			var indextipstatus = app.globalData.indextipstatus
-			if (!indextipstatus) {
-				this.indextipstatus = false;
-			} else {
-				this.indextipstatus = true;
-			}
+      var indextipstatus = app.globalData.indextipstatus
+      if(!indextipstatus){
+        this.indextipstatus = false;
+      }else{
+        this.indextipstatus = true;
+      }
 			this.getdata()
 		},
 		onPullDownRefresh: function(e) {
-			if (!this.show_nearbyarea && !this.isshowmendianmodal) {
+			if(!this.show_nearbyarea && !this.isshowmendianmodal){
 				this.getdata();
 			}
 		},
-		onPageScroll: function(e) {
-			uni.$emit('onPageScroll', e);
+		onPageScroll: function (e) {
+			uni.$emit('onPageScroll',e);
 		},
 		methods: {
-			wxNavigationBarMenu: function() {
+			wxNavigationBarMenu:function(){
 				var homeNavigationCustom = this.homeNavigationCustom
-				if (this.platform == 'wx' && (homeNavigationCustom > 1)) {
+				if(this.platform=='wx' && (homeNavigationCustom>1)){
 					//胶囊菜单信息
 					this.navigationMenu = wx.getMenuButtonBoundingClientRect()
 				}
 			},
-			toBusiness() {
+			toBusiness(){
 				var url = '/pagesExt/business/clist2';
 				var backurl = encodeURIComponent('/pages/index/index');
-				app.goto(url + '?isindex=1&backurl=' + backurl);
+				app.goto(url+'?isindex=1&backurl='+backurl);
 			},
 			getdata: function() {
 				var that = this;
@@ -723,21 +496,21 @@
 				}
 				that.loading = true;
 				that.checkAreaByShowlevel();
-				var locationCache = app.getLocationCache();
+				var locationCache =  app.getLocationCache();
 				var mendian_isinit = 0;
-				if (locationCache) {
-					if (locationCache.latitude) {
+				if(locationCache){
+					if(locationCache.latitude){
 						this.latitude = locationCache.latitude
 						this.longitude = locationCache.longitude
 					}
-					if (locationCache.area) {
+					if(locationCache.area){
 						this.area = locationCache.area
 						this.curent_address = locationCache.address
 					}
-					if (locationCache.mendian_id) {
+					if(locationCache.mendian_id){
 						this.mendianid = locationCache.mendian_id
 					}
-					if (locationCache.mendian_isinit) {
+					if(locationCache.mendian_isinit){
 						mendian_isinit = locationCache.mendian_isinit
 					}
 				}
@@ -745,34 +518,33 @@
 					id: id,
 					latitude: that.latitude,
 					longitude: that.longitude,
-					area: that.area,
+					area:that.area,
 					select_bid: select_bid,
 					pid: app.globalData.pid,
-					mendian_id: that.mendianid,
-					mendian_isinit: mendian_isinit,
+					mendian_id:that.mendianid,
+					mendian_isinit:mendian_isinit,
 					trid: that.trid,
-					mode: that.opt.mode ? that.opt.mode : ''
+					mode:that.opt.mode?that.opt.mode:''
 				}, function(data) {
 					that.loading = false;
 					if (data.status == 2) {
 						//付费查看
-						app.goto('/pagesExt/pay/pay?fromPage=index&id=' + data.payorderid + '&pageid=' + that
-							.id,
+						app.goto('/pagesExt/pay/pay?fromPage=index&id=' + data.payorderid + '&pageid=' + that.id,
 							'redirect');
 						return;
 					}
 					if (data.status == 1) {
 						var pagecontent = data.pagecontent;
-						var title = data.pageinfo && data.pageinfo.title ? data.pageinfo.title : '';
-						that.title = title;
-
-						if (data.oglist)
+						var title = data.pageinfo && data.pageinfo.title?data.pageinfo.title:'';
+            that.title = title;
+						
+						if(data.oglist)
 							that.oglist = data.oglist;
 
 						that.guanggaopic = data.guanggaopic;
-						if (data.pageinfo) {
-							that.ggsx = true;
-						}
+            if(data.pageinfo){
+              that.ggsx = true;
+            }
 						that.guanggaourl = data.guanggaourl;
 						that.guanggaotype = data.guanggaotype;
 						that.guanggaoparam = data.guanggaoparam;
@@ -783,107 +555,103 @@
 						that.sysset = data.sysset;
 						that.mendian_change = data.mendian_change;
 						var mendian_disable = data.mendian_disable || 0;
-						if (mendian_disable == 1) {
-							app.error('您当前绑定的' + that.t('门店') + '不可用，请尽快切换' + that.t('门店'));
+						if(mendian_disable == 1){
+							app.error('您当前绑定的'+that.t('门店')+'不可用，请尽快切换'+that.t('门店'));
 						}
 						uni.setNavigationBarTitle({
 							title: title
 						});
-						if (that.sysset.mode == 2) {
+						if(that.sysset.mode==2){
 							that.show_location = data.show_location;
 						}
-
-						if (that.sysset.mode == 3) {
+					
+						if(that.sysset.mode==3){
 							that.show_mendian = data.show_mendian;
 							that.area = ''
-							that.curent_address = ''
+							that.curent_address=''
 							that.locationCache.area = ''
 							that.locationCache.address = ''
-							if (data.mendian) {
+							if(data.mendian){
 								that.mendian = data.mendian
 								that.mendianid = data.mendian.id
 								that.locationCache.mendian_id = that.mendian.id
 								that.locationCache.mendian_name = that.mendian.name
 								that.locationCache.latitude = that.latitude
 								that.locationCache.longitude = that.longitude
-								if (that.latitude == '' || that.longitude == '') {
+								if(that.latitude=='' || that.longitude==''){
 									//第一次初始化的默认门店
 									that.locationCache.mendian_isinit = 1;
-								} else {
+								}else{
 									that.locationCache.mendian_isinit = 0;
 								}
-								if (data.mendian_upgrade) {
+								if(data.mendian_upgrade){
 									that.locationCache.mendian_address = that.mendian.address
 									that.locationCache.mendian_name = that.mendian.name
 									that.locationCache.mendian_pic = that.mendian.pic
 									that.locationCache.headimg = that.mendian.headimg
 								}
-								app.setLocationCacheData(that.locationCache, that.cacheExpireTime)
+								app.setLocationCacheData(that.locationCache,that.cacheExpireTime)
 							}
-						} else {
-							app.setLocationCache('mendian_id', 0)
-							app.setLocationCache('mendian_name', '')
+						}else{
+								app.setLocationCache('mendian_id',0)
+								app.setLocationCache('mendian_name','')
 						}
 						//头部定位
-						if (that.latitude && that.longitude) {
-							if (that.sysset.mode == 2 && that.sysset.loc_area_type == 0) {
+						if(that.latitude && that.longitude){
+							if(that.sysset.mode==2 && that.sysset.loc_area_type==0){
 								//当前城市
 								that.checkLocation()
 								that.initCityAreaList()
-							} else if (that.sysset.mode == 2 && that.sysset.loc_area_type == 1) {
+							}else if(that.sysset.mode==2 && that.sysset.loc_area_type==1){
 								//附近地址
 								that.checkLocation()
 							}
 						}
-
+						
 						that.loaded();
 						if (that.latitude == '' && that.longitude == '' && data.needlocation) {
 							app.getLocation(function(res) {
 								that.latitude = res.latitude;
 								that.longitude = res.longitude;
-								if (that.sysset.mode == 2) {
+								if(that.sysset.mode==2){
 									//当前城市
 									that.checkLocation()
-								} else {
+								}else{
 									that.getdata();
-								}
-							}, function(res) {
+								}		
+							},function(res){
 								console.error(res);
 							});
 						}
-						if (data.loc_business_title_color) that.loc_business_title_color = data
-							.loc_business_title_color
+            if(data.loc_business_title_color) that.loc_business_title_color = data.loc_business_title_color
 						if (data.sysset.mode == 1 && data.business) {
 							that.business = data.business;
 							if (select_bid == '')
 								app.setCache('select_bid', data.business.id);
 
-							var juli = app.getDistance(that.longitude, that.latitude, that.business.longitude,
-								that.business.latitude);
-							that.sysset.juli = juli ? juli : 0;
-						} else {
-							var juli = app.getDistance(that.longitude, that.latitude, data.sysset.longitude,
-								data.sysset.latitude);
-							that.sysset.juli = juli ? juli : 0;
+							var juli = app.getDistance(that.longitude, that.latitude, that.business.longitude, that.business.latitude);		
+							that.sysset.juli = 	juli?juli:0;
+						}else{
+							var juli = app.getDistance(that.longitude, that.latitude, data.sysset.longitude, data.sysset.latitude);
+							that.sysset.juli = 	juli?juli:0;
 						}
-
-						if (that.sysset.agent_card) {
-							if (that.sysset.agent_card_info.juli != '')
+						
+						if(that.sysset.agent_card){
+							if(that.sysset.agent_card_info.juli != '')
 								that.agent_juli = that.sysset.agent_card_info.juli + 'km';
 							else {
-								let juli = app.getDistance(that.longitude, that.latitude, that.sysset
-									.agent_card_info.longitude, that.sysset.agent_card_info.latitude);
-								that.agent_juli = juli ? juli + 'km' : '';
+								let juli = app.getDistance(that.longitude, that.latitude, that.sysset.agent_card_info.longitude, that.sysset.agent_card_info.latitude);
+								that.agent_juli = juli?juli + 'km':'';
 							}
 						}
 
-						if (data.show_indextip) {
-							that.show_indextip = data.show_indextip;
-						}
-
+						if(data.show_indextip){
+              that.show_indextip = data.show_indextip;
+            }
+						
 						that.mendian_upgrade = data.mendian_upgrade
 						that.mendian_show_address = data.mendian_show_address
-					} else {
+			 	} else {
 						if (data.msg) {
 							app.alert(data.msg, function() {
 								if (data.url) app.goto(data.url);
@@ -902,16 +670,16 @@
 			closesubqrcode: function() {
 				this.$refs.qrcodeDialog.close();
 			},
-			changePopupAddress: function(status) {
-				this.xdata.popup_address = status;
+			changePopupAddress:function(status){
+					this.xdata.popup_address = status;
 			},
-			setMendianData: function(data) {
-				this.mendian_data = data;
+			setMendianData:function(data){
+					this.mendian_data = data;
 			},
 			//头部定位start 只处理微信小程序，其他端的组件实现
-			checkLocation: function() {
+			checkLocation:function(){
 				var that = this
-				if (that.platform != 'wx') {
+				if(that.platform!='wx'){
 					return;
 				}
 				var loc_area_type = that.sysset.loc_area_type;
@@ -919,126 +687,118 @@
 				var loc_range = that.sysset.loc_range;
 				var locationCache = app.getLocationCache();
 				//缓存为空 或 显示城市和当前地址切换 或 同城和自定义范围切换 或 显示距离发生变化
-				if (!locationCache || !locationCache.address || (locationCache.loc_area_type != loc_area_type ||
-						locationCache.loc_range_type != loc_range_type || locationCache.loc_range != loc_range)) {
-					app.getLocation(function(res) {
-						that.latitude = res.latitude;
-						that.longitude = res.longitude;
-						//如果从当前地址切到当前城市，则重新定位用户位置
-						app.post('ApiAddress/getAreaByLocation', {
-							latitude: that.latitude,
-							longitude: that.longitude
-						}, function(res) {
-							if (res.status == 1) {
-								locationCache.loc_area_type = loc_area_type
-								locationCache.loc_range_type = loc_range_type
-								locationCache.loc_range = loc_range
-								locationCache.latitude = that.latitude
-								locationCache.longitude = that.longitude
-								if (loc_area_type == 0) {
-									if (that.showlevel == 1) {
-										locationCache.address = res.province
-										locationCache.area = res.province + ',' + res.city
-									} else if (that.showlevel == 2) {
-										locationCache.address = res.city
-										locationCache.area = res.province + ',' + res.city
-									} else {
-										locationCache.address = res.city
-										locationCache.area = res.province + ',' + res.city + ',' + res
-											.district
+				if(!locationCache || !locationCache.address || (locationCache.loc_area_type!=loc_area_type || locationCache.loc_range_type!=loc_range_type || locationCache.loc_range!=loc_range)){
+						app.getLocation(function(res) {
+							that.latitude = res.latitude;
+							that.longitude = res.longitude;
+							//如果从当前地址切到当前城市，则重新定位用户位置
+							app.post('ApiAddress/getAreaByLocation', {latitude:that.latitude,longitude:that.longitude}, function(res) {
+								if(res.status==1){
+									locationCache.loc_area_type = loc_area_type
+									locationCache.loc_range_type = loc_range_type
+									locationCache.loc_range = loc_range
+									locationCache.latitude = that.latitude
+									locationCache.longitude = that.longitude
+									if(loc_area_type==0){
+										if(that.showlevel==1){
+											locationCache.address = res.province
+											locationCache.area = res.province+','+res.city
+										}else if(that.showlevel==2){
+											locationCache.address = res.city
+											locationCache.area = res.province+','+res.city
+										}else{
+											locationCache.address = res.city
+											locationCache.area = res.province+','+res.city+','+res.district
+										}
+										that.area = locationCache.area
+										that.curent_address = locationCache.address
+										app.setLocationCacheData(locationCache,that.cacheExpireTime)
+										that.getdata()
+									}else if(loc_area_type==1){
+										locationCache.address = res.landmark
+										locationCache.area = res.province+','+res.city+','+res.district
+										that.area = locationCache.area
+										that.curent_address = locationCache.address
+										app.setLocationCacheData(locationCache,that.cacheExpireTime)
+										that.refreshNearbyPlace();
+										that.getdata()
+									}else{
+										return;
 									}
-									that.area = locationCache.area
-									that.curent_address = locationCache.address
-									app.setLocationCacheData(locationCache, that.cacheExpireTime)
-									that.getdata()
-								} else if (loc_area_type == 1) {
-									locationCache.address = res.landmark
-									locationCache.area = res.province + ',' + res.city + ',' + res
-										.district
-									that.area = locationCache.area
-									that.curent_address = locationCache.address
-									app.setLocationCacheData(locationCache, that.cacheExpireTime)
-									that.refreshNearbyPlace();
-									that.getdata()
-								} else {
-									return;
 								}
-							}
+							})
 						})
-					})
 				}
 			},
-			checkAreaByShowlevel: function() {
-				var that = this
-				if (that.sysset.mode == 2 && that.sysset.loc_range_type == 0) {
+			checkAreaByShowlevel:function(){
+				var that  = this
+				if(that.sysset.mode==2 && that.sysset.loc_range_type==0){
 					var locationCache = app.getLocationCache();
-					if (locationCache && locationCache.area) {
+					if(locationCache && locationCache.area){
 						var area = '';
 						var areaArr = locationCache.area.split(',');
 						var showlevel = that.showlevel
-						if (showlevel == 1 && areaArr.length > 0) {
+						if(showlevel==1 && areaArr.length>0){
 							area = areaArr[0]
-						} else if (showlevel == 2 && areaArr.length > 1) {
-							area = areaArr[0] + ',' + areaArr[1]
-						} else if (showlevel == 3 && areaArr.length > 2) {
-							area = areaArr[0] + ',' + areaArr[1] + ',' + areaArr[2]
+						}else if(showlevel==2 && areaArr.length>1){
+							area = areaArr[0] + ','+areaArr[1]
+						}else if(showlevel==3 && areaArr.length>2){
+							area = areaArr[0] + ','+areaArr[1] + ','+areaArr[2]
 						}
 						that.locationCache.area = area;
-						app.setLocationCache('area', area, that.cacheExpireTime)
+						app.setLocationCache('area',area,that.cacheExpireTime)
 					}
 				}
 			},
-			initCityAreaList: function() {
-				if (this.platform != 'wx') {
+			initCityAreaList:function(){
+				if(this.platform!='wx'){
 					return;
 				}
 				var that = this;
 				//地区加载
-				if (that.arealist.length == 0) {
+				if(that.arealist.length==0){
 					uni.request({
-						url: app.globalData.pre_url + '/static/area.json',
+						url: app.globalData.pre_url+'/static/area.json',
 						data: {},
 						method: 'GET',
-						header: {
-							'content-type': 'application/json'
-						},
+						header: { 'content-type': 'application/json' },
 						success: function(res2) {
-							if (that.showlevel < 3) {
+							if(that.showlevel<3){
 								var newlist = [];
 								var arealist = res2.data
-								for (var i in arealist) {
+								for(var i in arealist){
 									var item1 = arealist[i]
-									if (that.showlevel == 2) {
+									if(that.showlevel==2){
 										var children = item1.children //市
 										var newchildren = [];
-										for (var j in children) {
+										for(var j in children){
 											var item2 = children[j]
 											item2.children = []; //去掉三级-县的数据
 											newchildren.push(item2)
 										}
 										item1.children = newchildren
-									} else {
+									}else{
 										item1.children = []; ////去掉二级-市的数据
 									}
 									newlist.push(item1)
 								}
 								that.arealist = newlist
-							} else {
+							}else{
 								that.arealist = res2.data
 							}
 						}
 					});
 				}
 			},
-			areachange: function(e) {
-				if (this.platform != 'wx') {
+			areachange:function(e){
+				if(this.platform!='wx'){
 					return;
 				}
 				var that = this
 				const value = e.detail.value
 				var area_name = [];
 				var showarea = ''
-				for (var i = 0; i < that.showlevel; i++) {
+				for(var i=0;i<that.showlevel;i++){
 					area_name.push(value[i].text)
 					showarea = value[i].text
 				}
@@ -1048,33 +808,33 @@
 				var locationCache = app.getLocationCache()
 				locationCache.area = that.area
 				locationCache.address = showarea
-				if (that.sysset.loc_area_type == 0) {
+				if(that.sysset.loc_area_type==0){
 					//获取地址中心地标
 					app.post('ApiAddress/addressToZuobiao', {
-						address: area_name.join('')
+						address:area_name.join('')
 					}, function(resp) {
 						that.loading = false
-						if (resp.status == 1) {
+						if(resp.status==1){
 							that.latitude = resp.latitude
 							that.longitude = resp.longitude
 							locationCache.latitude = that.latitude
 							locationCache.longitude = that.longitude
-							app.setLocationCacheData(locationCache, that.cacheExpireTime)
+							app.setLocationCacheData(locationCache,that.cacheExpireTime)
 							that.getdata();
-						} else {
+						}else{
 							app.error('地址解析错误');
 						}
 					})
 				}
 			},
-			closeNearbyBox: function() {
-				if (this.platform != 'wx') {
+			closeNearbyBox:function(){
+				if(this.platform!='wx'){
 					return;
 				}
 				this.show_nearbyarea = false
 			},
-			showNearbyBox: function() {
-				if (this.platform != 'wx') {
+			showNearbyBox:function(){
+				if(this.platform!='wx'){
 					return;
 				}
 				var that = this
@@ -1082,54 +842,54 @@
 				this.placekeyword = ''
 				this.suggestionplacelist = []
 				var nearbylist = app.getLocationCache('poilist');
-				if (!nearbylist) {
+				if(!nearbylist){
 					nearbylist = [];
 				}
-				if (nearbylist && nearbylist.length > 0) {
+				if(nearbylist && nearbylist.length>0){
 					this.nearbyplacelist = nearbylist
 				}
 				//获取我的收货地址
-				if (app.globalData.mid) {
+				if(app.globalData.mid){
 					that.loading = true
 					that.getMyAddress()
 				}
 			},
-			changeAddress: function() {
-				if (this.platform != 'wx') {
+			changeAddress:function(){
+				if(this.platform!='wx'){
 					return;
 				}
 				this.ischangeaddress = true
 			},
-			addMyAddress: function(e) {
-				if (this.platform != 'wx') {
+			addMyAddress:function(e){
+				if(this.platform!='wx'){
 					return;
 				}
 				this.needRefreshMyaddress = true;
 				app.goto("/pagesB/address/addressadd?type=1")
 			},
-			getMyAddress: function() {
-				if (this.platform != 'wx') {
+			getMyAddress:function(){
+				if(this.platform!='wx'){
 					return;
 				}
 				var that = this;
 				that.loading = true
 				app.post('ApiAddress/address', {
-					type: 1
+					type:1
 				}, function(resp) {
 					that.loading = false
-					if (resp.status == 1) {
+					if(resp.status==1){
 						that.myaddresslist = resp.data
 					}
 				})
 			},
-			cancelChangeAddress: function() {
-				if (this.platform != 'wx') {
+			cancelChangeAddress:function(){
+				if(this.platform!='wx'){
 					return;
 				}
 				this.ischangeaddress = false
 			},
-			refreshAddress: function(e) {
-				if (this.platform != 'wx') {
+			refreshAddress:function(e){
+				if(this.platform!='wx'){
 					return;
 				}
 				var that = this
@@ -1141,18 +901,17 @@
 					app.post('ApiAddress/getAreaByLocation', {
 						latitude: latitude,
 						longitude: longitude,
-						type: 1
+						type:1
 					}, function(resp) {
 						that.loading = false
-						if (resp.status == 1) {
+						if(resp.status==1){
 							that.latitude = latitude
 							that.longitude = longitude
 							var data = resp.data
 							that.curent_address = data.address_reference.landmark
 							that.nearbyplacelist = data.pois
 							var locationCache = app.getLocationCache();
-							locationCache.area = data.address_component.province + ',' + data
-								.address_component.city + ',' + data.address_component.district
+							locationCache.area = data.address_component.province+','+data.address_component.city+','+data.address_component.district
 							locationCache.address = that.curent_address
 							locationCache.latitude = latitude
 							locationCache.longitude = longitude
@@ -1162,18 +921,18 @@
 							that.show_nearbyarea = false
 						}
 					})
-				}, function(res) {
+				},function(res){
 					console.error(res);
 				});
 			},
-			showAllAddress: function() {
-				if (this.platform != 'wx') {
+			showAllAddress:function(){
+				if(this.platform!='wx'){
 					return;
 				}
-				this.isshowalladdress = this.isshowalladdress ? false : true
+				this.isshowalladdress = this.isshowalladdress?false:true
 			},
-			chooseMyAddress: function(e) {
-				if (this.platform != 'wx') {
+			chooseMyAddress:function(e){
+				if(this.platform!='wx'){
 					return;
 				}
 				var that = this
@@ -1182,20 +941,20 @@
 				that.curent_address = info.address
 				that.latitude = info.latitude
 				that.longitude = info.longitude
-
+				
 				var locationCache = app.getLocationCache();
-				locationCache.area = info.province + ',' + info.city + ',' + info.district
+				locationCache.area = info.province+','+info.city+','+info.district
 				locationCache.address = info.address
 				locationCache.latitude = info.latitude
 				locationCache.longitude = info.longitude
-				app.setLocationCacheData(locationCache, that.cacheExpireTime)
-
+				app.setLocationCacheData(locationCache,that.cacheExpireTime)
+				
 				that.refreshNearbyPlace();
 				that.getdata()
 				that.show_nearbyarea = false
 			},
-			chooseNearbyAddress: function(e) {
-				if (this.platform != 'wx') {
+			chooseNearbyAddress:function(e){
+				if(this.platform!='wx'){
 					return;
 				}
 				var that = this
@@ -1205,17 +964,17 @@
 				that.latitude = info.location.lat
 				that.longitude = info.location.lng
 				var locationCache = app.getLocationCache();
-				locationCache.area = info.ad_info.province + ',' + info.ad_info.city + ',' + info.ad_info.district
+				locationCache.area = info.ad_info.province+','+info.ad_info.city+','+info.ad_info.district
 				locationCache.address = info.title
 				locationCache.latitude = info.location.lat
 				locationCache.longitude = info.location.lng
-				app.setLocationCacheData(locationCache, that.cacheExpireTime)
+				app.setLocationCacheData(locationCache,that.cacheExpireTime)
 				that.refreshNearbyPlace();
 				that.getdata()
 				that.show_nearbyarea = false
 			},
-			chooseSuggestionAddress: function(e) {
-				if (this.platform != 'wx') {
+			chooseSuggestionAddress:function(e){
+				if(this.platform!='wx'){
 					return;
 				}
 				var that = this
@@ -1225,64 +984,64 @@
 				that.latitude = info.location.lat
 				that.longitude = info.location.lng
 				var locationCache = app.getLocationCache();
-				locationCache.area = info.province + ',' + info.city + ',' + info.district
+				locationCache.area = info.province+','+info.city+','+info.district
 				locationCache.address = info.title
 				locationCache.latitude = info.location.lat
 				locationCache.longitude = info.location.lng
-				app.setLocationCacheData(locationCache, that.cacheExpireTime)
+				app.setLocationCacheData(locationCache,that.cacheExpireTime)
 				that.refreshNearbyPlace();
 				that.getdata()
 				that.show_nearbyarea = false
 			},
-			refreshNearbyPlace: function(latitude = '', longitude = '') {
-				if (this.platform != 'wx') {
+			refreshNearbyPlace:function(latitude='',longitude=''){
+				if(this.platform!='wx'){
 					return;
 				}
 				var that = this
-				if (latitude == '' && longitude == '') {
+				if(latitude=='' && longitude==''){
 					latitude = that.latitude
 					longitude = that.longitude
 				}
-				if (latitude && longitude) {
+				if(latitude && longitude){
 					that.loading = true;
 					app.post('ApiAddress/getAreaByLocation', {
 						latitude: latitude,
 						longitude: longitude,
-						type: 1
+						type:1
 					}, function(resp) {
 						that.loading = false
-						if (resp.status == 1) {
+						if(resp.status==1){
 							var data = resp.data
 							that.nearbyplacelist = data.pois
-							app.setLocationCache('poilist', that.nearbyplacelist, that.cacheExpireTime);
+							app.setLocationCache('poilist',that.nearbyplacelist,that.cacheExpireTime);
 						}
 					})
 				}
 			},
-			placekeywordInput: function(e) {
-				if (this.platform != 'wx') {
+			placekeywordInput:function(e){
+				if(this.platform!='wx'){
 					return;
 				}
 				this.placekeyword = e.detail.value
 			},
-			searchPlace: function(e) {
-				if (this.platform != 'wx') {
+			searchPlace:function(e){
+				if(this.platform!='wx'){
 					return;
 				}
 				var that = this
-				if (that.placekeyword == '') {
+				if(that.placekeyword==''){
 					that.suggestionplacelist = []
 					return;
 				}
 				var locationCache = app.getLocationCache();
-
+				
 				var region = '';
-				if (locationCache) {
-					if (locationCache.area) {
+				if(locationCache){
+					if(locationCache.area){
 						var areaArr = locationCache.area.split(',')
-						if (areaArr.length == 2) {
+						if(areaArr.length==2){
 							region = areaArr[1]
-						} else if (areaArr.length == 1) {
+						}else if(areaArr.length==1){
 							region = areaArr[0]
 						}
 					}
@@ -1291,48 +1050,48 @@
 				app.post('ApiAddress/suggestionPlace', {
 					latitude: locationCache.latitude,
 					longitude: locationCache.longitude,
-					region: region,
-					keyword: that.placekeyword
+					region:region,
+					keyword:that.placekeyword
 				}, function(resp) {
 					that.loading = false
-					if (resp.status == 1) {
+					if(resp.status==1){
 						that.suggestionplacelist = resp.data
 					}
 				})
 			},
 			//头部定位end
-
+			
 			//门店模式start
-			showMendianModal: function() {
-				if (this.platform != 'wx') {
+			showMendianModal:function(){
+				if(this.platform!='wx'){
 					return;
 				}
 				var that = this;
-				if (that.mendianlist.length > 0) {
+				if(that.mendianlist.length>0){
 					that.isshowmendianmodal = true
-				} else {
+				}else{
 					app.post('ApiMendian/mendianlist', {
 						latitude: that.latitude,
 						longitude: that.longitude,
 					}, function(resp) {
 						that.loading = false
-						if (resp.status == 1) {
+						if(resp.status==1){
 							that.mendianlist = resp.data
 							that.isshowmendianmodal = true
-						} else {
+						}else{
 							app.error(resp.msg);
 						}
 					})
 				}
 			},
-			hideMendianModal: function() {
-				if (this.platform != 'wx') {
+			hideMendianModal:function(){
+				if(this.platform!='wx'){
 					return;
 				}
 				this.isshowmendianmodal = false
 			},
-			changeMendian: function(e) {
-				if (this.platform != 'wx') {
+			changeMendian:function(e){
+				if(this.platform!='wx'){
 					return;
 				}
 				var that = this;
@@ -1342,46 +1101,46 @@
 				that.mendian = that.mendianlist[index]
 				that.locationCache.mendian_id = that.mendian.id
 				that.locationCache.mendian_name = that.mendian.name
-				app.setLocationCache('mendian_id', that.mendian.id, that.cacheExpireTime)
-				app.setLocationCache('mendian_name', that.mendian.name, that.cacheExpireTime)
-				app.setLocationCache('mendian_isinit', 0)
+				app.setLocationCache('mendian_id',that.mendian.id,that.cacheExpireTime)
+				app.setLocationCache('mendian_name',that.mendian.name,that.cacheExpireTime)
+				app.setLocationCache('mendian_isinit',0)
 				that.isshowmendianmodal = false
 				that.getdata()
 			},
 			//门店模式end
-			pagescroll: function(e) {
-				uni.$emit('onPageScroll', e.detail);
+			pagescroll:function(e){
+				uni.$emit('onPageScroll',e.detail);
 			},
-			closeindextip: function(e) {
-				var that = this;
-				that.indextipstatus = true;
-				app.globalData.indextipstatus = true;
-			},
-			callphone: function(e) {
+      closeindextip:function(e){
+        var that = this;
+        that.indextipstatus = true;
+        app.globalData.indextipstatus = true;
+      },
+			callphone:function(e) {
 				var phone = e.currentTarget.dataset.phone;
 				uni.makePhoneCall({
 					phoneNumber: phone,
-					fail: function() {}
+					fail: function () {
+					}
 				});
 			},
-			openLocation: function(e) {
+			openLocation:function(e){
 				var latitude = parseFloat(e.currentTarget.dataset.latitude);
 				var longitude = parseFloat(e.currentTarget.dataset.longitude);
 				var address = e.currentTarget.dataset.address;
 				uni.openLocation({
-					latitude: latitude,
-					longitude: longitude,
-					name: address,
-					scale: 13
+				 latitude:latitude,
+				 longitude:longitude,
+				 name:address,
+				 scale: 13
 				})
 			},
-		}
 	}
+}
 </script>
-<style lang="scss">
+<style>
 	@import "./location.css";
-
-	.pageContainer {
+	.pageContainer{
 		position: absolute;
 		width: 100%;
 		/* #ifndef MP-ALIPAY */
@@ -1390,9 +1149,8 @@
 		/* #ifdef MP-ALIPAY */
 		height: 100%;
 		/* #endif */
-
+		
 	}
-
 	.topR {
 		flex: 1;
 		display: -webkit-box;
@@ -1500,29 +1258,27 @@
 		color: #fff;
 		padding: 0 10rpx
 	}
-
 	.bobaobox_bottom {
 		position: fixed;
 		bottom: calc(env(safe-area-inset-bottom) + 150rpx);
 		left: 0;
 		right: 0;
-		width: 470rpx;
-		margin: 0 auto;
+		width:470rpx;
+		margin:0 auto;
 		z-index: 10;
 		background: rgba(0, 0, 0, 0.6);
 		border-radius: 30rpx;
 		color: #fff;
 		padding: 0 10rpx
 	}
-
-	@supports (bottom: env(safe-area-inset-bottom)) {
+	@supports (bottom: env(safe-area-inset-bottom)){
 		.bobaobox_bottom {
 			position: fixed;
 			bottom: calc(env(safe-area-inset-bottom) + 150rpx);
 			left: 0;
 			right: 0;
-			width: 470rpx;
-			margin: 0 auto;
+			width:470rpx;
+			margin:0 auto;
 			z-index: 10;
 			background: rgba(0, 0, 0, 0.6);
 			border-radius: 30rpx;
@@ -1536,7 +1292,7 @@
 		background: #fff;
 		position: fixed;
 		z-index: 99;
-		padding-bottom: 10px
+		padding-bottom:10px
 	}
 
 	.navcontent {
@@ -1603,7 +1359,7 @@
 		font-size: 24rpx;
 		border-radius: 0 10rpx 10rpx 10rpx;
 		overflow: hidden;
-		box-shadow: 0 0 8rpx 0px rgba(0,0,0,0.3);
+		box-shadow: 0 0 8rpx 0px rgb(0 0 0 / 30%);
 	}
 
 	.agent-card .row1 {
@@ -1622,7 +1378,6 @@
 		color: #666;
 		line-height: 180%;
 	}
-
 	.agent-card .right {
 		align-items: center;
 		padding-right: 10rpx;
@@ -1679,371 +1434,38 @@
 		position: absolute;
 		right: 0;
 	}
-
+	
 	/* 多商户切换 */
-	.header {
+	.header{
 		position: relative;
 		padding: 30rpx;
 	}
-
-	.header_title {
+	.header_title{
 		color: #333;
 		font-weight: 700;
 		font-size: 35rpx;
 	}
-
-	.header_detail {
+	.header_detail{
 		height: 25rpx;
 		width: 25rpx;
 		margin-left: 15rpx;
 		margin-top: 5rpx;
 	}
-
-	.header_address {
+	
+	.header_address{
 		font-size: 24rpx;
 		color: #999;
 		margin-top: 20rpx;
 	}
-
-	.mendianupbg {
-		position: absolute;
-		height: 300rpx;
-		width: 100%;
-		top: 0
-	}
-
-	.mendianup {
-		display: flex;
-		padding: 20rpx;
-		align-items: center;
-		position: absolute;
-		height: 170rpx;
-		color: #fff;
-		width: 100%;
-	}
-
-	.mendianup .left {
-		width: 100%;
-		height: 100%;
-		justify-content: space-around;
-	}
-
-	.mendianup .left .f1 {
-		width: 100%;
-	}
-
-	.mendianup .left .mendian-name-text {
-		font-size: 36rpx;
-		line-height: 50rpx;
-		width: auto;
-		max-width: 78%;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-
-	.mendianup .left .mendian-switch-view {
-		font-size: 24rpx;
-		margin-left: 30rpx;
-		background: #fafafa;
-		border-radius: 30rpx;
-		padding: 6rpx 18rpx;
-		font-weight: bold;
-	}
-
-	.mendianup .left .f2 {
-		display: flex;
-		align-items: center;
-	}
-
-	.mendianup .left .f2 .mendian-address-view {
-		width: 100%;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-
-	.mendianup .left .f2 image {
-		width: 24rpx;
-		height: 24rpx;
-	}
-
-	/deep/ .header-location-weixin .header-address .uni-data-tree-dialog {
-		padding-bottom: 180rpx !important;
-	}
+	.mendianupbg{position: absolute;height: 300rpx; width: 100%;top:0 }
+	.mendianup{ display: flex;padding:20rpx;align-items: center;position: absolute; height:170rpx;color: #fff; width: 100%;}	
+	.mendianup .left{ width: 100%;height:100%;justify-content: space-around;}
+	.mendianup .left .f1{width: 100%;}
+	.mendianup .left .mendian-name-text{font-size: 36rpx;line-height:50rpx;width: auto;max-width: 78%;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}
+	.mendianup .left .mendian-switch-view{font-size: 24rpx;margin-left: 30rpx;background: #fafafa;border-radius: 30rpx;padding: 6rpx 18rpx;font-weight: bold;}
+	.mendianup .left .f2{display: flex;align-items: center;}
+	.mendianup .left .f2 .mendian-address-view{width: 100%;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}
+	.mendianup .left .f2 image{width:24rpx; height:24rpx;}
 	
-	.index-content {
-		
-		&-header {
-			background: #fffdfd;
-			
-			&::after {
-				content: ' ';
-				position: absolute;
-				left: 0;
-				top: 0;
-				right: 0;
-				background-image: linear-gradient(to bottom, #b50100, #e40d10, #fffdfd);
-				height: 110px;
-				z-index: 0;
-			}
-			
-			&-tabs {
-				padding-top: 10px;
-				position: relative;
-				z-index: 10;
-				
-				&-right {
-					position: absolute;
-					right: 0;
-					bottom: 0;
-					
-					&-bg {
-						width: 40vw;
-						transform: translate(0, 10px);
-					}
-					
-					&-text {
-						height: 44px;
-						position: absolute;
-						right: 10px;
-						bottom: 0;
-					}
-				}
-			}
-		
-			&-search {
-				position: relative;
-				z-index: 10;
-				margin: 6px 0;
-				padding: 10px;
-				
-				/deep/ .u-search__content{
-					border-radius: 8px !important;
-				}
-				
-				/deep/ .u-search__action {
-					position: absolute;
-					right: 10px;
-					padding-right: 6px;
-					line-height: 34px;
-					color: #d12230;
-				}
-			}
-			
-			&-types {
-				position: relative;
-				
-				&-item {
-					width: 20%;
-					float: left;
-					text-align: center;
-					position: relative;
-					z-index: 10;
-					
-					&-icon {
-						&-img {
-							width: 40px;
-							height: 40px;
-						}
-					}
-					
-					&-text {
-						font-size: 12px;
-						display: inline-block;
-						padding: 0 6px;
-						line-height: 20px;
-						border-radius: 10px;
-						font-family: '黑体';
-					}
-					
-					&.active {
-						margin-top: -4px;
-						.index-content-header-types-item-icon {
-							&-img {
-								width: 44px;
-								height: 44px;
-							}
-						}
-						
-						.index-content-header-types-item-text {
-							background-color: red;
-							color: #fff;
-						}
-					}
-				}
-				
-				&-bg {
-					position: absolute;
-					left: 0;
-					right: 0;
-					bottom: -6px;
-					
-					&-img {
-						width: 100%;
-					}
-				}
-			}
-		}
-		
-		&-banner {
-			background-color: #eeedf3;
-			padding-bottom: 5px;
-			
-			&-img {
-				width: calc(100% - 20px);
-				margin: 10px 10px 0;
-			}
-			
-			&-tabs {
-				/deep/ .u-tabs {
-					.u-tabs__wrapper__nav__item:nth-child(2) {
-						.u-tabs__wrapper__nav__item__text {
-							color: #e42c27 !important;
-						}
-					}
-					.u-tabs__wrapper__nav__item:nth-child(4) {
-						.u-tabs__wrapper__nav__item__text {
-							color: #ee7e43 !important;
-						}
-					}
-					.u-tabs__wrapper__nav__item:nth-child(6) {
-						.u-tabs__wrapper__nav__item__text {
-							color: #e42c27 !important;
-						}
-					}
-					.u-tabs__wrapper__nav__line {
-						bottom: 5px !important;
-					}
-				}
-			}
-		}
-		
-		&-three {
-			padding: 10px;
-			
-			&-item {
-				background-color: #fff1f1;
-				text-align: center;
-				padding: 10px 0;
-				
-				&-name {
-					font-size: 16px;
-					font-weight: bold;
-					font-family: '黑体';
-				}
-				
-				&-icon {
-					margin: 10px 0;
-					
-					&-img {
-						height: 54px;
-					}
-				}
-				
-				&-price {
-					display: inline-block;
-					
-					/deep/ .u-tag--primary {
-						border-width: 0 !important;
-						background-color: transparent !important;
-						background-image: linear-gradient(135deg, #f3ba0d, #f30a0a);
-						box-shadow: none !important;
-					}
-				}
-			}
-		}
-		
-		&-card {
-			margin: 0 10px 10px;
-			padding: 5px;
-			background-image: linear-gradient(45deg, #8c49f1, #b026e4);
-			border-radius: 6px;
-			
-			&-title {
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				margin-bottom: 10px;
-				
-				&-item {
-					display: flex;
-					align-items: center;
-					
-					&-logo {
-						height: 16px;
-					}
-					
-					&-title {
-						font-size: 18px;
-						color: #f9f6f7;
-						font-family: '黑体';
-						margin-left: 15px;
-						position: relative;
-						
-						&::after {
-							content: ' ';
-							position: absolute;
-							left: -10px;
-							top: 5px;
-							height: 16px;
-							width: 1px;
-							background-color: #f9f6f7;
-						}
-						
-						& .big {
-							font-size: 22px;
-							color: #fffba4;
-						}
-					}
-					
-					&-go {
-						height: 24px;
-					}
-				}
-			}
-			
-			&-boxs {
-				.u-row {
-					margin: 5px 0;
-				}
-				
-				.u-row:last-of-type {
-					margin-bottom: 0;
-				}
-				
-				&-img {
-					width: 100%;
-				}
-				
-				.u-col {
-					position: relative;
-				}
-				
-				&-live {
-					position: absolute;
-					left: 5px;
-					bottom: 5px;
-					color: #fff;
-					
-					&-red {
-						display: inline-block;
-						background-color: #fd0238;
-						border-radius: 6px;
-						font-size: 10px;
-						line-height: 16px;
-						padding: 0 2px;
-						white-space: nowrap;
-						font-family: '黑体';
-					}
-					
-					&-name {
-						font-size: 12px;
-					}
-				}
-			}
-		}
-		
-		
-	}
+	/deep/ .header-location-weixin .header-address .uni-data-tree-dialog{padding-bottom: 180rpx !important;}
 </style>
