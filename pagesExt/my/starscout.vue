@@ -324,5 +324,6 @@ export default {
   align-items: center;
   justify-content: center;
   transform: scale(0.8);
+  white-space: nowrap;
 }
 </style>

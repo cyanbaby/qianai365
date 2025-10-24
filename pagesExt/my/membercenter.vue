@@ -16,7 +16,7 @@
         <view class="header">
             <view class="header-content">
                 <view class="avatar">
-                    <u-avatar src="/static/img/index-content-card-boxs-img-3.png" size="60"></u-avatar>
+                    <u-avatar src="/static/img/index-content-card-boxs-img-3.png" size="60" mode="aspectFill"></u-avatar>
                 </view>
                 <view class="info">
                     <view class="name">
@@ -533,7 +533,7 @@ export default {
 
         text {
             font-family: '黑体';
-            font-size: 50px;
+            font-size: 5rem;
             color: #f4e1b6;
             text-shadow: 0 5px 3px rgba(0, 0, 0, 0.5);
         }

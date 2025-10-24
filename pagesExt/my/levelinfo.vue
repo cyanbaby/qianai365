@@ -1,584 +1,667 @@
 <template>
-  <view class="container">
-    <view
-      class="page"
-      :style="{
-        backgroundImage: `linear-gradient(-135deg, ${activeTab.backgroundColor1} 0%, ${activeTab.backgroundColor2} 100%)`
-      }">
-      <view class="header">
-        <u-navbar
-          :safeAreaInsetTop="false"
-          :placeholder="false"
-          @rightClick="rightClick"
-          autoBack
-          leftIconColor="#fff"
-          height="52"
-          :bgColor="`rgba(190, 190, 190, ${headerOpacity})`">
-          <template #center>
-            <u-tabs
-              :list="tabs"
-              keyName="tabLabel"
-              :activeStyle="{ color: '#fff' }"
-              :inactiveStyle="{ color: 'rgba(255, 255, 255, 0.85)' }"
-              lineColor="#fff"
-              @click="tabsClick"></u-tabs>
-          </template>
-          <template #right>
-            <view>
-              <view v-show="activeIndex == 5">
-                <navigator url="/pagesExt/my/starscout">
-                  <image mode="heightFix" :src="'/static/img/vip-title-right-star.png'" style="height: 40px;" />
-                </navigator>
-              </view>
+    <view class="container">
+        <view
+            class="page"
+            :style="{
+                backgroundImage: `linear-gradient(-135deg, ${activeTab.backgroundColor1} 0%, ${activeTab.backgroundColor2} 100%)`
+            }">
+            <view class="bg">
+                <image mode="widthFix" :src="'/static/img/vip-page-bg.png'" style="width: 100%" />
             </view>
-          </template>
-        </u-navbar>
-      </view>
-      <view style="height: 44px"></view>
-      <view class="vip-content">
-        <view class="card">
-          <view class="card-cat">
-            <u-transition v-for="(item, i) in tabs" :show="i === activeIndex" mode="fade" :key="i">
-              <image class="img" mode="widthFix" :src="item.catImg" v-if="i === activeIndex" />
-            </u-transition>
-          </view>
-          <view class="p">
-            <text style="margin-right: 2px">有效期至2025.10.15</text>
-            <u-icon name="info-circle" color="#fff" size="12"></u-icon>
-          </view>
-          <view class="flex-row">
-            <view class="h1">{{ activeTab.roleLabel }}</view>
-            <view class="card-daren">达人</view>
-          </view>
-          <view class="card-level-imgs flex-row">
-            <image
-              class="img"
-              mode="widthFix"
-              :class="{ active: i < activeTab.level }"
-              src="/static/img/diamond.png"
-              alt=""
-              v-for="(item, i) in 5"
-              :key="i" />
-          </view>
-          <view class="flex-row">
-            <view v-cloak>{{ activeTab.count }} / {{ activeTab.total }}</view>
-            <view class="card-role flex-row">
-              <text v-cloak>{{ activeTab.roleName }}</text>
-              <u-icon name="arrow-right" color="#fff" size="12"></u-icon>
+            <view class="header">
+                <u-navbar
+                    :safeAreaInsetTop="false"
+                    :placeholder="false"
+                    @rightClick="rightClick"
+                    autoBack
+                    leftIconColor="#fff"
+                    height="52"
+                    :bgColor="`rgba(190, 190, 190, ${headerOpacity})`">
+                    <template #center>
+                        <u-tabs
+                            :list="tabs"
+                            keyName="tabLabel"
+                            :activeStyle="{ color: '#fff' }"
+                            :inactiveStyle="{ color: 'rgba(255, 255, 255, 0.85)' }"
+                            lineColor="#fff"
+                            @click="tabsClick"></u-tabs>
+                    </template>
+                    <template #right>
+                        <view>
+                          <!-- {{ activeIndex }} -->
+                            <view v-show="activeIndex == 5" class="star">
+                                <navigator url="/pagesExt/my/starscout">
+                                    <image
+                                        mode="heightFix"
+                                        :src="'/static/img/vip-title-right-star.png'"
+                                        style="height: 40px" />
+                                </navigator>
+                            </view>
+                        </view>
+                    </template>
+                </u-navbar>
             </view>
-            <view>
-              <view class="card-upgrade">
-                <u-button size="mini" text="去升级" hairline></u-button>
-              </view>
+            <view style="height: 44px"></view>
+            <view class="vip-content">
+                <view class="card">
+                    <view class="card-cat">
+                        <u-transition v-for="(item, i) in tabs" :show="i === activeIndex" mode="fade" :key="i">
+                            <image class="img" mode="widthFix" :src="item.catImg" v-if="i === activeIndex" />
+                        </u-transition>
+                    </view>
+                    <view class="p">
+                        <text style="margin-right: 2px">有效期至2025.10.15</text>
+                        <u-icon name="info-circle" color="#fff" size="12"></u-icon>
+                    </view>
+                    <view class="flex-row">
+                        <view class="h1">{{ activeTab.roleLabel }}</view>
+                        <view class="card-daren">达人</view>
+                    </view>
+                    <view class="card-level-imgs flex-row">
+                        <image
+                            class="img"
+                            mode="widthFix"
+                            :class="{ active: i < activeTab.level }"
+                            src="/static/img/diamond.png"
+                            alt=""
+                            v-for="(item, i) in 5"
+                            :key="i" />
+                    </view>
+                    <view class="flex-row">
+                        <view v-cloak>{{ activeTab.count }} / {{ activeTab.total }}</view>
+                        <view class="card-role flex-row">
+                            <text v-cloak>{{ activeTab.roleName }}</text>
+                            <u-icon name="arrow-right" color="#fff" size="12"></u-icon>
+                        </view>
+                        <view>
+                            <view class="card-upgrade">
+                                <u-button size="mini" text="去升级" hairline></u-button>
+                            </view>
+                        </view>
+                    </view>
+                    <view>
+                        <view class="progress">
+                            <progress
+                                :percent="activeTab.progress"
+                                :activeColor="activeTab.progressColor"
+                                :show-info="false"
+                                stroke-width="4"
+                                :border-radius="4"
+                                backgroundColor="rgba(0, 0, 0, 0.3)" />
+                        </view>
+                    </view>
+                </view>
+                <view style="margin: 10px; font-size: 14px">
+                    <view class="flex-row" style="justify-content: space-between">
+                        <view>开通签约达人解锁更多权益</view>
+                        <view class="sign">
+                            <u-button size="small" text="去签约" hairline></u-button>
+                        </view>
+                    </view>
+                </view>
+                <view class="introduce" :class="{ 'introduce-active': activeTab.showActivity }">
+                    <!-- 介绍标题 -->
+                    <view class="introduce-title">
+                        <view class="h3">
+                            <text v-if="activeTab.showActivity">活动中心</text>
+                            <text v-else>{{ activeTab.roleLabel }}专享福利</text>
+                        </view>
+                        <image class="img" mode="heightFix" :src="activeTab.titleBg" alt="" />
+                    </view>
+                    <!-- 活动中心 -->
+                    <view class="introduce-item">
+                        <view v-if="activeTab.showActivity" class="introduce-active-content">
+                            <view class="introduce-active-box">
+                                <view
+                                    class="introduce-active-box-tabs"
+                                    :style="{ '--activeColor': activeTab.backgroundColor1 }">
+                                    <u-row>
+                                        <u-col span="4" textAlign="center" @click="activeTab.activityIndex = 0">
+                                            <view
+                                                class="introduce-active-box-tab-item"
+                                                :class="{ active: activeTab.activityIndex === 0 }">
+                                                拉新活动
+                                            </view>
+                                        </u-col>
+                                        <u-col span="4" textAlign="center" @click="activeTab.activityIndex = 1">
+                                            <view
+                                                class="introduce-active-box-tab-item"
+                                                :class="{ active: activeTab.activityIndex === 1 }">
+                                                签到活动
+                                            </view>
+                                        </u-col>
+                                        <u-col span="4" textAlign="center" @click="activeTab.activityIndex = 2">
+                                            <view
+                                                class="introduce-active-box-tab-item"
+                                                :class="{ active: activeTab.activityIndex === 2 }">
+                                                GMV活动
+                                            </view>
+                                        </u-col>
+                                    </u-row>
+                                </view>
+                                <!-- 拉新活动 -->
+                                <view class="introduce-active-box-content" v-if="activeTab.activityIndex === 0">
+                                    <u-row>
+                                        <u-col span="4" textAlign="center">
+                                            <view class="introduce-active-box-content-item">
+                                                <view class="red">100</view>
+                                                <view class="small">今日拉新</view>
+                                                <view>
+                                                    <view class="tag">
+                                                        <text>￥</text>
+                                                        <text class="big">500.1</text>
+                                                    </view>
+                                                </view>
+                                            </view>
+                                        </u-col>
+                                        <u-col span="4" textAlign="center">
+                                            <view class="introduce-active-box-content-item">
+                                                <view class="red">612</view>
+                                                <view class="small">当月拉新</view>
+                                                <view>
+                                                    <view class="tag">
+                                                        <text>￥</text>
+                                                        <text class="big">600.2</text>
+                                                    </view>
+                                                </view>
+                                            </view>
+                                        </u-col>
+                                        <u-col span="4" textAlign="center">
+                                            <view class="introduce-active-box-content-item">
+                                                <view class="red">999</view>
+                                                <view class="small">上月拉新</view>
+                                                <view>
+                                                    <view class="tag">
+                                                        <text>￥</text>
+                                                        <text class="big">800.1</text>
+                                                    </view>
+                                                </view>
+                                            </view>
+                                        </u-col>
+                                    </u-row>
+                                </view>
+                                <!-- 签到活动 -->
+                                <view class="introduce-active-box-content" v-if="activeTab.activityIndex === 1">
+                                    <u-row>
+                                        <u-col span="4" textAlign="center">
+                                            <view class="introduce-active-box-content-item">
+                                                <view class="red">100</view>
+                                                <view class="small">今日签到</view>
+                                                <view>
+                                                    <view class="tag">
+                                                        <text>￥</text>
+                                                        <text class="big">500.1</text>
+                                                    </view>
+                                                </view>
+                                            </view>
+                                        </u-col>
+                                        <u-col span="4" textAlign="center">
+                                            <view class="introduce-active-box-content-item">
+                                                <view class="red">612</view>
+                                                <view class="small">当月签到</view>
+                                                <view>
+                                                    <view class="tag">
+                                                        <text>￥</text>
+                                                        <text class="big">600.2</text>
+                                                    </view>
+                                                </view>
+                                            </view>
+                                        </u-col>
+                                        <u-col span="4" textAlign="center">
+                                            <view class="introduce-active-box-content-item">
+                                                <view class="red">999</view>
+                                                <view class="small">上月签到</view>
+                                                <view>
+                                                    <view class="tag">
+                                                        <text>￥</text>
+                                                        <text class="big">800.1</text>
+                                                    </view>
+                                                </view>
+                                            </view>
+                                        </u-col>
+                                    </u-row>
+                                </view>
+                                <!-- GMV活动 -->
+                                <view class="introduce-active-box-content" v-if="activeTab.activityIndex === 2">
+                                    <u-row>
+                                        <u-col span="4" textAlign="center">
+                                            <view class="introduce-active-box-content-item">
+                                                <view class="red-small">（本月）</view>
+                                                <view class="red">100</view>
+                                                <view class="small">商品GMV</view>
+                                                <view>
+                                                    <view class="tag">
+                                                        <text>￥</text>
+                                                        <text class="big">500.1</text>
+                                                        <text>/上月</text>
+                                                    </view>
+                                                </view>
+                                            </view>
+                                        </u-col>
+                                        <u-col span="4" textAlign="center">
+                                            <view class="introduce-active-box-content-item">
+                                                <view class="red-small">（本月）</view>
+                                                <view class="red">612</view>
+                                                <view class="small">活动GMV</view>
+                                                <view>
+                                                    <view class="tag">
+                                                        <text>￥</text>
+                                                        <text class="big">600.2</text>
+                                                        <text>/上月</text>
+                                                    </view>
+                                                </view>
+                                            </view>
+                                        </u-col>
+                                        <u-col span="4" textAlign="center">
+                                            <view class="introduce-active-box-content-item">
+                                                <view class="red-small">（本月）</view>
+                                                <view class="red">999</view>
+                                                <view class="small">激励GMV</view>
+                                                <view>
+                                                    <view class="tag">
+                                                        <text>￥</text>
+                                                        <text class="big">800.1</text>
+                                                        <text>/上月</text>
+                                                    </view>
+                                                </view>
+                                            </view>
+                                        </u-col>
+                                    </u-row>
+                                </view>
+                            </view>
+                            <!-- tab底图 -->
+                            <view class="introduce-active-box-tabs-imgs">
+                                <image
+                                    mode="widthFix"
+                                    class="introduce-active-box-tabs-img"
+                                    src="/static/img/vip-activity-tab-0.png"
+                                    v-show="activeTab.activityIndex === 0"
+                                    alt="" />
+                                <image
+                                    mode="widthFix"
+                                    class="introduce-active-box-tabs-img"
+                                    src="/static/img/vip-activity-tab-1.png"
+                                    v-show="activeTab.activityIndex === 1"
+                                    alt="" />
+                                <image
+                                    mode="widthFix"
+                                    class="introduce-active-box-tabs-img"
+                                    src="/static/img/vip-activity-tab-2.png"
+                                    v-show="activeTab.activityIndex === 2"
+                                    alt="" />
+                            </view>
+                            <!-- 线 -->
+                            <view class="introduce-active-box-line"></view>
+                            <!-- 底部按钮 -->
+                            <!-- 拉新活动 -->
+                            <view class="introduce-active-box-button" v-show="activeTab.activityIndex === 0">
+                                <view class="introduce-active-box-button-text">
+                                    <u-row>
+                                        <u-col span="6" textAlign="center">
+                                            <view class="pr">
+                                                <image
+                                                    class="img"
+                                                    mode="widthFix"
+                                                    src="/static/img/vip-activity-4.png"
+                                                    alt="" />
+                                            </view>
+                                        </u-col>
+                                        <u-col span="6" textAlign="center">
+                                            <navigator>
+                                                <view class="pr">
+                                                    <image
+                                                        class="img"
+                                                        mode="widthFix"
+                                                        src="/static/img/vip-activity-5.png"
+                                                        alt="" />
+                                                </view>
+                                            </navigator>
+                                        </u-col>
+                                    </u-row>
+                                </view>
+                                <view class="introduce-active-box-button-img">
+                                    <u-row>
+                                        <u-col span="6" textAlign="center">
+                                            <navigator>
+                                                <view class="pr">
+                                                    <image
+                                                        class="img"
+                                                        mode="heightFix"
+                                                        src="/static/img/vip-activity-img-4.png"
+                                                        alt="" />
+                                                    <view class="label">（完成每日任务）</view>
+                                                </view>
+                                            </navigator>
+                                        </u-col>
+                                        <u-col span="6" textAlign="center">
+                                            <navigator>
+                                                <view class="pr">
+                                                    <view class="introduce-active-box-button-hongbao">￥729元</view>
+                                                    <image
+                                                        class="img"
+                                                        mode="heightFix"
+                                                        src="/static/img/vip-activity-img-3.png"
+                                                        alt="" />
+                                                    <view class="label">（每周领取一次）</view>
+                                                </view>
+                                            </navigator>
+                                        </u-col>
+                                    </u-row>
+                                </view>
+                            </view>
+                            <!-- 签到活动 -->
+                            <view class="introduce-active-box-button" v-show="activeTab.activityIndex === 1">
+                                <view class="introduce-active-box-button-text">
+                                    <u-row>
+                                        <u-col span="6" textAlign="center">
+                                            <view class="pr">
+                                                <image
+                                                    class="img"
+                                                    mode="widthFix"
+                                                    src="/static/img/vip-activity-2.png"
+                                                    alt="" />
+                                            </view>
+                                        </u-col>
+                                        <u-col span="6" textAlign="center">
+                                            <navigator>
+                                                <view class="pr">
+                                                    <image
+                                                        class="img"
+                                                        mode="widthFix"
+                                                        src="/static/img/vip-activity-3.png"
+                                                        alt="" />
+                                                </view>
+                                            </navigator>
+                                        </u-col>
+                                    </u-row>
+                                </view>
+                                <view class="introduce-active-box-button-img">
+                                    <u-row>
+                                        <u-col span="6" textAlign="center">
+                                            <navigator>
+                                                <view class="pr">
+                                                    <image
+                                                        class="img"
+                                                        mode="heightFix"
+                                                        src="/static/img/vip-activity-img-1.png"
+                                                        alt="" />
+                                                </view>
+                                            </navigator>
+                                        </u-col>
+                                        <u-col span="6" textAlign="center">
+                                            <navigator>
+                                                <view class="pr">
+                                                    <view class="introduce-active-box-button-hongbao">￥729元</view>
+                                                    <image
+                                                        class="img"
+                                                        mode="heightFix"
+                                                        src="/static/img/vip-activity-img-3.png"
+                                                        alt="" />
+                                                </view>
+                                            </navigator>
+                                        </u-col>
+                                    </u-row>
+                                </view>
+                            </view>
+                            <!-- GMV活动 -->
+                            <view class="introduce-active-box-button" v-show="activeTab.activityIndex === 2">
+                                <view class="introduce-active-box-button-text">
+                                    <u-row>
+                                        <u-col span="6" textAlign="center">
+                                            <view class="pr">
+                                                <image
+                                                    class="img"
+                                                    mode="widthFix"
+                                                    src="/static/img/vip-activity-1.png"
+                                                    alt="" />
+                                            </view>
+                                        </u-col>
+                                        <u-col span="6" textAlign="center">
+                                            <navigator>
+                                                <view class="pr">
+                                                    <image
+                                                        class="img"
+                                                        mode="widthFix"
+                                                        src="/static/img/vip-activity-3.png"
+                                                        alt="" />
+                                                </view>
+                                            </navigator>
+                                        </u-col>
+                                    </u-row>
+                                </view>
+                                <view class="introduce-active-box-button-img">
+                                    <u-row>
+                                        <u-col span="6" textAlign="center">
+                                            <navigator>
+                                                <view class="pr">
+                                                    <view class="introduce-active-box-button-shenhe">￥689元</view>
+                                                    <image
+                                                        class="img"
+                                                        mode="heightFix"
+                                                        src="/static/img/vip-activity-img-2.png"
+                                                        alt="" />
+                                                </view>
+                                            </navigator>
+                                        </u-col>
+                                        <u-col span="6" textAlign="center">
+                                            <navigator>
+                                                <view class="pr">
+                                                    <view class="introduce-active-box-button-hongbao">￥729元</view>
+                                                    <image
+                                                        class="img"
+                                                        mode="heightFix"
+                                                        src="/static/img/vip-activity-img-3.png"
+                                                        alt="" />
+                                                </view>
+                                            </navigator>
+                                        </u-col>
+                                    </u-row>
+                                </view>
+                            </view>
+                            <!-- 详情标题 -->
+                            <view class="introduce-active-box-info-title">
+                                <image class="img" mode="widthFix" src="/static/img/vip-activity-line.png" alt="" />
+                            </view>
+                            <!-- 详情小V -->
+                            <view class="introduce-active-box-info-v">
+                                <text>V</text>
+                                <text>V</text>
+                                <text>V</text>
+                                <text>V</text>
+                                <text>V</text>
+                                <text>V</text>
+                            </view>
+                        </view>
+                        <!-- 简介文字 -->
+                        <view class="introduce-active-box-info-img" v-else>
+                            <image mode="widthFix" :src="activeTab.textImg" alt="" />
+                        </view>
+                    </view>
+                    <!-- 蒙板 -->
+                    <view class="introduce-mask" v-show="activeTab.showUnlock">您已解锁更高权益！</view>
+                    <view class="introduce-mask" v-show="activeTab.showOver">您已超越该级别！</view>
+                </view>
             </view>
-          </view>
-          <view>
-            <view class="progress">
-              <progress
-                :percent="activeTab.progress"
-                :activeColor="activeTab.progressColor"
-                :show-info="false"
-                stroke-width="4"
-                :border-radius="4"
-                backgroundColor="rgba(0, 0, 0, 0.3)" />
-            </view>
-          </view>
         </view>
-        <view style="margin: 10px; font-size: 14px">
-          <view class="flex-row" style="justify-content: space-between">
-            <view>开通签约达人解锁更多权益</view>
-            <view class="sign">
-              <u-button size="small" text="去签约" hairline></u-button>
-            </view>
-          </view>
-        </view>
-        <view class="introduce" :class="{ 'introduce-active': activeTab.showActivity }">
-          <!-- 介绍标题 -->
-          <view class="introduce-title">
-            <view class="h3">
-              <text v-if="activeTab.showActivity">活动中心</text>
-              <text v-else>{{ activeTab.roleLabel }}专享福利</text>
-            </view>
-            <image class="img" mode="heightFix" :src="activeTab.titleBg" alt="" />
-          </view>
-          <!-- 活动中心 -->
-          <view class="introduce-item">
-            <view v-if="activeTab.showActivity" class="introduce-active-content">
-              <view class="introduce-active-box">
-                <view class="introduce-active-box-tabs" :style="{ '--activeColor': activeTab.backgroundColor1 }">
-                  <u-row>
-                    <u-col span="4" textAlign="center" @click="activeTab.activityIndex = 0">
-                      <view class="introduce-active-box-tab-item" :class="{ active: activeTab.activityIndex === 0 }">
-                        拉新活动
-                      </view>
-                    </u-col>
-                    <u-col span="4" textAlign="center" @click="activeTab.activityIndex = 1">
-                      <view class="introduce-active-box-tab-item" :class="{ active: activeTab.activityIndex === 1 }">
-                        签到活动
-                      </view>
-                    </u-col>
-                    <u-col span="4" textAlign="center" @click="activeTab.activityIndex = 2">
-                      <view class="introduce-active-box-tab-item" :class="{ active: activeTab.activityIndex === 2 }">
-                        GMV活动
-                      </view>
-                    </u-col>
-                  </u-row>
-                </view>
-                <!-- 拉新活动 -->
-                <view class="introduce-active-box-content" v-if="activeTab.activityIndex === 0">
-                  <u-row>
-                    <u-col span="4" textAlign="center">
-                      <view class="introduce-active-box-content-item">
-                        <view class="red">100</view>
-                        <view class="small">今日拉新</view>
-                        <view>
-                          <view class="tag">
-                            <text>￥</text>
-                            <text class="big">500.1</text>
-                          </view>
-                        </view>
-                      </view>
-                    </u-col>
-                    <u-col span="4" textAlign="center">
-                      <view class="introduce-active-box-content-item">
-                        <view class="red">612</view>
-                        <view class="small">当月拉新</view>
-                        <view>
-                          <view class="tag">
-                            <text>￥</text>
-                            <text class="big">600.2</text>
-                          </view>
-                        </view>
-                      </view>
-                    </u-col>
-                    <u-col span="4" textAlign="center">
-                      <view class="introduce-active-box-content-item">
-                        <view class="red">999</view>
-                        <view class="small">上月拉新</view>
-                        <view>
-                          <view class="tag">
-                            <text>￥</text>
-                            <text class="big">800.1</text>
-                          </view>
-                        </view>
-                      </view>
-                    </u-col>
-                  </u-row>
-                </view>
-                <!-- 签到活动 -->
-                <view class="introduce-active-box-content" v-if="activeTab.activityIndex === 1">
-                  <u-row>
-                    <u-col span="4" textAlign="center">
-                      <view class="introduce-active-box-content-item">
-                        <view class="red">100</view>
-                        <view class="small">今日签到</view>
-                        <view>
-                          <view class="tag">
-                            <text>￥</text>
-                            <text class="big">500.1</text>
-                          </view>
-                        </view>
-                      </view>
-                    </u-col>
-                    <u-col span="4" textAlign="center">
-                      <view class="introduce-active-box-content-item">
-                        <view class="red">612</view>
-                        <view class="small">当月签到</view>
-                        <view>
-                          <view class="tag">
-                            <text>￥</text>
-                            <text class="big">600.2</text>
-                          </view>
-                        </view>
-                      </view>
-                    </u-col>
-                    <u-col span="4" textAlign="center">
-                      <view class="introduce-active-box-content-item">
-                        <view class="red">999</view>
-                        <view class="small">上月签到</view>
-                        <view>
-                          <view class="tag">
-                            <text>￥</text>
-                            <text class="big">800.1</text>
-                          </view>
-                        </view>
-                      </view>
-                    </u-col>
-                  </u-row>
-                </view>
-                <!-- GMV活动 -->
-                <view class="introduce-active-box-content" v-if="activeTab.activityIndex === 2">
-                  <u-row>
-                    <u-col span="4" textAlign="center">
-                      <view class="introduce-active-box-content-item">
-                        <view class="red-small">（本月）</view>
-                        <view class="red">100</view>
-                        <view class="small">商品GMV</view>
-                        <view>
-                          <view class="tag">
-                            <text>￥</text>
-                            <text class="big">500.1</text>
-                            <text>/上月</text>
-                          </view>
-                        </view>
-                      </view>
-                    </u-col>
-                    <u-col span="4" textAlign="center">
-                      <view class="introduce-active-box-content-item">
-                        <view class="red-small">（本月）</view>
-                        <view class="red">612</view>
-                        <view class="small">活动GMV</view>
-                        <view>
-                          <view class="tag">
-                            <text>￥</text>
-                            <text class="big">600.2</text>
-                            <text>/上月</text>
-                          </view>
-                        </view>
-                      </view>
-                    </u-col>
-                    <u-col span="4" textAlign="center">
-                      <view class="introduce-active-box-content-item">
-                        <view class="red-small">（本月）</view>
-                        <view class="red">999</view>
-                        <view class="small">激励GMV</view>
-                        <view>
-                          <view class="tag">
-                            <text>￥</text>
-                            <text class="big">800.1</text>
-                            <text>/上月</text>
-                          </view>
-                        </view>
-                      </view>
-                    </u-col>
-                  </u-row>
-                </view>
-              </view>
-              <!-- tab底图 -->
-              <view class="introduce-active-box-tabs-imgs">
-                <image
-                  mode="widthFix"
-                  class="introduce-active-box-tabs-img"
-                  src="/static/img/vip-activity-tab-0.png"
-                  v-show="activeTab.activityIndex === 0"
-                  alt="" />
-                <image
-                  mode="widthFix"
-                  class="introduce-active-box-tabs-img"
-                  src="/static/img/vip-activity-tab-1.png"
-                  v-show="activeTab.activityIndex === 1"
-                  alt="" />
-                <image
-                  mode="widthFix"
-                  class="introduce-active-box-tabs-img"
-                  src="/static/img/vip-activity-tab-2.png"
-                  v-show="activeTab.activityIndex === 2"
-                  alt="" />
-              </view>
-              <!-- 线 -->
-              <view class="introduce-active-box-line"></view>
-              <!-- 底部按钮 -->
-              <!-- 拉新活动 -->
-              <view class="introduce-active-box-button" v-show="activeTab.activityIndex === 0">
-                <view class="introduce-active-box-button-text">
-                  <u-row>
-                    <u-col span="6" textAlign="center">
-                      <view class="pr">
-                        <image class="img" mode="widthFix" src="/static/img/vip-activity-4.png" alt="" />
-                      </view>
-                    </u-col>
-                    <u-col span="6" textAlign="center">
-                      <navigator>
-                        <view class="pr">
-                          <image class="img" mode="widthFix" src="/static/img/vip-activity-5.png" alt="" />
-                        </view>
-                      </navigator>
-                    </u-col>
-                  </u-row>
-                </view>
-                <view class="introduce-active-box-button-img">
-                  <u-row>
-                    <u-col span="6" textAlign="center">
-                      <navigator>
-                        <view class="pr">
-                          <image class="img" mode="heightFix" src="/static/img/vip-activity-img-4.png" alt="" />
-                          <view class="label">（完成每日任务）</view>
-                        </view>
-                      </navigator>
-                    </u-col>
-                    <u-col span="6" textAlign="center">
-                      <navigator>
-                        <view class="pr">
-                          <view class="introduce-active-box-button-hongbao">￥729元</view>
-                          <image class="img" mode="heightFix" src="/static/img/vip-activity-img-3.png" alt="" />
-                          <view class="label">（每周领取一次）</view>
-                        </view>
-                      </navigator>
-                    </u-col>
-                  </u-row>
-                </view>
-              </view>
-              <!-- 签到活动 -->
-              <view class="introduce-active-box-button" v-show="activeTab.activityIndex === 1">
-                <view class="introduce-active-box-button-text">
-                  <u-row>
-                    <u-col span="6" textAlign="center">
-                      <view class="pr">
-                        <image class="img" mode="widthFix" src="/static/img/vip-activity-2.png" alt="" />
-                      </view>
-                    </u-col>
-                    <u-col span="6" textAlign="center">
-                      <navigator>
-                        <view class="pr">
-                          <image class="img" mode="widthFix" src="/static/img/vip-activity-3.png" alt="" />
-                        </view>
-                      </navigator>
-                    </u-col>
-                  </u-row>
-                </view>
-                <view class="introduce-active-box-button-img">
-                  <u-row>
-                    <u-col span="6" textAlign="center">
-                      <navigator>
-                        <view class="pr">
-                          <image class="img" mode="heightFix" src="/static/img/vip-activity-img-1.png" alt="" />
-                        </view>
-                      </navigator>
-                    </u-col>
-                    <u-col span="6" textAlign="center">
-                      <navigator>
-                        <view class="pr">
-                          <view class="introduce-active-box-button-hongbao">￥729元</view>
-                          <image class="img" mode="heightFix" src="/static/img/vip-activity-img-3.png" alt="" />
-                        </view>
-                      </navigator>
-                    </u-col>
-                  </u-row>
-                </view>
-              </view>
-              <!-- GMV活动 -->
-              <view class="introduce-active-box-button" v-show="activeTab.activityIndex === 2">
-                <view class="introduce-active-box-button-text">
-                  <u-row>
-                    <u-col span="6" textAlign="center">
-                      <view class="pr">
-                        <image class="img" mode="widthFix" src="/static/img/vip-activity-1.png" alt="" />
-                      </view>
-                    </u-col>
-                    <u-col span="6" textAlign="center">
-                      <navigator>
-                        <view class="pr">
-                          <image class="img" mode="widthFix" src="/static/img/vip-activity-3.png" alt="" />
-                        </view>
-                      </navigator>
-                    </u-col>
-                  </u-row>
-                </view>
-                <view class="introduce-active-box-button-img">
-                  <u-row>
-                    <u-col span="6" textAlign="center">
-                      <navigator>
-                        <view class="pr">
-                          <view class="introduce-active-box-button-shenhe">￥689元</view>
-                          <image class="img" mode="heightFix" src="/static/img/vip-activity-img-2.png" alt="" />
-                        </view>
-                      </navigator>
-                    </u-col>
-                    <u-col span="6" textAlign="center">
-                      <navigator>
-                        <view class="pr">
-                          <view class="introduce-active-box-button-hongbao">￥729元</view>
-                          <image class="img" mode="heightFix" src="/static/img/vip-activity-img-3.png" alt="" />
-                        </view>
-                      </navigator>
-                    </u-col>
-                  </u-row>
-                </view>
-              </view>
-              <!-- 详情标题 -->
-              <view class="introduce-active-box-info-title">
-                <image class="img" mode="widthFix" src="/static/img/vip-activity-line.png" alt="" />
-              </view>
-            </view>
-            <!-- 简介文字 -->
-            <image class="img" mode="widthFix" v-else :src="activeTab.textImg" alt="" />
-          </view>
-          <!-- 蒙板 -->
-          <view class="introduce-mask" v-show="activeTab.showUnlock">您已解锁更高权益！</view>
-          <view class="introduce-mask" v-show="activeTab.showOver">您已超越该级别！</view>
-        </view>
-      </view>
     </view>
-  </view>
 </template>
 
 <script>
 var app = getApp();
 
 export default {
-  data() {
-    return {
-      activeIndex: 0, // 切换到第几个
-      scrollTop: 0,
-      tabs: [
-        // 模拟数据
-        {
-          tabLabel: '青铜',
-          roleLabel: '青铜会员',
-          roleName: '青铜会员',
-          level: 3, // 当前钻石数
-          count: 0, // 当前经验
-          total: 1, // 经验总数
-          catImg: '/static/img/vip-title-cat-1.png',
-          titleBg: '/static/img/vip-title-bg-1.png',
-          textImg: '/static/img/vip-text-1.jpg',
-          backgroundColor1: '#8f7054',
-          backgroundColor2: '#a3836a',
-          progress: 10, // 进度条
-          progressColor: '#b1957e',
-          showUnlock: false, // 您已解锁更高权益
-          showOver: false, // 您已超越该级别
-          showActivity: true, // 活动中心
-          activityIndex: 1 // 活动中心默认选中第2个
+    data() {
+        return {
+            activeIndex: 0, // 切换到第几个
+            scrollTop: 0,
+            tabs: [
+                // 模拟数据
+                {
+                    tabLabel: '青铜',
+                    roleLabel: '青铜会员',
+                    roleName: '青铜会员',
+                    level: 3, // 当前钻石数
+                    count: 0, // 当前经验
+                    total: 1, // 经验总数
+                    catImg: '/static/img/vip-title-cat-1.png',
+                    titleBg: '/static/img/vip-title-bg-1.png',
+                    textImg: '/static/img/vip-text-1.jpg',
+                    backgroundColor1: '#8f7054',
+                    backgroundColor2: '#a3836a',
+                    progress: 10, // 进度条
+                    progressColor: '#b1957e',
+                    showUnlock: false, // 您已解锁更高权益
+                    showOver: false, // 您已超越该级别
+                    showActivity: true, // 活动中心
+                    activityIndex: 1 // 活动中心默认选中第2个
+                },
+                {
+                    tabLabel: '白银',
+                    roleLabel: '白银会员',
+                    roleName: '白银会员',
+                    level: 4,
+                    count: 1,
+                    total: 5,
+                    catImg: '/static/img/vip-title-cat-2.png',
+                    titleBg: '/static/img/vip-title-bg-2.png',
+                    textImg: '/static/img/vip-text-2.jpg',
+                    backgroundColor1: '#545b6e',
+                    backgroundColor2: '#636e80',
+                    progress: 20,
+                    progressColor: '#848d96',
+                    showUnlock: false,
+                    showOver: false,
+                    showActivity: true,
+                    activityIndex: 1
+                },
+                {
+                    tabLabel: '黄金',
+                    roleLabel: '黄金会员',
+                    roleName: '黄金会员',
+                    level: 2,
+                    count: 5,
+                    total: 20,
+                    catImg: '/static/img/vip-title-cat-3.png',
+                    titleBg: '/static/img/vip-title-bg-3.png',
+                    textImg: '/static/img/vip-text-3.jpg',
+                    backgroundColor1: '#d1954f',
+                    backgroundColor2: '#9f6b3c',
+                    progress: 40,
+                    progressColor: '#ce8d49',
+                    showUnlock: true,
+                    showOver: false,
+                    showActivity: false,
+                    activityIndex: 1
+                },
+                {
+                    tabLabel: '钻石',
+                    roleLabel: '钻石会员',
+                    roleName: '钻石会员',
+                    level: 1,
+                    count: 20,
+                    total: 60,
+                    catImg: '/static/img/vip-title-cat-4.png',
+                    titleBg: '/static/img/vip-title-bg-4.png',
+                    textImg: '/static/img/vip-text-4.jpg',
+                    backgroundColor1: '#52487c',
+                    backgroundColor2: '#3d3751',
+                    progress: 60,
+                    progressColor: '#b8b6cc',
+                    showUnlock: false,
+                    showOver: true,
+                    showActivity: false,
+                    activityIndex: 1
+                },
+                {
+                    tabLabel: '翡翠',
+                    roleLabel: '翡翠会员',
+                    roleName: '翡翠会员',
+                    level: 3,
+                    count: 60,
+                    total: 120,
+                    catImg: '/static/img/vip-title-cat-5.png',
+                    titleBg: '/static/img/vip-title-bg-5.png',
+                    textImg: '/static/img/vip-text-5.jpg',
+                    backgroundColor1: '#8ebb7a',
+                    backgroundColor2: '#376324',
+                    progress: 80,
+                    progressColor: '#5b8747',
+                    showUnlock: false,
+                    showOver: false,
+                    showActivity: false,
+                    activityIndex: 1
+                },
+                {
+                    tabLabel: '王者',
+                    roleLabel: '王者会员',
+                    roleName: '(星探)经纪人',
+                    level: 5,
+                    count: 120,
+                    total: 200,
+                    catImg: '/static/img/vip-title-cat-6.png',
+                    titleBg: '/static/img/vip-title-bg-6.png',
+                    textImg: '/static/img/vip-text-6.jpg',
+                    backgroundColor1: '#040a6c',
+                    backgroundColor2: '#030746',
+                    progress: 90,
+                    progressColor: '#0c147a',
+                    showUnlock: false,
+                    showOver: false,
+                    showActivity: false,
+                    activityIndex: 1
+                }
+            ]
+        };
+    },
+    onLoad: function (e) {},
+    computed: {
+        activeTab() {
+            return this.tabs[this.activeIndex];
         },
-        {
-          tabLabel: '白银',
-          roleLabel: '白银会员',
-          roleName: '白银会员',
-          level: 4,
-          count: 1,
-          total: 5,
-          catImg: '/static/img/vip-title-cat-2.png',
-          titleBg: '/static/img/vip-title-bg-2.png',
-          textImg: '/static/img/vip-text-2.jpg',
-          backgroundColor1: '#545b6e',
-          backgroundColor2: '#636e80',
-          progress: 20,
-          progressColor: '#848d96',
-          showUnlock: false,
-          showOver: false,
-          showActivity: true,
-          activityIndex: 1
-        },
-        {
-          tabLabel: '黄金',
-          roleLabel: '黄金会员',
-          roleName: '黄金会员',
-          level: 2,
-          count: 5,
-          total: 20,
-          catImg: '/static/img/vip-title-cat-3.png',
-          titleBg: '/static/img/vip-title-bg-3.png',
-          textImg: '/static/img/vip-text-3.jpg',
-          backgroundColor1: '#d1954f',
-          backgroundColor2: '#9f6b3c',
-          progress: 40,
-          progressColor: '#ce8d49',
-          showUnlock: true,
-          showOver: false,
-          showActivity: false,
-          activityIndex: 1
-        },
-        {
-          tabLabel: '钻石',
-          roleLabel: '钻石会员',
-          roleName: '钻石会员',
-          level: 1,
-          count: 20,
-          total: 60,
-          catImg: '/static/img/vip-title-cat-4.png',
-          titleBg: '/static/img/vip-title-bg-4.png',
-          textImg: '/static/img/vip-text-4.jpg',
-          backgroundColor1: '#52487c',
-          backgroundColor2: '#3d3751',
-          progress: 60,
-          progressColor: '#b8b6cc',
-          showUnlock: false,
-          showOver: true,
-          showActivity: false,
-          activityIndex: 1
-        },
-        {
-          tabLabel: '翡翠',
-          roleLabel: '翡翠会员',
-          roleName: '翡翠会员',
-          level: 3,
-          count: 60,
-          total: 120,
-          catImg: '/static/img/vip-title-cat-5.png',
-          titleBg: '/static/img/vip-title-bg-5.png',
-          textImg: '/static/img/vip-text-5.jpg',
-          backgroundColor1: '#8ebb7a',
-          backgroundColor2: '#376324',
-          progress: 80,
-          progressColor: '#5b8747',
-          showUnlock: false,
-          showOver: false,
-          showActivity: false,
-          activityIndex: 1
-        },
-        {
-          tabLabel: '王者',
-          roleLabel: '王者会员',
-          roleName: '(星探)经纪人',
-          level: 5,
-          count: 120,
-          total: 200,
-          catImg: '/static/img/vip-title-cat-6.png',
-          titleBg: '/static/img/vip-title-bg-6.png',
-          textImg: '/static/img/vip-text-6.jpg',
-          backgroundColor1: '#040a6c',
-          backgroundColor2: '#030746',
-          progress: 90,
-          progressColor: '#0c147a',
-          showUnlock: false,
-          showOver: false,
-          showActivity: false,
-          activityIndex: 1
+        headerOpacity() {
+            return (this.scrollTop - 20) / 200;
         }
-      ]
-    };
-  },
-  onLoad: function (e) {},
-  computed: {
-    activeTab() {
-      return this.tabs[this.activeIndex];
     },
-    headerOpacity() {
-      return (this.scrollTop - 20) / 200;
-    }
-  },
-  onPageScroll: function (e) {
-    try {
-      this.scrollTop = e.scrollTop;
-    } catch (error) {
-      console.log(error);
-    }
-  },
-  onPullDownRefresh: function (e) {
-    uni.stopPullDownRefresh();
-  },
-  watch: {},
-  mounted() {},
-  methods: {
-    rightClick() {
-      console.log('rightClick');
+    onPageScroll: function (e) {
+        try {
+            this.scrollTop = e.scrollTop;
+        } catch (error) {
+            console.log(error);
+        }
     },
-    tabsClick(e) {
-      this.activeIndex = e.index;
+    onPullDownRefresh: function (e) {
+        uni.stopPullDownRefresh();
+    },
+    watch: {},
+    mounted() {},
+    methods: {
+        rightClick() {
+            console.log('rightClick');
+        },
+        tabsClick(e) {
+            this.activeIndex = e.index;
+        }
     }
-  }
 };
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .page {
-  width: 100%;
-  min-height: 100dvb;
-  color: #fff;
-  position: relative;
-  transition: all 0.2s;
-  background-color: #333;
+    width: 100%;
+    min-height: 100dvb;
+    color: #fff;
+    position: relative;
+    transition: all 0.2s;
+    background-color: #333;
+}
+
+.page .bg {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    z-index: 1;
+    pointer-events: none;
 }
 
 /* .page::after {
@@ -595,29 +678,29 @@ export default {
 } */
 
 .page::after {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  content: ' ';
-  z-index: 1;
-  pointer-events: none;
-  background: url(/static/img/vip-bg-4.png) no-repeat left 28vw;
-  background-size: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    content: ' ';
+    z-index: 1;
+    pointer-events: none;
+    background: url(/static/img/vip-bg-4.png) no-repeat left 28vw;
+    background-size: 100%;
 }
 
 .page::before {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  content: ' ';
-  z-index: 1;
-  pointer-events: none;
-  background: url(/static/img/vip-bg-2.png) no-repeat right top;
-  background-size: 50vmin;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    content: ' ';
+    z-index: 1;
+    pointer-events: none;
+    background: url(/static/img/vip-bg-2.png) no-repeat right top;
+    background-size: 50vmin;
 }
 
 /* .page-bg-1 {
@@ -625,342 +708,389 @@ export default {
 } */
 
 .header {
-  position: relative;
-  z-index: 30;
+    position: relative;
+    z-index: 30;
+}
+@keyframes leftright {
+    0% {
+        transform: translate(6px, 0px);
+    }
+    50% {
+        transform: translate(3px, 1px);
+    }
+    100% {
+        transform: translate(0px, 0px);
+    }
+}
+.header .star {
+    animation: leftright 1s linear infinite alternate;
 }
 
 .header /deep/ .u-icon__icon {
-  color: #fff !important;
+    color: #fff !important;
 }
 
-.header /deep/ .u-tabs__wrapper__nav__item{
-  padding: 0 2vw;
+.header /deep/ .u-tabs__wrapper__nav__item {
+    padding: 0 1.6vw;
 }
 
 .vip-content {
-  padding: 15px;
-  position: relative;
-  z-index: 20;
+    padding: 15px;
+    position: relative;
+    z-index: 20;
 }
 
 .card {
-  background-color: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 0 0 20px rgba(100, 100, 100, 0.1);
-  border-radius: 16px;
-  padding: 15px;
-  color: #fff;
-  margin-top: 30px;
-  position: relative;
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 20px rgba(100, 100, 100, 0.1);
+    border-radius: 16px;
+    padding: 15px;
+    color: #fff;
+    margin-top: 30px;
+    position: relative;
 }
 
 .card-cat {
-  position: absolute;
-  right: 5%;
-  bottom: 25%;
+    position: absolute;
+    right: 5%;
+    bottom: calc(24% + 15px);
 }
 
 .card-cat .img {
-  width: 35vw;
+    width: 130px;
 }
 
 .card .p {
-  padding: 0 0 5px;
-  font-size: 12px;
-  display: flex;
-  align-items: center;
+    padding: 0 0 5px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
 }
 
 .flex-row {
-  display: flex;
-  align-items: center;
+    display: flex;
+    align-items: center;
 }
 
 .vip-content .h1 {
-  font-size: 24px;
-  margin: 0;
-  line-height: 1.25;
+    font-size: 24px;
+    margin: 0;
+    line-height: 1.25;
 }
 
 .card-daren {
-  margin-left: 10px;
-  font-size: 20px;
-  line-height: 30px;
-  padding: 0 6px;
-  border-radius: 8px;
-  color: #ede0da;
-  background-image: linear-gradient(135deg, #7a6b69, #4d4646);
-  border: none;
-  font-family: '宋体';
-  font-weight: bold;
+    margin-left: 10px;
+    font-size: 2rem;
+    line-height: 30px;
+    padding: 0 6px;
+    border-radius: 8px;
+    color: #ede0da;
+    background-image: linear-gradient(135deg, #7a6b69, #4d4646);
+    border: none;
+    font-family: '宋体';
+    font-weight: bold;
 }
 
 .card-level-imgs {
-  margin: 5px 0 10px;
+    margin: 5px 0 10px;
 }
 
 .card-level-imgs .img {
-  width: 10px;
-  height: auto;
-  margin-right: 3px;
-  opacity: 0.3;
+    width: 10px;
+    height: auto;
+    margin-right: 3px;
+    opacity: 0.3;
 }
 
 .card-level-imgs .img.active {
-  opacity: 1;
+    opacity: 1;
 }
 
 .card-role {
-  margin: 0 8px 0 30px;
+    margin: 0 8px 0 30px;
 }
 
 .card-upgrade /deep/ .u-button {
-  background-color: rgba(255, 255, 255, 0.5);
-  border: none;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: none;
 }
 
 .progress {
-  margin-top: 5px;
+    margin-top: 5px;
 }
 
 .sign /deep/ .u-button {
-  background-color: rgba(255, 255, 255, 0.16) !important;
-  border: none;
-  color: #fff;
+    background-color: rgba(255, 255, 255, 0.16) !important;
+    border: none;
+    color: #fff;
 }
 
 .introduce {
-  background: #faf9ff;
-  border-radius: 16px;
-  position: relative;
-  overflow: hidden;
+    background: #faf9ff;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
 }
 
 .introduce-active {
-  background-color: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 0 0 20px rgba(100, 100, 100, 0.1);
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 20px rgba(100, 100, 100, 0.1);
 }
 
 .introduce-title {
-  text-align: center;
+    text-align: center;
 }
 
 .introduce-title .h3 {
-  position: relative;
-  z-index: 2;
-  font-size: 18px;
-  line-height: 1.5;
-  padding: 8px 0 10px;
-  letter-spacing: 1px;
-  text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.3);
-  font-weight: normal;
+    position: relative;
+    z-index: 2;
+    font-size: 18px;
+    line-height: 1.5;
+    padding: 8px 0 10px;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.3);
+    font-weight: normal;
 }
 
 .introduce-title .img {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1;
-  height: 50px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    height: 50px;
 }
 
 .introduce-item {
-  color: #525458;
-  text-align: center;
-  padding: 20px 0;
+    color: #525458;
+    text-align: center;
 }
 
 .introduce-item img {
-  width: 100%;
-  height: auto;
+    width: 100%;
+    height: auto;
+}
+
+.introduce-item /deep/ .u-row {
+    justify-content: center !important;
 }
 
 .introduce-mask {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.7);
-  color: #fff;
-  font-size: 22px;
-  line-height: 1.5;
-  padding: 20px 0;
-  text-align: center;
-  z-index: 30;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1.5;
+    padding: 20px 0;
+    text-align: center;
+    z-index: 30;
 }
 
 .introduce-active-content {
-  padding: 15px;
+    padding: 10px 15px;
 }
 
 .introduce-active-box {
-  position: absolute;
-  left: 15px;
-  width: calc(100% - 30px);
-  height: auto;
-  z-index: 10;
+    position: absolute;
+    left: 15px;
+    width: calc(100% - 30px);
+    height: auto;
+    z-index: 10;
 }
 
 .introduce-active-box-tabs-img {
-  width: 100%;
+    width: 100%;
 }
 
 .introduce-active-box-tab-item {
-  font-size: 14px;
-  line-height: calc(calc(100vw - 60px) * 0.1355);
-  position: relative;
-  color: #fff;
-  text-align: center;
+    font-size: 14px;
+    line-height: calc(calc(100vw - 60px) * 0.1355);
+    position: relative;
+    color: #fff;
+    text-align: center;
 }
 
 .introduce-active-box-tab-item::after {
-  content: ' ';
-  position: absolute;
-  bottom: 0;
-  left: 25%;
-  width: 50%;
-  height: 5px;
-  background-image: linear-gradient(90deg, #fdefee, #ea4f46);
-  border-radius: 2px;
-  height: 0;
-  transition: all 0.2s ease-in-out;
+    content: ' ';
+    position: absolute;
+    bottom: 0;
+    left: 25%;
+    width: 50%;
+    height: 5px;
+    background-image: linear-gradient(90deg, #fdefee, #ea4f46);
+    border-radius: 2px;
+    height: 0;
+    transition: all 0.2s ease-in-out;
 }
 
 .introduce-active-box-tab-item.active {
-  color: var(--activeColor);
+    color: var(--activeColor);
 }
 
 .introduce-active-box-tab-item.active::after {
-  height: 5px;
+    height: 5px;
 }
 
 .introduce-active-box-content {
-  height: calc(calc(100vw - 60px) * 0.3785);
-  display: flex;
-  align-items: center;
+    height: calc(calc(100vw - 60px) * 0.3785);
+    display: flex;
+    align-items: center;
 }
 
 .introduce-active-box-content /deep/ .u-row {
-  width: 100%;
+    width: 100%;
 }
 
 .introduce-active-box-content-item {
-  position: relative;
+    position: relative;
 }
 
 .introduce-active-box-content-item:after {
-  content: ' ';
-  position: absolute;
-  top: 20%;
-  right: 0;
-  bottom: 20%;
-  width: 2px;
-  background-image: linear-gradient(to top, #fff 0%, #fd8813 100%);
-  border-radius: 2px;
+    content: ' ';
+    position: absolute;
+    top: 20%;
+    right: 0;
+    bottom: 20%;
+    width: 2px;
+    background-image: linear-gradient(to top, #fff 0%, #fd8813 100%);
+    border-radius: 2px;
 }
 
 .introduce-active-box-content .introduce-active-box-content-item:last-of-type::after {
-  display: none;
+    display: none;
 }
 
 .introduce-active-box-content-item .red {
-  font-size: 24px;
-  color: #ff0000;
+    font-size: 2.4rem;
+    line-height: 1.2;
+    color: #ff0000;
 }
 .introduce-active-box-content-item .red-small {
-  font-size: 12px;
-  line-height: 1;
-  color: #ff0000;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: #ff0000;
 }
 
 .introduce-active-box-content-item .small {
-  font-size: 12px;
-  margin: 4px 0 8px;
-  color: #999;
+    font-size: 1.2rem;
+    margin: 4px 0 8px;
+    color: #999;
 }
 
 .introduce-active-box-content-item .tag {
-  display: inline-block;
-  color: #fff;
-  background-image: linear-gradient(135deg, #fd8813, #fc131e);
-  font-size: 12px;
-  padding: 1px 5px;
-  line-height: 1.25;
-  align-items: baseline;
-  width: auto;
-  border-radius: 4px;
+    display: inline-block;
+    color: #fff;
+    background-image: linear-gradient(135deg, #fd8813, #fc131e);
+    font-size: 1.2rem;
+    padding: 1px 5px;
+    line-height: 1.25;
+    align-items: baseline;
+    width: auto;
+    border-radius: 4px;
 }
 
 .introduce-active-box-content-item .tag .big {
-  font-size: 15px;
+    font-size: 1.5rem;
 }
 
 .introduce-active-box-line {
-  width: 100%;
-  border-bottom: 1px dashed #fff;
-  margin: 30px 0;
+    width: 100%;
+    border-bottom: 1px dashed #fff;
+    margin: 15px 0;
 }
 
 .introduce-active-box-button-text .img {
-  height: auto;
-  width: 60%;
-  margin: 0 auto;
+    height: auto;
+    width: 60%;
+    margin: 0 auto;
 }
 
 .introduce-active-box-button-img {
-  margin: 20px 0 30px;
-  position: relative;
+    margin: 15px 0 20px;
+    position: relative;
 }
 
 .introduce-active-box-button-img .img {
-  height: 150px;
-  width: auto;
-  transform: translateX(2.5%);
+    height: 150px;
+    width: auto;
+    transform: translateX(2.5%);
 }
 
 .introduce-active-box-button-img .u-col {
-  position: relative;
+    position: relative;
 }
 
 .pr {
-  position: relative;
+    position: relative;
 }
 
 .introduce-active-box-button .label {
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
 }
 
 .introduce-active-box-button-hongbao {
-  position: absolute;
-  top: 80px;
-  left: 0;
-  width: 100%;
-  font-size: 14px;
-  color: #fde6b1;
-  z-index: 10;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    font-size: 14px;
+    color: #fde6b1;
+    z-index: 10;
 }
 
 .introduce-active-box-button-shenhe {
-  position: absolute;
-  top: 62px;
-  left: 0;
-  width: 100%;
-  font-size: 14px;
-  color: #fde6b1;
-  z-index: 10;
+    position: absolute;
+    top: 62px;
+    left: 0;
+    width: 100%;
+    font-size: 14px;
+    color: #fde6b1;
+    z-index: 10;
 }
 
 .introduce-active-box-info-title {
-  margin: 20px 0;
+    margin: 0 0 15px;
 }
 
 .introduce-active-box-info-title .img {
-  width: 100%;
-  height: auto;
+    width: 100%;
+    height: auto;
+}
+
+.introduce-active-box-info-img {
+    padding: 15px 0;
+}
+
+.introduce-active-box-info-v {
+    font-size: 1.2rem;
+    letter-spacing: 1rem;
+    text-align: center;
+    color: #fff;
+}
+
+@keyframes jumpV {
+    0% {
+        top: 0px;
+    }
+    100% {
+        top: -6px;
+    }
+}
+.introduce-active-box-info-v text {
+    position: relative;
+    animation: jumpV 1s linear infinite alternate;
+}
+@for $i from 1 through 5 {
+    .introduce-active-box-info-v text:nth-child(#{$i}) {
+        animation-delay: #{0.2 * $i}s;
+    }
 }
 </style>
 <!-- <template>

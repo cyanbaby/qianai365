@@ -976,7 +976,7 @@ export default {
 
 .content-card-item4-title-cell-name {
     color: #4b3b2e;
-    font-size: 16px;
+    font-size: 1.5rem;
     font-weight: bold;
     margin-left: 4px;
 }
