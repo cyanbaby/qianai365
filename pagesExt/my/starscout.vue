@@ -69,7 +69,7 @@
         @click="showPay = true"></u-button>
     </view>
     <view>
-      <u-popup :show="showPay" @close="showPay = false">
+      <u-popup :show="showPay" @close="showPay = false" closeable>
         <view class="starscout-popup">
           <u--text text="开通加盟权益" bold size="12"></u--text>
 
@@ -161,10 +161,10 @@
               </u-checkbox-group>
             </view>
             <view style="margin: 0 10px;">
-              <u--text mode="link" href="https://www.uviewui.com" text="《会员服务协议》" size="12"></u--text>
+              <u--text mode="link" text="《会员服务协议》" size="12"></u--text>
             </view>
             <view>
-              <u--text mode="link" href="https://www.uviewui.com" text="《隐私协议》" size="12"></u--text>
+              <u--text mode="link" text="《隐私协议》" size="12"></u--text>
             </view>
           </view>
         </view>

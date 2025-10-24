@@ -158,13 +158,19 @@ var render = function () {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  var m0 =
+  var m0 = !_vm.show_nearbyarea
+    ? _vm.changeImageSrc("/static/img/index-content-header-tabs-right-1.png")
+    : null
+  var m1 = !_vm.show_nearbyarea
+    ? _vm.changeImageSrc("/static/img/index-content-header-tabs-right-2.png")
+    : null
+  var m2 =
     _vm.show_location == 1 &&
     _vm.sysset.loc_area_type == 1 &&
     _vm.show_nearbyarea
       ? _vm.t("color1")
       : null
-  var m1 =
+  var m3 =
     _vm.show_location == 1 &&
     _vm.sysset.loc_area_type == 1 &&
     _vm.show_nearbyarea
@@ -182,7 +188,7 @@ var render = function () {
     _vm.show_nearbyarea
       ? _vm.myaddresslist.length
       : null
-  var m2 =
+  var m4 =
     _vm.show_location == 1 &&
     _vm.sysset.loc_area_type == 1 &&
     _vm.show_nearbyarea
@@ -192,10 +198,10 @@ var render = function () {
     _vm.show_mendian && _vm.isshowmendianmodal
       ? _vm.__map(_vm.mendianlist, function (item, index) {
           var $orig = _vm.__get_orig(item)
-          var m3 = item.id == _vm.mendian.id ? _vm.t("color1rgb") : null
+          var m5 = item.id == _vm.mendian.id ? _vm.t("color1rgb") : null
           return {
             $orig: $orig,
-            m3: m3,
+            m5: m5,
           }
         })
       : null
@@ -225,9 +231,11 @@ var render = function () {
       $root: {
         m0: m0,
         m1: m1,
+        m2: m2,
+        m3: m3,
         g0: g0,
         g1: g1,
-        m2: m2,
+        m4: m4,
         l0: l0,
       },
     }
@@ -271,6 +279,12 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
+//
+//
+//
+//
+//
+//
 //
 //
 //

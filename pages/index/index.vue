@@ -234,8 +234,8 @@
 					<view class="index-content-header-tabs">
 						<u-tabs :inactiveStyle="{color:'#fff'}" :activeStyle="{color:'#fff',fontSize:'17px'}" lineColor="#fff" :list="[{name: '推荐'}, {name: '特价'}, {name: '关注'}, {name: '新品'}]"></u-tabs>
 						<view class="index-content-header-tabs-right">
-							<image class="index-content-header-tabs-right-bg" mode="widthFix" :src="'/static/img/index-content-header-tabs-right-1.png'"></image>
-							<image class="index-content-header-tabs-right-text" mode="heightFix" :src="'/static/img/index-content-header-tabs-right-2.png'"></image>
+							<image class="index-content-header-tabs-right-bg" mode="widthFix" :src="changeImageSrc('/static/img/index-content-header-tabs-right-1.png')"></image>
+							<image class="index-content-header-tabs-right-text" mode="heightFix" :src="changeImageSrc('/static/img/index-content-header-tabs-right-2.png')"></image>
 						</view>
 					</view>
 					<view class="index-content-header-search">
@@ -281,6 +281,12 @@
 				</view>
 				
 				<view style="height: 10px;background-color: #fff;"></view>
+
+				<!-- <view>
+					<navigator url="/pagesExt/my/levelinfo"><view>/pagesExt/my/levelinfo</view></navigator>
+					<navigator url="/pagesExt/my/starscout"><view>/pagesExt/my/starscout</view></navigator>
+					<navigator url="/pagesExt/my/membercenter"><view>/pagesExt/my/membercenter</view></navigator>
+				</view> -->
 				
 				<view class="index-content-banner">
 					<image class="index-content-banner-img" mode="widthFix" :src="'/static/img/index-content-banner.png'"></image>

@@ -445,16 +445,16 @@ export default {
     },
     computed: {
         bgTop() {
-            // if (this.safeAreaInsets.top) {
-            //     return this.safeAreaInsets.top - 15 + 'px';
-            // }
+            if (this.safeAreaInsets.top) {
+                return `calc(-7vw - 15px + ${this.safeAreaInsets.top}px)`;
+            }
             return `calc(-7vw - 15px)`;
         }
     },
     onReady() {
         var systemInfo = uni.getSystemInfoSync();
         this.safeAreaInsets = systemInfo.safeAreaInsets;
-        // console.log(this.safeAreaInsets);
+        console.log(this.safeAreaInsets);
     },
     methods: {
         shareLeft(code = '') {
@@ -466,6 +466,10 @@ export default {
                         title: '个人邀请链接已复制',
                         icon: 'none'
                     });
+                },
+                fail: function (e) {
+                    console.log(e);
+                    //微信小程序于2023年9月15日更新剪切板为必须通过小程序后台配置用户隐私保护指引并审核通过后方可使用该API。
                 }
             });
         },
@@ -485,6 +489,10 @@ export default {
                         title: '推荐码已复制',
                         icon: 'none'
                     });
+                },
+                fail: function (e) {
+                    console.log(e);
+                    //微信小程序于2023年9月15日更新剪切板为必须通过小程序后台配置用户隐私保护指引并审核通过后方可使用该API。
                 }
             });
         }

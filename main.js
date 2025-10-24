@@ -36,6 +36,14 @@ Vue.mixin({
 		}
   },
 	methods: {
+		changeImageSrc: (src) => {
+			var app = getApp();
+			var pre_url = app.globalData.pre_url;
+			console.log(pre_url, src);
+			
+			// 修改图片地址
+			return src;
+		},
 		goto:function(e){
 			getApp().goto(e.currentTarget.dataset.url,e.currentTarget.dataset.opentype)
 		},
