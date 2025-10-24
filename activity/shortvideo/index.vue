@@ -179,7 +179,7 @@
                     @tap="followClick"
                     v-if="videoDataList[_videoDataIndex].comment == 1">
                     <view class="likenum-txt1" style="margin-left: 15px">
-                        <view v-if="isSmallWindow" class="yiguanzhu">
+                        <view class="yiguanzhu" v-if="videoDataList[_videoDataIndex].followed">
                             <u-button type="error" text="已关注" size="mini"></u-button>
                         </view>
                         <view class="guanzhu" v-else>
@@ -1401,7 +1401,7 @@ export default {
             }
         },
         followClick: function () {
-            console.log('ok');
+            var that = this;
             app.post(
                 'ApiBusiness/addFollow',
                 {
@@ -1410,6 +1410,8 @@ export default {
                 },
                 function (resp) {
                     app.success(resp.msg);
+                    that.videoDataList[that._videoDataIndex].followed = resp.msg === '已关注';
+                    that.$forceUpdate();
                 }
             );
         },

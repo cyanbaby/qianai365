@@ -252,7 +252,7 @@
                         <view class="content-card-item4-enter">
                             <view class="content-card-item4-enter-img">
                                 <image
-                                    v-if="follow.data"
+                                    v-if="follow.data && follow.data.business && follow.data.business.logo"
                                     class="img"
                                     mode="heightFix"
                                     :src="follow.data.business.logo"
