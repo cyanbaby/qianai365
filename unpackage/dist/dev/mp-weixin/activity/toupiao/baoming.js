@@ -1,2 +1,689 @@
-(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["activity/toupiao/baoming"],{792:function(t,e,a){"use strict";(function(t,e){var o=a(4);a(26);o(a(25));var i=o(a(793));t.__webpack_require_UNI_MP_PLUGIN__=a,e(i.default)}).call(this,a(1)["default"],a(2)["createPage"])},793:function(t,e,a){"use strict";a.r(e);var o=a(794),i=a(796);for(var r in i)["default"].indexOf(r)<0&&function(t){a.d(e,t,(function(){return i[t]}))}(r);a(798);var n,d=a(36),u=Object(d["default"])(i["default"],o["render"],o["staticRenderFns"],!1,null,null,null,!1,o["components"],n);u.options.__file="activity/toupiao/baoming.vue",e["default"]=u.exports},794:function(t,e,a){"use strict";a.r(e);var o=a(795);a.d(e,"render",(function(){return o["render"]})),a.d(e,"staticRenderFns",(function(){return o["staticRenderFns"]})),a.d(e,"recyclableRender",(function(){return o["recyclableRender"]})),a.d(e,"components",(function(){return o["components"]}))},795:function(t,e,a){"use strict";var o;a.r(e),a.d(e,"render",(function(){return i})),a.d(e,"staticRenderFns",(function(){return n})),a.d(e,"recyclableRender",(function(){return r})),a.d(e,"components",(function(){return o}));try{o={uniDataPicker:function(){return Promise.all([a.e("common/vendor"),a.e("components/uni-data-picker/uni-data-picker")]).then(a.bind(null,4742))},loading:function(){return a.e("components/loading/loading").then(a.bind(null,4794))},dpTabbar:function(){return a.e("components/dp-tabbar/dp-tabbar").then(a.bind(null,4773))},popmsg:function(){return a.e("components/popmsg/popmsg").then(a.bind(null,4787))},wxxieyi:function(){return a.e("components/wxxieyi/wxxieyi").then(a.bind(null,4801))}}}catch(d){if(-1===d.message.indexOf("Cannot find module")||-1===d.message.indexOf(".vue"))throw d;console.error(d.message),console.error("1. 排查组件名称拼写是否正确"),console.error("2. 排查组件是否符合 easycom 规范，文档：https://uniapp.dcloud.net.cn/collocation/pages?id=easycom"),console.error("3. 若组件不符合 easycom 规范，需手动引入，并在 components 中注册该组件")}var i=function(){var t=this,e=t.$createElement,a=(t._self._c,t.isload?t.__map(t.toupiao.formdata,(function(e,a){var o=t.__get_orig(e),i="checkbox"==e.key?t.__map(e.val2,(function(e,o){var i=t.__get_orig(e),r=t.editorFormdata[a]&&t.inArray(e,t.editorFormdata[a]);return{$orig:i,m0:r}})):null;return{$orig:o,l0:i}})):null),o=t.isload&&0==t.toupiao_type?t.pics.join(","):null,i=t.isload&&0!=t.toupiao_type&&1==t.toupiao_type?t.videos.join(","):null;t.$mp.data=Object.assign({},{$root:{l1:a,g0:o,g1:i}})},r=!1,n=[];i._withStripped=!0},796:function(t,e,a){"use strict";a.r(e);var o=a(797),i=a.n(o);for(var r in o)["default"].indexOf(r)<0&&function(t){a.d(e,t,(function(){return o[t]}))}(r);e["default"]=i.a},797:function(t,e,a){"use strict";(function(t){Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var a=getApp(),o={data:function(){return{opt:{},loading:!1,isload:!1,menuindex:-1,pre_url:a.globalData.pre_url,pic:"",pics:[],info:{},toupiao:{},headimg:[],latitude:"",longitude:"",videos:[],toupiao_type:0,editorFormdata:[],formvaldata:[],items:[]}},onLoad:function(t){this.opt=a.getopts(t),this.getdata()},onPullDownRefresh:function(){this.getdata()},methods:{getdata:function(){var e=this;e.loading=!0,a.get("ApiToupiao/baoming",{id:e.opt.id},(function(o){if(e.loading=!1,1==o.status){e.info=o.info,e.toupiao=o.toupiao,1==e.toupiao.fanwei&&a.getLocation((function(t){e.latitude=t.latitude,e.longitude=t.longitude}));var i=o.info?o.info.pics:"";if(i=i?i.split(","):[],e.pics=i,e.pic=o.info.pic?o.info.pic:"",o.toupiao&&o.toupiao.toupiao_type&&(e.toupiao_type=o.toupiao.toupiao_type,1==e.toupiao_type)){var r=o.info?o.info.videos:"";r=r?r.split(","):[],e.videos=r}o.toupiao&&o.toupiao.editorFormdata&&(e.editorFormdata=o.toupiao.editorFormdata,e.formvaldata=o.toupiao.formvaldata,t.request({url:a.globalData.pre_url+"/static/area.json",data:{},method:"GET",header:{"content-type":"application/json"},success:function(t){e.items=t.data}})),e.loaded()}else a.alert(o.msg),setTimeout((function(){a.goback()}),1e3)}))},formSubmit:function(t){var e=this,o=t.detail.value;if(o.id=e.opt.id,""!=o.name)if(""!=o.weixin)if(""!=o.pic){if(o["latitude"]=e.latitude,o["longitude"]=e.longitude,e.toupiao.formdata)for(var i=e.toupiao.formdata,r=e.formvaldata,n=0;n<i.length;n++){var d=r["form"+n];if(1==i[n].val3&&(""===r["form"+n]||void 0===r["form"+n]||0==r["form"+n].length))return void a.alert(i[n].val1+" 必填");"selector"==i[n].key&&i[n].val2[r["form"+n]]&&(d=i[n].val2[r["form"+n]]),o["form"+n]=d}a.showLoading("提交中"),a.post("ApiToupiao/baoming",o,(function(t){a.showLoading(!1),1==t.status?(a.success(t.msg),setTimeout((function(){a.goto("index?id="+e.opt.id)}),1e3)):a.error(t.msg)}))}else a.alert("请上传首图");else a.alert("请输入联系方式");else a.alert("请输入名称")},uploadpic:function(t){var e=this,o=t.currentTarget.dataset.idx,i=t.currentTarget.dataset.type;a.chooseImage((function(a){if(o>=0)if(e.editorFormdata||(e.editorFormdata=[]),"pics"==i){var r=e.editorFormdata[o];r||(r=[]);for(var n=0;n<a.length;n++)r.push(a[n]);e.$set(e.editorFormdata,o,r);var d=t.currentTarget.dataset.formidx;e.formvaldata[d]=r}else{e.$set(e.editorFormdata,o,a[0]);d=t.currentTarget.dataset.formidx;e.formvaldata[d]=a[0]}else e.pic=a[0]}),1)},removepic:function(t){var e=this;e.pic=""},uploadimg:function(t){var e=this,o=t.currentTarget.dataset.field,i=e[o];i||(i=[]),a.chooseImage((function(t){for(var a=0;a<t.length;a++)i.push(t[a]);"pics"==o&&(e.pics=i)}),1)},removeimg:function(t){var e=this,a=t.currentTarget.dataset.index,o=t.currentTarget.dataset.field,i=t.currentTarget.dataset.idx;if(i>=0){var r=t.currentTarget.dataset.type;if(e.editorFormdata||(e.ditorFormdata=[]),"pics"!=r){d=e.editorFormdata;var n=t.currentTarget.dataset.formidx;return d.splice(i,1),e.editorFormdata=d,void(e.formvaldata[n]="")}var d=e.editorFormdata[i];d.splice(a,1),e.editorFormdata[i]=d,e.formvaldata[n]=d}if("pics"==o){d=e.pics;d.splice(a,1),e.pics=d}},uploadvideo:function(e){var o=this;t.chooseVideo({sourceType:["album","camera"],maxDuration:60,success:function(e){var i=e.tempFilePath;a.showLoading("上传中"),t.uploadFile({url:a.globalData.baseurl+"ApiImageupload/uploadImg/aid/"+a.globalData.aid+"/platform/"+a.globalData.platform+"/session_id/"+a.globalData.session_id,filePath:i,name:"file",success:function(t){a.showLoading(!1);var e=JSON.parse(t.data);1==e.status?o.videos.push(e.url):a.alert(e.msg)},fail:function(t){a.showLoading(!1),a.alert(t.errMsg)}})},fail:function(t){console.log(t)}})},removeVideo:function(t){var e=this,a=t.currentTarget.dataset.index,o=e.videos;o.splice(a,1),e.videos=o},setfield:function(t){var e=t.currentTarget.dataset.formidx,a=t.detail.value;this.formvaldata[e]=a},editorBindPickerChange:function(t){console.log("editorBindPickerChange");var e=t.currentTarget.dataset.idx,a=t.detail.value;this.editorFormdata||(this.editorFormdata=[]),this.$set(this.editorFormdata,e,a);var o=t.currentTarget.dataset.formidx;this.formvaldata[o]=a},onchange:function(t,e){var a=t.detail.value,o=a[0].text+","+a[1].text+","+a[2].text;this.$set(this.editorFormdata,e,o),this.formvaldata["form"+e]=o}}};e.default=o}).call(this,a(2)["default"])},798:function(t,e,a){"use strict";a.r(e);var o=a(799),i=a.n(o);for(var r in o)["default"].indexOf(r)<0&&function(t){a.d(e,t,(function(){return o[t]}))}(r);e["default"]=i.a},799:function(t,e,a){}},[[792,"common/runtime","common/vendor"]]]);
+(global["webpackJsonp"] = global["webpackJsonp"] || []).push([["activity/toupiao/baoming"],{
+
+/***/ 790:
+/*!***************************************************************************!*\
+  !*** D:/web/李爽/qianai365/main.js?{"page":"activity%2Ftoupiao%2Fbaoming"} ***!
+  \***************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+/* WEBPACK VAR INJECTION */(function(wx, createPage) {
+
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ 4);
+__webpack_require__(/*! uni-pages */ 26);
+var _vue = _interopRequireDefault(__webpack_require__(/*! vue */ 25));
+var _baoming = _interopRequireDefault(__webpack_require__(/*! ./activity/toupiao/baoming.vue */ 791));
+// @ts-ignore
+wx.__webpack_require_UNI_MP_PLUGIN__ = __webpack_require__;
+createPage(_baoming.default);
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/wx.js */ 1)["default"], __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["createPage"]))
+
+/***/ }),
+
+/***/ 791:
+/*!********************************************************!*\
+  !*** D:/web/李爽/qianai365/activity/toupiao/baoming.vue ***!
+  \********************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _baoming_vue_vue_type_template_id_81a230b6___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./baoming.vue?vue&type=template&id=81a230b6& */ 792);
+/* harmony import */ var _baoming_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./baoming.vue?vue&type=script&lang=js& */ 794);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _baoming_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _baoming_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+/* harmony import */ var _baoming_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./baoming.vue?vue&type=style&index=0&lang=css& */ 796);
+/* harmony import */ var _HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/runtime/componentNormalizer.js */ 36);
+
+var renderjs
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _baoming_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _baoming_vue_vue_type_template_id_81a230b6___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _baoming_vue_vue_type_template_id_81a230b6___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null,
+  false,
+  _baoming_vue_vue_type_template_id_81a230b6___WEBPACK_IMPORTED_MODULE_0__["components"],
+  renderjs
+)
+
+component.options.__file = "activity/toupiao/baoming.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ 792:
+/*!***************************************************************************************!*\
+  !*** D:/web/李爽/qianai365/activity/toupiao/baoming.vue?vue&type=template&id=81a230b6& ***!
+  \***************************************************************************************/
+/*! exports provided: render, staticRenderFns, recyclableRender, components */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_baoming_vue_vue_type_template_id_81a230b6___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--17-0!../../../../../HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!../../../../../HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-uni-app-loader/page-meta.js!../../../../../HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!../../../../../HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./baoming.vue?vue&type=template&id=81a230b6& */ 793);
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_baoming_vue_vue_type_template_id_81a230b6___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_baoming_vue_vue_type_template_id_81a230b6___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return _HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_baoming_vue_vue_type_template_id_81a230b6___WEBPACK_IMPORTED_MODULE_0__["recyclableRender"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "components", function() { return _HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_baoming_vue_vue_type_template_id_81a230b6___WEBPACK_IMPORTED_MODULE_0__["components"]; });
+
+
+
+/***/ }),
+
+/***/ 793:
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--17-0!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-uni-app-loader/page-meta.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/web/李爽/qianai365/activity/toupiao/baoming.vue?vue&type=template&id=81a230b6& ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns, recyclableRender, components */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return recyclableRender; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "components", function() { return components; });
+var components
+try {
+  components = {
+    uniDataPicker: function () {
+      return Promise.all(/*! import() | components/uni-data-picker/uni-data-picker */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/uni-data-picker/uni-data-picker")]).then(__webpack_require__.bind(null, /*! @/components/uni-data-picker/uni-data-picker.vue */ 4740))
+    },
+    loading: function () {
+      return __webpack_require__.e(/*! import() | components/loading/loading */ "components/loading/loading").then(__webpack_require__.bind(null, /*! @/components/loading/loading.vue */ 4792))
+    },
+    dpTabbar: function () {
+      return __webpack_require__.e(/*! import() | components/dp-tabbar/dp-tabbar */ "components/dp-tabbar/dp-tabbar").then(__webpack_require__.bind(null, /*! @/components/dp-tabbar/dp-tabbar.vue */ 4771))
+    },
+    popmsg: function () {
+      return __webpack_require__.e(/*! import() | components/popmsg/popmsg */ "components/popmsg/popmsg").then(__webpack_require__.bind(null, /*! @/components/popmsg/popmsg.vue */ 4785))
+    },
+    wxxieyi: function () {
+      return __webpack_require__.e(/*! import() | components/wxxieyi/wxxieyi */ "components/wxxieyi/wxxieyi").then(__webpack_require__.bind(null, /*! @/components/wxxieyi/wxxieyi.vue */ 4799))
+    },
+  }
+} catch (e) {
+  if (
+    e.message.indexOf("Cannot find module") !== -1 &&
+    e.message.indexOf(".vue") !== -1
+  ) {
+    console.error(e.message)
+    console.error("1. 排查组件名称拼写是否正确")
+    console.error(
+      "2. 排查组件是否符合 easycom 规范，文档：https://uniapp.dcloud.net.cn/collocation/pages?id=easycom"
+    )
+    console.error(
+      "3. 若组件不符合 easycom 规范，需手动引入，并在 components 中注册该组件"
+    )
+  } else {
+    throw e
+  }
+}
+var render = function () {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  var l1 = _vm.isload
+    ? _vm.__map(_vm.toupiao.formdata, function (item, idx) {
+        var $orig = _vm.__get_orig(item)
+        var l0 =
+          item.key == "checkbox"
+            ? _vm.__map(item.val2, function (item1, idx1) {
+                var $orig = _vm.__get_orig(item1)
+                var m0 =
+                  _vm.editorFormdata[idx] &&
+                  _vm.inArray(item1, _vm.editorFormdata[idx])
+                return {
+                  $orig: $orig,
+                  m0: m0,
+                }
+              })
+            : null
+        return {
+          $orig: $orig,
+          l0: l0,
+        }
+      })
+    : null
+  var g0 = _vm.isload && _vm.toupiao_type == 0 ? _vm.pics.join(",") : null
+  var g1 =
+    _vm.isload && !(_vm.toupiao_type == 0) && _vm.toupiao_type == 1
+      ? _vm.videos.join(",")
+      : null
+  _vm.$mp.data = Object.assign(
+    {},
+    {
+      $root: {
+        l1: l1,
+        g0: g0,
+        g1: g1,
+      },
+    }
+  )
+}
+var recyclableRender = false
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ 794:
+/*!*********************************************************************************!*\
+  !*** D:/web/李爽/qianai365/activity/toupiao/baoming.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_baoming_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../HBuilderX/plugins/uniapp-cli/node_modules/babel-loader/lib!../../../../../HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--13-1!../../../../../HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/script.js!../../../../../HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!../../../../../HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./baoming.vue?vue&type=script&lang=js& */ 795);
+/* harmony import */ var _HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_baoming_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_baoming_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_baoming_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_baoming_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_baoming_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ 795:
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--13-1!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/script.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/web/李爽/qianai365/activity/toupiao/baoming.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+/* WEBPACK VAR INJECTION */(function(uni) {
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+var app = getApp();
+var _default = {
+  data: function data() {
+    return {
+      opt: {},
+      loading: false,
+      isload: false,
+      menuindex: -1,
+      pre_url: app.globalData.pre_url,
+      pic: '',
+      pics: [],
+      info: {},
+      toupiao: {},
+      headimg: [],
+      latitude: '',
+      longitude: '',
+      videos: [],
+      toupiao_type: 0,
+      editorFormdata: [],
+      formvaldata: [],
+      items: []
+    };
+  },
+  onLoad: function onLoad(opt) {
+    this.opt = app.getopts(opt);
+    this.getdata();
+  },
+  onPullDownRefresh: function onPullDownRefresh() {
+    this.getdata();
+  },
+  methods: {
+    getdata: function getdata() {
+      var that = this;
+      that.loading = true;
+      app.get('ApiToupiao/baoming', {
+        id: that.opt.id
+      }, function (res) {
+        that.loading = false;
+        if (res.status == 1) {
+          that.info = res.info;
+          that.toupiao = res.toupiao;
+          if (that.toupiao.fanwei == 1) {
+            app.getLocation(function (res2) {
+              that.latitude = res2.latitude;
+              that.longitude = res2.longitude;
+            });
+          }
+          var pics = res.info ? res.info.pics : '';
+          if (pics) {
+            pics = pics.split(',');
+          } else {
+            pics = [];
+          }
+          that.pics = pics;
+          that.pic = res.info.pic ? res.info.pic : '';
+          if (res.toupiao && res.toupiao.toupiao_type) {
+            that.toupiao_type = res.toupiao.toupiao_type;
+            if (that.toupiao_type == 1) {
+              var videos = res.info ? res.info.videos : '';
+              if (videos) {
+                videos = videos.split(',');
+              } else {
+                videos = [];
+              }
+              that.videos = videos;
+            }
+          }
+
+          /* 报名自定义字段 */
+          if (res.toupiao && res.toupiao.editorFormdata) {
+            that.editorFormdata = res.toupiao.editorFormdata;
+            that.formvaldata = res.toupiao.formvaldata;
+            uni.request({
+              url: app.globalData.pre_url + '/static/area.json',
+              data: {},
+              method: 'GET',
+              header: {
+                'content-type': 'application/json'
+              },
+              success: function success(res2) {
+                that.items = res2.data;
+              }
+            });
+          }
+          that.loaded();
+        } else {
+          app.alert(res.msg);
+          setTimeout(function () {
+            app.goback();
+          }, 1000);
+        }
+      });
+    },
+    formSubmit: function formSubmit(e) {
+      var that = this;
+      var formdata = e.detail.value;
+      formdata.id = that.opt.id;
+      if (formdata.name == '') {
+        app.alert('请输入名称');
+        return;
+      }
+      if (formdata.weixin == '') {
+        app.alert('请输入联系方式');
+        return;
+      }
+      if (formdata.pic == '') {
+        app.alert('请上传首图');
+        return;
+      }
+      formdata["latitude"] = that.latitude;
+      formdata["longitude"] = that.longitude;
+      /* 报名自定义字段验证 */
+      if (that.toupiao.formdata) {
+        var formdataSet = that.toupiao.formdata;
+        var formvaldata = that.formvaldata;
+        for (var i = 0; i < formdataSet.length; i++) {
+          var value = formvaldata['form' + i];
+          if (formdataSet[i].val3 == 1 && (formvaldata['form' + i] === '' || formvaldata['form' + i] === undefined || formvaldata['form' + i].length == 0)) {
+            app.alert(formdataSet[i].val1 + ' 必填');
+            return;
+          }
+          if (formdataSet[i].key == 'selector') {
+            if (formdataSet[i].val2[formvaldata['form' + i]]) {
+              value = formdataSet[i].val2[formvaldata['form' + i]];
+            }
+          }
+          formdata['form' + i] = value;
+        }
+      }
+      /* 报名自定义字段验证 end */
+      app.showLoading('提交中');
+      app.post("ApiToupiao/baoming", formdata, function (data) {
+        app.showLoading(false);
+        if (data.status == 1) {
+          app.success(data.msg);
+          setTimeout(function () {
+            app.goto('index?id=' + that.opt.id);
+          }, 1000);
+        } else {
+          app.error(data.msg);
+        }
+      });
+    },
+    uploadpic: function uploadpic(e) {
+      var that = this;
+      var idx = e.currentTarget.dataset.idx;
+      var type = e.currentTarget.dataset.type;
+      app.chooseImage(function (urls) {
+        /* 报名自定义字段 */
+        if (idx >= 0) {
+          if (!that.editorFormdata) that.editorFormdata = [];
+          if (type == 'pics') {
+            var pics = that.editorFormdata[idx];
+            if (!pics) {
+              pics = [];
+            }
+            for (var i = 0; i < urls.length; i++) {
+              pics.push(urls[i]);
+            }
+            that.$set(that.editorFormdata, idx, pics);
+            var field = e.currentTarget.dataset.formidx;
+            that.formvaldata[field] = pics;
+          } else {
+            that.$set(that.editorFormdata, idx, urls[0]);
+            var field = e.currentTarget.dataset.formidx;
+            that.formvaldata[field] = urls[0];
+          }
+        } else {
+          that.pic = urls[0];
+        }
+      }, 1);
+    },
+    removepic: function removepic(e) {
+      var that = this;
+      that.pic = '';
+    },
+    uploadimg: function uploadimg(e) {
+      var that = this;
+      var field = e.currentTarget.dataset.field;
+      var pics = that[field];
+      if (!pics) pics = [];
+      app.chooseImage(function (urls) {
+        for (var i = 0; i < urls.length; i++) {
+          pics.push(urls[i]);
+        }
+        if (field == 'pics') that.pics = pics;
+      }, 1);
+    },
+    removeimg: function removeimg(e) {
+      var that = this;
+      var index = e.currentTarget.dataset.index;
+      var field = e.currentTarget.dataset.field;
+      var idx = e.currentTarget.dataset.idx;
+      /* 报名自定义字段 */
+      if (idx >= 0) {
+        var type = e.currentTarget.dataset.type;
+        if (!that.editorFormdata) that.ditorFormdata = [];
+        if (type == 'pics') {
+          var pics = that.editorFormdata[idx];
+          pics.splice(index, 1);
+          that.editorFormdata[idx] = pics;
+          that.formvaldata[formidx] = pics;
+        } else {
+          var pics = that.editorFormdata;
+          var formidx = e.currentTarget.dataset.formidx;
+          pics.splice(idx, 1);
+          that.editorFormdata = pics;
+          that.formvaldata[formidx] = '';
+          return;
+        }
+      }
+      if (field == 'pics') {
+        var pics = that.pics;
+        pics.splice(index, 1);
+        that.pics = pics;
+      }
+    },
+    uploadvideo: function uploadvideo(e) {
+      var that = this;
+      uni.chooseVideo({
+        sourceType: ['album', 'camera'],
+        maxDuration: 60,
+        success: function success(res) {
+          var tempFilePath = res.tempFilePath;
+          app.showLoading('上传中');
+          uni.uploadFile({
+            url: app.globalData.baseurl + 'ApiImageupload/uploadImg/aid/' + app.globalData.aid + '/platform/' + app.globalData.platform + '/session_id/' + app.globalData.session_id,
+            filePath: tempFilePath,
+            name: 'file',
+            success: function success(res) {
+              app.showLoading(false);
+              var data = JSON.parse(res.data);
+              if (data.status == 1) {
+                that.videos.push(data.url);
+              } else {
+                app.alert(data.msg);
+              }
+            },
+            fail: function fail(res) {
+              app.showLoading(false);
+              app.alert(res.errMsg);
+            }
+          });
+        },
+        fail: function fail(res) {
+          console.log(res); //alert(res.errMsg);
+        }
+      });
+    },
+
+    removeVideo: function removeVideo(e) {
+      var that = this;
+      var index = e.currentTarget.dataset.index;
+      var video = that.videos;
+      video.splice(index, 1);
+      that.videos = video;
+    },
+    setfield: function setfield(e) {
+      var field = e.currentTarget.dataset.formidx;
+      var value = e.detail.value;
+      this.formvaldata[field] = value;
+    },
+    editorBindPickerChange: function editorBindPickerChange(e) {
+      console.log('editorBindPickerChange');
+      var that = this;
+      var idx = e.currentTarget.dataset.idx;
+      var val = e.detail.value;
+      if (!this.editorFormdata) this.editorFormdata = [];
+      this.$set(this.editorFormdata, idx, val);
+      var field = e.currentTarget.dataset.formidx;
+      this.formvaldata[field] = val;
+    },
+    onchange: function onchange(e, idx) {
+      var value = e.detail.value;
+      var regiondata = value[0].text + ',' + value[1].text + ',' + value[2].text;
+      this.$set(this.editorFormdata, idx, regiondata);
+      this.formvaldata['form' + idx] = regiondata;
+    }
+  }
+};
+exports.default = _default;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
+
+/***/ }),
+
+/***/ 796:
+/*!*****************************************************************************************!*\
+  !*** D:/web/李爽/qianai365/activity/toupiao/baoming.vue?vue&type=style&index=0&lang=css& ***!
+  \*****************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_baoming_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../HBuilderX/plugins/uniapp-cli/node_modules/mini-css-extract-plugin/dist/loader.js??ref--6-oneOf-1-0!../../../../../HBuilderX/plugins/uniapp-cli/node_modules/css-loader/dist/cjs.js??ref--6-oneOf-1-1!../../../../../HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/stylePostLoader.js!../../../../../HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--6-oneOf-1-2!../../../../../HBuilderX/plugins/uniapp-cli/node_modules/postcss-loader/src??ref--6-oneOf-1-3!../../../../../HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!../../../../../HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./baoming.vue?vue&type=style&index=0&lang=css& */ 797);
+/* harmony import */ var _HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_baoming_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_baoming_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_baoming_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_baoming_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_2_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_baoming_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ 797:
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/mini-css-extract-plugin/dist/loader.js??ref--6-oneOf-1-0!./node_modules/css-loader/dist/cjs.js??ref--6-oneOf-1-1!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--6-oneOf-1-2!./node_modules/postcss-loader/src??ref--6-oneOf-1-3!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/web/李爽/qianai365/activity/toupiao/baoming.vue?vue&type=style&index=0&lang=css& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+// extracted by mini-css-extract-plugin
+    if(false) { var cssReload; }
+  
+
+/***/ })
+
+},[[790,"common/runtime","common/vendor"]]]);
 //# sourceMappingURL=../../../.sourcemap/mp-weixin/activity/toupiao/baoming.js.map

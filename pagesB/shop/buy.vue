@@ -1193,7 +1193,7 @@
 					</view>
 					<view class="popup__content">
 						<view class="orderinfo">
-							<view class="item" v-for="item in selectmemberinfo" :key="index">
+							<view class="item" v-for="(item, index) in selectmemberinfo" :key="index">
 								<text class="t1">{{item[0]}}</text>
 								<view class="t2" v-if="item[2]=='upload'"><image :src="item[1]" style="width:400rpx;height:auto" mode="widthFix" @tap="previewImage" :data-url="item[1]"/></view>
 								<text class="t2" v-else>{{item[1]}}</text>

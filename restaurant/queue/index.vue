@@ -20,7 +20,7 @@
 		<view class="clist">
 			<view class="title">当前排队</view>
 			<view class="content">
-				<view class="item" v-for="item in clist" :key="index">
+				<view class="item" v-for="(item, index) in clist" :key="index">
 					<view class="f1">
 						<view class="t1">{{item.name}}</view>
 						<view class="t2">{{item.seat_min}}-{{item.seat_max}}人</view>

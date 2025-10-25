@@ -11,7 +11,7 @@
 				</view>
 			</view>
 			<view class="shop-box">
-				<view class="shop-item" v-for="item in contentList" :key="index">
+				<view class="shop-item" v-for="(item, index) in contentList" :key="index">
 					<image class="shop-img" :src="item.pic ? item.pic : logo" mode="aspectFill"> </image>
 					<view class="f2 flex-col flex1">
 						<view class="shop-name multi-ellipsis-2">

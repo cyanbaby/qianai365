@@ -224,14 +224,13 @@
                         </view>
                         <view class="content-card-item4-enter">
                             <view class="content-card-item4-enter-img">
-                                <image
-                                    v-if="favorite.data"
+                                <image v-if="favorite.data"
                                     class="img"
                                     mode="heightFix"
                                     :src="favorite.data.product.pic" style="border: 2px solid #eb7628; border-radius: 100%" />
                                 <image v-else class="img" mode="heightFix" :src="`/static/img/my-icon-2.png`" style="border: 2px solid #eb7628; border-radius: 100%" />
                             </view>
-                            <view class="content-card-item4-enter-name" style="color: red">
+                            <view class="content-card-item4-enter-name" style="color: red" v-if="favorite">
                                 {{ favorite.count }}人收藏
                             </view>
                         </view>
@@ -251,16 +250,15 @@
                         </view>
                         <view class="content-card-item4-enter">
                             <view class="content-card-item4-enter-img">
-                                <image
-                                    v-if="follow.data && follow.data.business && follow.data.business.logo"
+                                <image v-if="follow.data && follow.data.business && follow.data.business.logo"
                                     class="img"
                                     mode="heightFix"
                                     :src="follow.data.business.logo"
                                     style="border: 2px solid #eb7628; border-radius: 100%" />
                                 <image v-else class="img" mode="heightFix" :src="`/static/img/my-icon-3.png`" style="border: 2px solid #eb7628; border-radius: 100%" />
                             </view>
-                            <view class="content-card-item4-enter-name" style="color: red" v-if="follow.data">
-                                {{ follow.data.business.name }}
+                            <view class="content-card-item4-enter-name" style="color: red" v-if="follow.data && follow.data.business">
+                                {{ follow.data.business.name || '' }}
                             </view>
                         </view>
                     </view>
@@ -279,8 +277,7 @@
                         </view>
                         <view class="content-card-item4-enter">
                             <view class="content-card-item4-enter-img">
-                                <image
-                                    v-if="history.data"
+                                <image v-if="history.data"
                                     class="img"
                                     mode="heightFix"
                                     :src="history.data.product.pic" />

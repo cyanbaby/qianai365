@@ -57,7 +57,7 @@
               </view>
 							<view class="bus_score">
                 <view style="display:flex;align-items:center;">
-                  <image class="img" v-for="(item2,index2) in [0,1,2,3,4]" :src="pre_url+'/static/img/star' + (item.comment_score>item2?'2native':'') + '.png'"/>
+                  <image class="img" v-for="(item2,index2) in [0,1,2,3,4]" :key="index2" :src="pre_url+'/static/img/star' + (item.comment_score>item2?'2native':'') + '.png'"/>
                   <view class="txt">{{item.comment_score}}分</view>
                 </view>
                 <view class="bus_sales" v-if="item.turnover_show == 1" :style="{color:t('color1')}">营业额：{{item.turnover}}</view>

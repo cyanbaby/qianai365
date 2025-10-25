@@ -89,7 +89,7 @@
 			</view>
 			<view class="item">
 				<text class="t1">图片</text>
-				<text class="t2" v-if="detail.refund_pics && detail.refund_pics.length > 0"><block v-for="item in detail.refund_pics"><image :src="item" class="imageMin" mode="widthFix" @tap="previewImage" :data-url="item"/></block></text>
+				<text class="t2" v-if="detail.refund_pics && detail.refund_pics.length > 0"><block v-for="(item, index) in detail.refund_pics" :key="index"><image :src="item" class="imageMin" mode="widthFix" @tap="previewImage" :data-url="item"/></block></text>
 				<text class="t2" v-else>无</text>
 			</view>
 			<view class="item" v-if="detail.refund_checkremark">

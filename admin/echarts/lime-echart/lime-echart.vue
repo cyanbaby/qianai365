@@ -5,7 +5,7 @@
 			<view class="customTooltips" :style="{left: position[0] + 'px',top: position[1] + 'px'}" v-if="params.length && position.length && showTip">
 				<view>这是个自定的tooltips</view>
 				<view>{{params[0]['axisValue']}}</view>
-				<view v-for="item in params">
+				<view v-for="(item, index) in params" :key="index">
 					<view>
 						<text>{{item.seriesName}}</text>
 						<text>{{item.value}}</text>

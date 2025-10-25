@@ -33,7 +33,7 @@
             </view>
           </view>
         </template>
-        <template #right>
+        <template slot="right">
           <view v-if="!show_search">
             <view class="header-right">
               <view class="header-right-item" @click="show_search = true">

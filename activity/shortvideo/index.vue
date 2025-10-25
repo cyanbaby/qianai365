@@ -44,23 +44,49 @@
                         :disable-touch="false"
                         @change="onSwiperChange">
                         <swiper-item v-for="(item, i) in videoList" :key="item.id">
-                            <video
-                                class="video"
-                                :id="item.id"
-                                :ref="item.id"
-                                :autoplay="false"
-                                :src="item.src"
-                                :controls="false"
-                                :loop="true"
-                                :show-center-play-btn="false"
-                                :show-progress="isSmallWindow"
-                                :object-fit="'cover'"
-                                @tap="playpause"
-                                @play="onplay"
-                                @ended="playend"
-                                @timeupdate="timeupdate"
-                                @error="changeBid"
-                                :enable-progress-gesture="false"></video>
+							<!-- #ifdef APP-PLUS -->
+							<view class="video" @tap="playpause">
+								<DomVideoPlayer 
+									class="video"
+									:id="item.id"
+									:ref="item.id"
+									:autoplay="false"
+									:src="item.src"
+									:controls="false"
+									:loop="true"
+									:show-center-play-btn="false"
+									:object-fit="'cover'"
+									objectFit="cover"
+									:isLoading="true"
+									@play="onplay"
+									@pause="onpause"
+									@ended="playend"
+									@timeupdate="timeupdate"
+									@durationchange="durationchange"
+									@error="changeBid">
+								</DomVideoPlayer>
+							</view>
+							<!-- #endif -->
+							<!-- #ifndef APP-PLUS -->
+							<video
+								class="video"
+								:id="item.id"
+								:ref="item.id"
+								:autoplay="false"
+								:src="item.src"
+								:controls="false"
+								:loop="true"
+								:show-center-play-btn="false"
+								:show-progress="isSmallWindow"
+								:object-fit="'cover'"
+								@tap="playpause"
+								@play="onplay"
+								@pause="onpause"
+								@ended="playend"
+								@timeupdate="timeupdate"
+								@error="changeBid"
+								:enable-progress-gesture="false"></video>
+							<!-- #endif -->
                         </swiper-item>
                     </swiper>
                 </view>
@@ -99,6 +125,7 @@
         <!-- <view v-if="!isalipay" class="goback" @tap="goback" :style="{top:gobacktopHeight+'px'}">
 			<image class="goback-img" :src="pre_url+'/static/img/goback.png'" />
 		</view> -->
+		
         <view v-if="!isplayst" class="playbox" @tap.stop="playClick">
             <image :src="pre_url + '/static/img/shortvideo_playnum.png'" class="playbox-img" />
         </view>
@@ -777,7 +804,7 @@ export default {
             showproduct: false,
             prolist: [],
             isplay: false,
-            isplayst: true,
+            isplayst: false,
             isalipay: false,
             pageHeight: '',
             bottomshare_status: 0, //底部分享信息
@@ -891,6 +918,30 @@ export default {
         // }
     },
     methods: {
+		videoPlay() {
+			// #ifdef APP-PLUS
+				this.$refs[`video` + this._videoIndex][0].play();
+			// #endif
+			// #ifndef APP-PLUS
+				uni.createVideoContext(`video` + this._videoIndex).play();
+			// #endif
+		},
+		videoPause() {
+			// #ifdef APP-PLUS
+				this.$refs[`video` + this._videoIndex][0].pause();
+			// #endif
+			// #ifndef APP-PLUS
+				uni.createVideoContext(`video` + this._videoIndex).pause();
+			// #endif
+		},
+		videoSeek(n) {
+			// #ifdef APP-PLUS
+				this.$refs[`video` + this._videoIndex][0].toSeek(n);
+			// #endif
+			// #ifndef APP-PLUS
+				uni.createVideoContext(`video` + this._videoIndex).seek(n);
+			// #endif
+		},
         setVideoSwipeActionState(state) {
             // console.log(state.direction, state.left);
             var left = state.left || 0;
@@ -999,7 +1050,7 @@ export default {
             this._videoIndex = 0;
             this._videoContextList = [];
             for (var i = 0; i < this.videoList.length; i++) {
-                this._videoContextList.push(uni.createVideoContext('video' + i, this));
+                // this._videoContextList.push(uni.createVideoContext('video' + i, this));
             }
             this._videoDataIndex = 0;
         },
@@ -1105,16 +1156,14 @@ export default {
             this.circular = this._videoDataIndex != 0;
 
             if (this._videoIndex >= 0) {
-                uni.createVideoContext(`video` + this._videoIndex).pause();
-                uni.createVideoContext(`video` + this._videoIndex).seek(0);
+                // uni.createVideoContext(`video` + this._videoIndex).pause();
+                // uni.createVideoContext(`video` + this._videoIndex).seek(0);
+				this.videoPause();
+				this.videoSeek(0);
             }
 
             this._videoIndex = currentIndex;
             this.$forceUpdate();
-
-            setTimeout(() => {
-                this.updateVideo(isNext);
-            }, 200);
 
             this.showcomment = false;
             this.prodialogshow = true;
@@ -1125,7 +1174,11 @@ export default {
                     oldid: oldid,
                     oldjindu: oldjindu
                 },
-                function () {}
+                function () {
+					setTimeout(() => {
+					    that.updateVideo(isNext);
+					}, 200);
+				}
             );
             // #ifndef APP-PLUS
             that.loaded({
@@ -1162,26 +1215,34 @@ export default {
             const videoId = this.videoDataList[this._videoDataIndex].id;
             this.giveRewardTime(videoId);
         },
+		onpause() {
+			// this.isplay = false;
+			// this.isplayst = false;
+		},
         playClick: function () {
-            uni.createVideoContext(`video` + this._videoIndex).play();
+            // uni.createVideoContext(`video` + this._videoIndex).play();
+			this.videoPlay();
             this.isplayst = true;
 
             const videoId = this.videoDataList[this._videoDataIndex].id;
             this.giveRewardTime(videoId);
         },
         playpause: function () {
-            if (this.playst) {
-                uni.createVideoContext(`video` + this._videoIndex).pause();
+			var playst = this.playst;
+            if (playst) {
+                // uni.createVideoContext(`video` + this._videoIndex).pause();
+				this.videoPause();
                 if (this.timer) {
                     clearInterval(this.timer);
                 }
             } else {
-                uni.createVideoContext(`video` + this._videoIndex).play();
+                // uni.createVideoContext(`video` + this._videoIndex).play();
+				this.videoPlay();	
 
                 const videoId = this.videoDataList[this._videoDataIndex].id;
                 this.giveRewardTime(videoId);
             }
-            this.playst = !this.playst;
+            this.playst = !playst;
         },
         // 奖励计时
         giveRewardTime(videoId) {
@@ -1257,8 +1318,11 @@ export default {
 
             this.isplay = false;
             this.isplayst = true;
+			// #ifdef APP-PLUS
+			// #endif
             setTimeout(() => {
-                uni.createVideoContext(`video` + this._videoIndex).play();
+                // uni.createVideoContext(`video` + this._videoIndex).play();
+				this.videoPlay();
                 this.countdownGetType = true;
             }, 200);
             setTimeout(() => {
@@ -1274,6 +1338,7 @@ export default {
                     ' next d:' +
                     this.getNextDataIndex(isNext)
             );
+			
         },
         prodialogClose: function () {
             this.prodialogshow = false;
@@ -1684,41 +1749,60 @@ export default {
         timeupdate: function (e) {
             //跳转到指定播放位置 initial-time 时间为秒
             let that = this;
-            //播放的总时长
-            var duration = e.detail.duration;
-            if (isNaN(duration)) {
-                return;
-            }
-            // that.videoDataList[that._videoDataIndex].award_show &&
-            // 视频播放 倒计时重置
-            if (that.countdownGetType) {
-                that.reset();
-                that.countdownGetType = false;
-            }
-            if (that.currentValue < 100 || that.hasMoreStatus) {
-                that.updateValueW((e.detail.currentTime / e.detail.duration) * 100);
-                that.convertSecondsToHMS(Math.round(e.detail.duration - e.detail.currentTime));
-            }
             //实时播放进度 秒数
-            var currentTime = e.detail.currentTime;
+			var currentTime = 0;
+			// #ifdef APP-PLUS
+				currentTime = e;
+			// #endif
+			// #ifndef APP-PLUS
+				currentTime =  e.detail.currentTime;
+			// #endif
             //当前视频进度
             that.currentTime = currentTime; //实时播放进度
             var min = Math.floor(currentTime / 60);
             var second = currentTime % 60;
             that.nowtime = (min >= 10 ? min : '0' + min) + ':' + (second >= 10 ? second : '0' + second);
-            //计算进度
-            if (that.playJd < 100) {
-                that.playJd = (that.currentTime / (duration - 1)).toFixed(2) * 100;
-                if (that.playJd > 100) that.playJd = 100;
-            }
-            var jindu = that.playJd.toFixed(1);
-            var oldjindu = that.jindu;
-            that.jindu = jindu;
-            if (that.islooklog && jindu == 100 && jindu > oldjindu) {
-                //更新进度
-                that.upjindu();
-            }
+            // #ifdef H5
+            	that.durationchange(e);
+            // #endif
         },
+		durationchange(e) {
+            let that = this;
+			var duration = 0;
+			//播放的总时长
+			// #ifdef APP-PLUS
+				duration = e;
+			// #endif
+			// #ifndef APP-PLUS
+				duration = e.detail.duration;
+			// #endif
+			if (isNaN(duration)) {
+			    return;
+			}
+			// that.videoDataList[that._videoDataIndex].award_show &&
+			// 视频播放 倒计时重置
+			if (that.countdownGetType) {
+			    that.reset();
+			    that.countdownGetType = false;
+			}
+			if (that.currentValue < 100 || that.hasMoreStatus) {
+			    that.updateValueW((that.currentTime / duration) * 100);
+			    that.convertSecondsToHMS(Math.round(duration - that.currentTime));
+			}
+			
+			//计算进度
+			if (that.playJd < 100) {
+			    that.playJd = (that.currentTime / (duration - 1)).toFixed(2) * 100;
+			    if (that.playJd > 100) that.playJd = 100;
+			}
+			var jindu = that.playJd.toFixed(1);
+			var oldjindu = that.jindu;
+			that.jindu = jindu;
+			if (that.islooklog && jindu == 100 && jindu > oldjindu) {
+			    //更新进度
+			    that.upjindu();
+			}
+		},
         upjindu: function () {
             var that = this;
             if (!that.islooklog) {

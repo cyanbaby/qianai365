@@ -43,7 +43,7 @@
 			</view>
 		</view>
 		<view class="orderinfo" v-if="(detail.formdata).length > 0">
-			<view class="item" v-for="item in detail.formdata" :key="index">
+			<view class="item" v-for="(item, index) in detail.formdata" :key="index">
 				<text class="t1">{{item[0]}}</text>
 				<view class="t2" v-if="item[2]=='upload'"><image :src="item[1]" style="width:400rpx;height:auto" mode="widthFix" @tap="previewImage" :data-url="item[1]"/></view>
 				<view class="t2" v-else-if="item[2]=='upload_video'"><video :src="item[1]" style="width: 100%;"/></video></view>

@@ -43,7 +43,7 @@
 						<view class="title-view">{{hotel.name}}</view>
 						<view class="hotel-nature">
 							<view class="star-view" v-if="hotel.hotellevel>0">
-								<image class="start"  :src="pre_url+'/static/img/star2native.png'" v-for="(item,index) in hotel.hotellevel+2"></image>
+								<image class="start"  :src="pre_url+'/static/img/star2native.png'" v-for="(item,index) in ((hotel.hotellevel|| 0) + 2)" :key="index"></image>
 							</view>
 							<view class="hotspot-nature-text" v-if="nature != null">{{ nature }}</view>
 						</view>

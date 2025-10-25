@@ -27,7 +27,7 @@
 					<view class="withdrawtype">
 						<view class="f1">选择兑换方式：</view>
 						<view class="f2">
-							<view class="item" v-for="item in wallet" @tap.stop="changeradio" :data-paytype="item.type">
+							<view class="item" v-for="(item, i) in wallet" :key="i" @tap.stop="changeradio" :data-paytype="item.type">
 								<view class="t1">
 									<image v-if="item.img != ''" class="img" :src="item.img" />{{item.title}}
 								</view>

@@ -1211,6 +1211,14 @@
 					data: param,
 					method: method,
 					success: function(res) {
+						// #ifdef APP-PLUS
+						// console.log('success', {
+						// 	url,
+						// 	param,
+						// 	method,
+						// 	res
+						// })
+						// #endif
 						app.setinitdata(res);
 				 
 						if (res.data && res.data.status == -1) { //跳转登录页
@@ -1325,6 +1333,14 @@
 						}
 					},
 					fail: function(res) {
+						// #ifdef APP-PLUS
+						console.log('fail', {
+							url,
+							param,
+							method,
+							res
+						})
+						// #endif
 						try {
 							if (oldurl != 'ApiIndex/linked') {
 								if (res.errMsg != 'request:fail timeout') {

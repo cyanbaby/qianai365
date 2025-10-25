@@ -2,7 +2,7 @@
 			<view class="dp-index index-content">
 				<view class="index-content-header">
 					<!-- <u-status-bar></u-status-bar> -->
-					<view class="index-content-header-tabs">
+					<view class="index-content-header-tabs" v-if="tlist.length">
 						<u-tabs :inactiveStyle="{color:'#fff'}" :activeStyle="{color:'#fff',fontSize:'17px'}" lineColor="#fff" @click="click" :list="tlist"></u-tabs>
 						<view class="index-content-header-tabs-right" @click="clickM">
 							<image class="index-content-header-tabs-right-bg" mode="widthFix" :src="changeImageSrc('/static/img/index-content-header-tabs-right-1.png')"></image>
@@ -66,7 +66,7 @@
 				
 				<view class="index-content-banner">
 					<image class="index-content-banner-img" mode="widthFix" @click="cclick(1,data[11].hrefurl)" :src="'/static/img/index-content-banner.png'"></image>
-					<view class="index-content-banner-tabs">
+					<view class="index-content-banner-tabs" v-if="blist.length">
 						<u-sticky bgColor="#eeedf3">
 							<u-tabs lineColor="#191917" :activeStyle="{color:'#191917',fontWeight:'bold'}" scrollable :list="blist" @click="clickB"></u-tabs>
 						</u-sticky>
@@ -75,7 +75,7 @@
 				
 				<view class="index-content-three">
 					<u-row gutter="10">
-							<u-col span="4">
+							<u-col span="4" v-if="datalist3[0]">
 								<view class="index-content-three-item" @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist3[0]['id']">
 									<view class="index-content-three-item-name">
 										千爱优选
@@ -88,7 +88,7 @@
 									</view>
 								</view>
 							</u-col>
-							<u-col span="4">
+							<u-col span="4" v-if="datalist3[1]">
 								<view class="index-content-three-item" @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist3[1]['id']">
 									<view class="index-content-three-item-name">
 										百亿补贴
@@ -101,7 +101,7 @@
 									</view>
 								</view>
 							</u-col>
-							<u-col span="4">
+							<u-col span="4" v-if="datalist3[2]">
 								<view class="index-content-three-item" @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist3[2]['id']">
 									<view class="index-content-three-item-name">
 										千爱秒杀
@@ -126,23 +126,23 @@
 								券后低至<text class="big">6.6</text>折起
 							</view>
 						</view>
-						<view class="index-content-card-title-item" @click="goto" :data-url="url">
+						<view class="index-content-card-title-item" @click="goto" :data-url="data_url">
 							<image class="index-content-card-title-item-go" mode="heightFix" :src="'/static/img/index-content-card-title-item-go.png'"></image>
 						</view>
 					</view>
 					<view class="index-content-card-boxs">
 						<u-row gutter="5">
-							<u-col span="6">
+							<u-col span="6" v-if="datalist2[0]">
 								<image class="index-content-card-boxs-img" mode="widthFix" 
 								 @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist2[0]['id']"
 								:src="'/static/img/index-content-card-boxs-img-1.png'"></image>
 							</u-col>
-							<u-col span="6" >
+							<u-col span="6" v-if="datalist2[1]">
 								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist2[1]['id']" class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-2.png'"></image>
 							</u-col>
 						</u-row>
 						<u-row gutter="5">
-							<u-col span="3" >
+							<u-col span="3" v-if="datalist1[0]">
 								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[0]['id']" class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-3.jpg'"></image>
 								<!-- 直播间 -->
 								<view class="index-content-card-boxs-live">
@@ -154,13 +154,13 @@
 									</view>
 								</view>
 							</u-col>
-							<u-col span="3" >
+							<u-col span="3" v-if="datalist1[1]">
 								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[1]['id']" class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-4.png'"></image>
 							</u-col>
-							<u-col span="3" >
+							<u-col span="3" v-if="datalist1[2]">
 								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[2]['id']" class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-5.png'"></image>
 							</u-col>
-							<u-col span="3" >
+							<u-col span="3" v-if="datalist1[3]">
 								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[3]['id']" class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-6.png'"></image>
 							</u-col>
 						</u-row>
@@ -183,7 +183,7 @@ var app = getApp();
 				blist:[],
 				pre_url:app.globalData.pre_url,
 				opt:{},
-				url:"",
+				data_url:"",
 				typeIndex: 0,
 				pagenum: 1,
 				datalist:[],
@@ -234,9 +234,12 @@ var app = getApp();
 			},
 		props: {
 					params:{},
-					data:{}
+					data: {
+						default: [{},{},{},{},{},{},{}]
+					}
 				},
 		methods:{
+			handleCancel(){},
 			handleGoodsSearch(value){
 				console.log("search...",value)
 						app.goto(this.data[5].hrefurl);	
@@ -246,7 +249,7 @@ var app = getApp();
 				app.goto(e.hrefurl);
 			},
 			clickB(e){
-				this.url=e.hrefurl
+				this.data_url=e.hrefurl
 				this.opt.cid=e.hrefurl.split("=")[1]
 				this.datalist=[]
 				this.getprolists()

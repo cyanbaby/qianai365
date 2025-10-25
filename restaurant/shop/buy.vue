@@ -182,7 +182,7 @@
 				</view>
 				<view class="popup__content">
 					<view class="cuxiao-desc">
-						<view class="cuxiao-item" @tap="changerenshu" :data-id="item" v-for="item in [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]" :key="index">
+						<view class="cuxiao-item" @tap="changerenshu" :data-id="item" v-for="(item, index) in [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]" :key="index">
 							<view class="type-name"><text style="color:#333">{{item}}人</text></view>
 							<view class="radio" :style="renshu==item ? 'background:'+t('color1')+';border:0' : ''"><image class="radio-img" :src="pre_url+'/static/img/checkd.png'"/></view>
 						</view>

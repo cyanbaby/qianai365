@@ -26,9 +26,8 @@
                             lineColor="#fff"
                             @click="tabsClick"></u-tabs>
                     </template>
-                    <template #right>
-                        <view>
-                          <!-- {{ activeIndex }} -->
+                    <template slot="right">
+                        <view :key="activeIndex">
                             <view v-show="activeIndex == 5" class="star">
                                 <navigator url="/pagesExt/my/starscout">
                                     <image

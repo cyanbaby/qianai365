@@ -17,7 +17,7 @@
 				</view>
 			</view>
 			<view class="table-box">
-				<view class="table-item bg-green" v-for="item in contentList" :key="index" @tap="goto" :data-url="'tableEdit?id='+item.id" :class="{'bg-orange': item.status == 2,'bg-blue':item.status == 3}">
+				<view class="table-item bg-green" v-for="(item, index) in contentList" :key="index" @tap="goto" :data-url="'tableEdit?id='+item.id" :class="{'bg-orange': item.status == 2,'bg-blue':item.status == 3}">
 					<view class="shop-name multi-ellipsis-2">
 						{{item.name}}
 					</view>

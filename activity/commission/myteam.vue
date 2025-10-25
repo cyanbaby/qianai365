@@ -206,7 +206,7 @@
 						<view class="title-text" style="width: 30%;">换位会员:</view>
 						<view class="flex flex-xy-center num-options">
 							<radio-group class="flex" name="new_down" style="flex-wrap:wrap" @change="olddownchange" >
-								<label class="flex-y-center" v-for="(item,idx) in change_downs" >
+								<label class="flex-y-center" v-for="(item,idx) in change_downs" :key="idx" >
 									<radio class="radio" :value="item.mid" style="transform: scale(0.8);"/>{{item.nickname}}(ID：{{item.mid}})
 								</label>
 							</radio-group>

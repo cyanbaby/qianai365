@@ -291,7 +291,7 @@
           <block v-if="mytdata">
             <block v-if="!mytdata.msg">
                 <scroll-view scroll-Y="true" style="width: 100%;max-height: 500rpx;">
-                  <block  v-for="item in mytdata.detail" :key="index">
+                  <block  v-for="(item, index) in mytdata.detail" :key="index">
                     <view class="flex-y-center flex-x-center" style="margin:20rpx 20rpx;">
                       <view style="font-size:28rpx;color:#555;width: 130rpx;">{{item.name}}：</view>
                       <view style="padding: 10rpx;flex:1;font-size:28rpx;line-height: 40rpx;">
