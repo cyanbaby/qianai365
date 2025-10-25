@@ -102,7 +102,7 @@
                 <text class="x3">{{ item.showtime }}</text>
               </view>
               <view class="r1">
-                <u-tag text="官方" plain size="mini" type="info"></u-tag>
+                <u-tag text="官方" v-if="item.bid==0" plain size="mini" type="info"></u-tag>
               </view>
             </view>
             <view class="unread" v-if="item.noreadcount > 0">{{ item.noreadcount }}</view>

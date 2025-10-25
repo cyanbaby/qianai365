@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "等级说明",
+  "navigationBarTitleText": "个人中心",
   "enablePullDownRefresh": true,
   "usingComponents": {
     "u-navbar": "/uni_modules/uview-ui/components/u-navbar/u-navbar",

@@ -37,7 +37,7 @@
 }
 .bg-image .yearNumber text.data-v-600093a4 {
   font-family: '黑体';
-  font-size: 50px;
+  font-size: 5rem;
   color: #f4e1b6;
   text-shadow: 0 5px 3px rgba(0, 0, 0, 0.5);
 }

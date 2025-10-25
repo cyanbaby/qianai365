@@ -10,42 +10,47 @@
 						</view>
 					</view>
 					<view class="index-content-header-search">
-						<u-search v-model="keyword" clearabled color="#333" borderColor="#c12a35" searchIconColor="#c12a35" bgColor="#fff" shape="square" placeholder="眼药水千爱自营" searchIcon="scan" actionText="搜索" @clickIcon="()=>{}" @search="()=>{}" @custom="()=>{}"></u-search>
+						<u-search v-model="keyword" 
+						color="#333" borderColor="#c12a35" 
+						searchIconColor="#c12a35" bgColor="#fff" 
+						shape="square" placeholder="眼药水千爱自营" searchIcon="" 
+						actionText="搜索" @search="handleGoodsSearch"
+                       @action-click="handleCancel"></u-search>
 						<!-- 组件文档https://uviewui.com/components/search.html -->
 					</view>
 					<view class="index-content-header-types">
-						<view class="index-content-header-types-item"  :class="{'active': typeIndex == 0}" @click="cclick(0,6)">
+						<view class="index-content-header-types-item"  :class="{'active': typeIndex == 0}" @click="cclick(0,data[6].hrefurl)">
 							<view class="index-content-header-types-item-icon">
 								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-1.png'"></image>
 							</view>
-							<view class="index-content-header-types-item-text">每日大促</view>
+							<view class="index-content-header-types-item-text">{{data[6].name}}</view>
 						</view>
-						<view class="index-content-header-types-item" :class="{'active': typeIndex == 1}" @click="cclick(1,7)">
+						<view class="index-content-header-types-item" :class="{'active': typeIndex == 1}" @click="cclick(1,data[7].hrefurl)">
 							<view class="index-content-header-types-item-icon">
 								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-2.png'"></image>
 							</view>
-							<view class="index-content-header-types-item-text">活动砍价</view>
+							<view class="index-content-header-types-item-text">{{data[7].name}}</view>
 						</view>
-						<view class="index-content-header-types-item" :class="{'active': typeIndex == 2}" @click="cclick(2,8)">
+						<view class="index-content-header-types-item" :class="{'active': typeIndex == 2}" @click="cclick(2,data[8].hrefurl)">
 							<view class="index-content-header-types-item-icon">
 								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-3.png'"></image>
 							</view>
-							<view class="index-content-header-types-item-text">自营补贴</view>
+							<view class="index-content-header-types-item-text">{{data[8].name}}</view>
 						</view>
-						<view class="index-content-header-types-item" :class="{'active': typeIndex == 3}" @click="cclick(3,9)">
+						<view class="index-content-header-types-item" :class="{'active': typeIndex == 3}" @click="cclick(3,data[9].hrefurl)">
 							<view class="index-content-header-types-item-icon">
 								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-4.png'"></image>
 							</view>
-							<view class="index-content-header-types-item-text">幸运拼团</view>
+							<view class="index-content-header-types-item-text">{{data[9].name}}</view>
 						</view>
-						<view class="index-content-header-types-item" :class="{'active': typeIndex == 4}" @click="cclick(4,10)">
+						<view class="index-content-header-types-item" :class="{'active': typeIndex == 4}" @click="cclick(4,data[10].hrefurl)">
 							<view class="index-content-header-types-item-icon">
 								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-5.png'"></image>
 							</view>
-							<view class="index-content-header-types-item-text">领券中心</view>
+							<view class="index-content-header-types-item-text">{{data[10].name}}</view>
 						</view>
 						<view style="clear: both;"></view>
-						<view class="index-content-header-types-bg">
+						<view class="index-content-header-types-bg" >
 							<image class="index-content-header-types-bg-img" mode="widthFix" :src="`/static/img/index-content-header-types-${typeIndex+1}.png`"></image>
 						</view>
 					</view>
@@ -60,83 +65,85 @@
 				</view> -->
 				
 				<view class="index-content-banner">
-					<image class="index-content-banner-img" mode="widthFix" :src="'/static/img/index-content-banner.png'"></image>
+					<image class="index-content-banner-img" mode="widthFix" @click="cclick(1,data[11].hrefurl)" :src="'/static/img/index-content-banner.png'"></image>
 					<view class="index-content-banner-tabs">
 						<u-sticky bgColor="#eeedf3">
-							<u-tabs lineColor="#191917" :activeStyle="{color:'#191917',fontWeight:'bold'}" scrollable :list="[{name: '推荐'}, {name: '特价床品'}, {name: '个人护理'}, {name: '临期清仓'}, {name: '医疗护理'}, {name: '数码产品'}]"></u-tabs>
+							<u-tabs lineColor="#191917" :activeStyle="{color:'#191917',fontWeight:'bold'}" scrollable :list="blist" @click="clickB"></u-tabs>
 						</u-sticky>
 					</view>
 				</view>
 				
 				<view class="index-content-three">
 					<u-row gutter="10">
-						<u-col span="4">
-							<view class="index-content-three-item">
-								<view class="index-content-three-item-name">
-									千爱优选
+							<u-col span="4">
+								<view class="index-content-three-item" @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist3[0]['id']">
+									<view class="index-content-three-item-name">
+										千爱优选
+									</view>
+									<view class="index-content-three-item-icon">
+										<image class="index-content-three-item-icon-img" mode="heightFix" :src="datalist3[0]['pic']"></image>
+									</view>
+									<view class="index-content-three-item-price">
+										<u-tag :text="'￥'+datalist3[0]['sell_price']" borderColor="transparent"></u-tag>
+									</view>
 								</view>
-								<view class="index-content-three-item-icon">
-									<image class="index-content-three-item-icon-img" mode="heightFix" :src="'/static/img/index-content-three-item-icon-img-1.png'"></image>
+							</u-col>
+							<u-col span="4">
+								<view class="index-content-three-item" @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist3[1]['id']">
+									<view class="index-content-three-item-name">
+										百亿补贴
+									</view>
+									<view class="index-content-three-item-icon">
+										<image class="index-content-three-item-icon-img" mode="heightFix" :src="datalist3[1]['pic']"></image>
+									</view>
+									<view class="index-content-three-item-price">
+										<u-tag :text="'￥'+datalist3[1]['sell_price']" borderColor="transparent"></u-tag>
+									</view>
 								</view>
-								<view class="index-content-three-item-price">
-									<u-tag text="￥699" borderColor="transparent"></u-tag>
+							</u-col>
+							<u-col span="4">
+								<view class="index-content-three-item" @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist3[2]['id']">
+									<view class="index-content-three-item-name">
+										千爱秒杀
+									</view>
+									<view class="index-content-three-item-icon">
+										<image class="index-content-three-item-icon-img" mode="heightFix" :src="datalist3[2]['pic']"></image>
+									</view>
+									<view class="index-content-three-item-price">
+										<u-tag :text="'￥'+datalist3[2]['sell_price']" borderColor="transparent"></u-tag>
+									</view>
 								</view>
-							</view>
-						</u-col>
-						<u-col span="4">
-							<view class="index-content-three-item">
-								<view class="index-content-three-item-name">
-									百亿补贴
-								</view>
-								<view class="index-content-three-item-icon">
-									<image class="index-content-three-item-icon-img" mode="heightFix" :src="'/static/img/index-content-three-item-icon-img-2.png'"></image>
-								</view>
-								<view class="index-content-three-item-price">
-									<u-tag text="￥129" borderColor="transparent"></u-tag>
-								</view>
-							</view>
-						</u-col>
-						<u-col span="4">
-							<view class="index-content-three-item">
-								<view class="index-content-three-item-name">
-									千爱秒杀
-								</view>
-								<view class="index-content-three-item-icon">
-									<image class="index-content-three-item-icon-img" mode="heightFix" :src="'/static/img/index-content-three-item-icon-img-3.png'"></image>
-								</view>
-								<view class="index-content-three-item-price">
-									<u-tag text="￥318" borderColor="transparent"></u-tag>
-								</view>
-							</view>
-						</u-col>
+							</u-col>
 					</u-row>
 				</view>
 				
 				
 				<view class="index-content-card">
 					<view class="index-content-card-title">
-						<view class="index-content-card-title-item">
+						<view class="index-content-card-title-item" >
 							<image class="index-content-card-title-item-logo" mode="heightFix" :src="'/static/img/index-content-card-title-item-logo.png'"></image>
 							<view class="index-content-card-title-item-title">
 								券后低至<text class="big">6.6</text>折起
 							</view>
 						</view>
-						<view class="index-content-card-title-item">
+						<view class="index-content-card-title-item" @click="goto" :data-url="url">
 							<image class="index-content-card-title-item-go" mode="heightFix" :src="'/static/img/index-content-card-title-item-go.png'"></image>
 						</view>
 					</view>
 					<view class="index-content-card-boxs">
 						<u-row gutter="5">
 							<u-col span="6">
-								<image class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-1.png'"></image>
+								<image class="index-content-card-boxs-img" mode="widthFix" 
+								 @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist2[0]['id']"
+								:src="'/static/img/index-content-card-boxs-img-1.png'"></image>
 							</u-col>
-							<u-col span="6">
-								<image class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-2.png'"></image>
+							<u-col span="6" >
+								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist2[1]['id']" class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-2.png'"></image>
 							</u-col>
 						</u-row>
 						<u-row gutter="5">
-							<u-col span="3">
-								<image class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-3.png'"></image>
+							<u-col span="3" >
+								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[0]['id']" class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-3.jpg'"></image>
 								<!-- 直播间 -->
 								<view class="index-content-card-boxs-live">
 									<view class="index-content-card-boxs-live-red">
@@ -147,17 +154,21 @@
 									</view>
 								</view>
 							</u-col>
-							<u-col span="3">
-								<image class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-4.png'"></image>
+							<u-col span="3" >
+								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[1]['id']" class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-4.png'"></image>
 							</u-col>
-							<u-col span="3">
-								<image class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-5.png'"></image>
+							<u-col span="3" >
+								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[2]['id']" class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-5.png'"></image>
 							</u-col>
-							<u-col span="3">
-								<image class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-6.png'"></image>
+							<u-col span="3" >
+								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[3]['id']" class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-6.png'"></image>
 							</u-col>
 						</u-row>
 					</view>
+					
+				</view>	
+				<view class="index-content-card1">
+				<dp-product-item  :data="datalist" ></dp-product-item>
 				</view>	
 			</view>
 </template>
@@ -169,8 +180,34 @@ var app = getApp();
 			return {
 				keyword:'',
 				tlist:[],
+				blist:[],
 				pre_url:app.globalData.pre_url,
-				typeIndex: 0
+				opt:{},
+				url:"",
+				typeIndex: 0,
+				pagenum: 1,
+				datalist:[],
+				datalist3: [],
+				datalist2: [],
+				datalist1: [],
+				history_list: [],
+				history_show: false,
+				order: '',
+							field:'',
+				oldcid: "",
+				catchecid: "",
+				catchegid: "",
+				cid: "",
+				gid: '',
+							cid2:'',
+				oldcid2: "",
+				catchecid2: "",
+				clist: [],
+				clist2: [],
+				glist: [],
+				paramlist:[],
+				catcheparams:{},
+				proparams:{},
 			};
 		},
 		mounted() {
@@ -182,26 +219,81 @@ var app = getApp();
 				// this.data[4],
 				// this.data[5]
 				]
-			console.log(this.data);
-			console.log(this.params);
+			this.blist=[
+				this.data[12],
+				this.data[13],
+				this.data[14],
+				this.data[15],
+				this.data[16],
+				this.data[17],
+				// this.data[5]
+				]
+				this.keyword=this.data[5].name
+				//this.opt.cid=this.data[12].hrefurl.split("=")[1]
+				this.clickB(this.data[12])
 			},
 		props: {
 					params:{},
 					data:{}
 				},
 		methods:{
+			handleGoodsSearch(value){
+				console.log("search...",value)
+						app.goto(this.data[5].hrefurl);	
+						},
 			click(e){
 				console.log(e)
 				app.goto(e.hrefurl);
 			},
+			clickB(e){
+				this.url=e.hrefurl
+				this.opt.cid=e.hrefurl.split("=")[1]
+				this.datalist=[]
+				this.getprolists()
+				this.getprolist(3,3)
+				this.getprolist(2,2)
+				this.getprolist(1,4)
+			},
 			clickM(){
-				console.log("ok...",this.data[4].hrefurl)
+				
 				app.goto(this.data[4].hrefurl);
 			},
 			cclick(i,e){
 				this.typeIndex=i
-			}
+				console.log("ok...",e)
+				app.goto(e);
+			},
 			
+					getprolist: function (gid,num) {
+					  var that = this;
+					  var order = that.order;
+					  var gid = gid;
+					  var cid = that.opt.cid;
+					  app.post('ApiShop/getprolist',{pagenum: 1,pernum:num,order: order,gid: gid,cid: cid}, function (res) {
+						if(gid==3){
+						 that.datalist3 = res.data;	
+						}		
+					   if(gid==2){
+					    that.datalist2 = res.data;	
+					   }
+					   if(gid==1){
+					    that.datalist1 = res.data;	
+					   }
+					      console.log(that.datalist,"that.datalist")
+					  });
+					},
+			getprolists: function () {
+			  var that = this;
+			  var order = that.order;
+			  var gid = gid;
+			  var cid = that.opt.cid;
+			  var pagenum=that.pagenum
+			  
+			  app.post('ApiShop/getprolist',{pagenum: pagenum,order: order,gid: gid,cid: cid}, function (res) {
+				 that.datalist = res.data;	
+			   
+			  });
+			},
 		}
 	}
 </script>
@@ -219,6 +311,12 @@ var app = getApp();
 		/* #endif */
 
 	}
+	
+	.index-content-card1{
+    margin: 0 10px 10px;
+	    border-radius: 6px;
+   // padding: 5px;
+    }
 
 	.topR {
 		flex: 1;

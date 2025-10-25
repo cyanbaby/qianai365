@@ -136,17 +136,18 @@
         </view>
         <view class="video-left-pos" :class="{ 'video-left-pos-small': isSmallWindow }">
             <view
+			   v-if="videoDataList[_videoDataIndex].pronum > 0" 
                 class="flex video-left-commodity"
                 style="align-items: center"
                 :style="{ opacity: smallWindowSwipeProgress }">
-                <view class="flex" style="align-items: center">
+                <view class="flex" style="align-items: center" >
                     <image mode="aspectFit" :src="videoDataList[_videoDataIndex].logo" class="commodity-img" />
                     <view>
-                        <view class="commodity-name u-line-2">《加绒带护耳》</view>
+                        <view class="commodity-name u-line-2">{{videoDataList[_videoDataIndex].proname}}</view>
                         <view class="commodity-yellow">爆卖6万+件</view>
                     </view>
                 </view>
-                <view class="commodity-button">
+                <view class="commodity-button"   @tap="proboxClick">
                     <u-button type="error" text="购买同款" size="small"></u-button>
                 </view>
             </view>

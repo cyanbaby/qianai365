@@ -487,10 +487,12 @@
 				if (tourl.indexOf('/pages/kefu/index') === 0) tourl = tourl.replace('/pages/kefu/index/','/pagesB/kefu/index/');//2.6.1
 				if (tourl.indexOf('/pages/index/getpwd') === 0) tourl = tourl.replace('/pages/index/getpwd/','/pagesB/index/getpwd/');//2.6.1
 				if (tourl.indexOf('/pages/maidan/') === 0) tourl = tourl.replace('/pages/maidan/','/pagesB/maidan/');//2.6.2
-				if (tourl.indexOf('/pages/shop/prolist') === 0) tourl = tourl.replace('/pages/shop/prolist','/pagesZ/shop/prolist');//2.6.2
+				if (tourl.indexOf('/pages/shop/') === 0) tourl = tourl.replace('/pages/shop/','/pagesZ/shop/');//2.6.2
 				if (tourl.indexOf('/pagesZ/shop/commentlist') === 0) tourl = tourl.replace('/pagesZ/shop/commentlist','/pagesB/shop/commentlist');//2.6.2
 				if (tourl.indexOf('/pagesZ/shop/classify2') === 0) tourl = tourl.replace('/pagesZ/shop/classify2','/pagesB/shop/classify2');//2.6.4
 				if (tourl.indexOf('/activity/yuyue/') === 0) tourl = tourl.replace('/activity/yuyue/','/yuyue/yuyue/');//2.6.6
+				if (tourl.indexOf('/activity/collage/') === 0) tourl = tourl.replace('/activity/collage/','/pagesZ/collage/');//2.6.6
+				
 				// #ifdef MP-TOUTIAO
 				if (app.globalData.isdouyin == 1 && tourl.indexOf('/pagesZ/shop/product') === 0) {
 					app.showLoading('加载中');
