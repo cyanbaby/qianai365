@@ -153,23 +153,23 @@
                                         </view>
                                     </view>
                                     <view class="popup-content-form">
-                                        <u--input placeholder="请输入手机号" fontSize="14">
-                                            <template #prefix>
+                                        <u-input placeholder="请输入手机号" fontSize="14">
+                                            <template slot="prefix">
                                                 <u--text text="手机号" color="#333" size="14" align="left"></u--text>
                                             </template>
-                                        </u--input>
-                                        <u--input placeholder="请输入验证码" fontSize="14">
-                                            <template #prefix>
+                                        </u-input>
+                                        <u-input placeholder="请输入验证码" fontSize="14">
+                                            <template slot="prefix">
                                                 <u--text text="验证码" color="#333" size="14" align="left"></u--text>
                                             </template>
-                                            <template #suffix>
+                                            <template slot="suffix">
                                                 <u--text
                                                     text="发送验证码"
                                                     type="primary"
                                                     size="14"
                                                     align="left"></u--text>
                                             </template>
-                                        </u--input>
+                                        </u-input>
                                     </view>
                                     <view>
                                         <view class="popup-content-title2">
@@ -188,23 +188,23 @@
                                         </view>
                                     </view>
                                     <view class="popup-content-form">
-                                        <u--input placeholder="请输入手机号" fontSize="14">
-                                            <template #prefix>
+                                        <u-input placeholder="请输入手机号" fontSize="14">
+                                            <template slot="prefix">
                                                 <u--text text="手机号" color="#333" size="14" align="left"></u--text>
                                             </template>
-                                        </u--input>
-                                        <u--input placeholder="请输入验证码" fontSize="14">
-                                            <template #prefix>
+                                        </u-input>
+                                        <u-input placeholder="请输入验证码" fontSize="14">
+                                            <template slot="prefix">
                                                 <u--text text="验证码" color="#333" size="14" align="left"></u--text>
                                             </template>
-                                            <template #suffix>
+                                            <template slot="suffix">
                                                 <u--text
                                                     text="发送验证码"
                                                     type="primary"
                                                     size="14"
                                                     align="left"></u--text>
                                             </template>
-                                        </u--input>
+                                        </u-input>
                                         <u--text
                                             text="提示：转让成功后”原推荐码失效“请谨慎操作！"
                                             color="#999"
@@ -279,23 +279,23 @@
                                         </view>
                                     </view>
                                     <view class="popup-content-form">
-                                        <u--input placeholder="请输入手机号" fontSize="14">
-                                            <template #prefix>
+                                        <u-input placeholder="请输入手机号" fontSize="14">
+                                            <template slot="prefix">
                                                 <u--text text="手机号" color="#333" size="14" align="left"></u--text>
                                             </template>
-                                        </u--input>
-                                        <u--input placeholder="请输入验证码" fontSize="14">
-                                            <template #prefix>
+                                        </u-input>
+                                        <u-input placeholder="请输入验证码" fontSize="14">
+                                            <template slot="prefix">
                                                 <u--text text="验证码" color="#333" size="14" align="left"></u--text>
                                             </template>
-                                            <template #suffix>
+                                            <template slot="suffix">
                                                 <u--text
                                                     text="发送验证码"
                                                     type="primary"
                                                     size="14"
                                                     align="left"></u--text>
                                             </template>
-                                        </u--input>
+                                        </u-input>
                                     </view>
                                     <view>
                                         <view class="popup-content-title2">
@@ -314,23 +314,23 @@
                                         </view>
                                     </view>
                                     <view class="popup-content-form">
-                                        <u--input placeholder="请输入手机号" fontSize="14">
-                                            <template #prefix>
+                                        <u-input placeholder="请输入手机号" fontSize="14">
+                                            <template slot="prefix">
                                                 <u--text text="手机号" color="#333" size="14" align="left"></u--text>
                                             </template>
-                                        </u--input>
-                                        <u--input placeholder="请输入验证码" fontSize="14">
-                                            <template #prefix>
+                                        </u-input>
+                                        <u-input placeholder="请输入验证码" fontSize="14">
+                                            <template slot="prefix">
                                                 <u--text text="验证码" color="#333" size="14" align="left"></u--text>
                                             </template>
-                                            <template #suffix>
+                                            <template slot="suffix">
                                                 <u--text
                                                     text="发送验证码"
                                                     type="primary"
                                                     size="14"
                                                     align="left"></u--text>
                                             </template>
-                                        </u--input>
+                                        </u-input>
                                         <u--text
                                             text="提示：转让成功后”原推荐码失效“请谨慎操作！"
                                             color="#999"
@@ -375,24 +375,24 @@
                                 <view class="popup-content">
                                     <view class="popup-content-title">抢购推荐码</view>
                                     <view class="popup-content-form">
-                                        <u--input placeholder="请输入新的推荐码" fontSize="14" v-model="form1.text1">
-                                            <template #prefix>
+                                        <u-input placeholder="请输入新的推荐码" fontSize="14" v-model="form1.text1">
+                                            <template slot="prefix">
                                                 <u--text
                                                     text="定制推荐码"
                                                     color="#333"
                                                     size="14"
                                                     align="left"></u--text>
                                             </template>
-                                        </u--input>
-                                        <u--input placeholder="请再次输入推荐码" fontSize="14">
-                                            <template #prefix>
+                                        </u-input>
+                                        <u-input placeholder="请再次输入推荐码" fontSize="14">
+                                            <template slot="prefix">
                                                 <u--text
                                                     text="确认推荐码"
                                                     color="#333"
                                                     size="14"
                                                     align="left"></u--text>
                                             </template>
-                                        </u--input>
+                                        </u-input>
                                         <u--text
                                             text="提示：推荐码长度5位数字，设置后不允许修改"
                                             color="#999"

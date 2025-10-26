@@ -153915,9 +153915,8 @@ try {
       .default,
     uPopup: __webpack_require__(/*! @/uni_modules/uview-ui/components/u-popup/u-popup.vue */ 1709)
       .default,
-    "u-Input":
-      __webpack_require__(/*! @/uni_modules/uview-ui/components/u--input/u--input.vue */ 1757)
-        .default,
+    uInput: __webpack_require__(/*! @/uni_modules/uview-ui/components/u-input/u-input.vue */ 1762)
+      .default,
   }
 } catch (e) {
   if (
@@ -154485,46 +154484,59 @@ var render = function () {
                                       attrs: { _i: 92 },
                                     },
                                     [
-                                      _c("u--input", {
-                                        attrs: { _i: 93 },
-                                        scopedSlots: _vm._u([
-                                          {
-                                            key: "prefix",
-                                            fn: function (_empty_, _svm, _si) {
-                                              return [
-                                                _c("u--text", {
-                                                  attrs: { _i: "95-" + _si },
-                                                }),
-                                              ]
+                                      _c(
+                                        "u-input",
+                                        { attrs: { _i: 93 } },
+                                        [
+                                          _c(
+                                            "template",
+                                            {
+                                              attrs: { _i: 94 },
+                                              slot: "prefix",
                                             },
-                                          },
-                                        ]),
-                                      }),
-                                      _c("u--input", {
-                                        attrs: { _i: 96 },
-                                        scopedSlots: _vm._u([
-                                          {
-                                            key: "prefix",
-                                            fn: function (_empty_, _svm, _si) {
-                                              return [
-                                                _c("u--text", {
-                                                  attrs: { _i: "98-" + _si },
-                                                }),
-                                              ]
+                                            [
+                                              _c("u--text", {
+                                                attrs: { _i: 95 },
+                                              }),
+                                            ],
+                                            1
+                                          ),
+                                        ],
+                                        2
+                                      ),
+                                      _c(
+                                        "u-input",
+                                        { attrs: { _i: 96 } },
+                                        [
+                                          _c(
+                                            "template",
+                                            {
+                                              attrs: { _i: 97 },
+                                              slot: "prefix",
                                             },
-                                          },
-                                          {
-                                            key: "suffix",
-                                            fn: function (_empty_, _svm, _si) {
-                                              return [
-                                                _c("u--text", {
-                                                  attrs: { _i: "100-" + _si },
-                                                }),
-                                              ]
+                                            [
+                                              _c("u--text", {
+                                                attrs: { _i: 98 },
+                                              }),
+                                            ],
+                                            1
+                                          ),
+                                          _c(
+                                            "template",
+                                            {
+                                              attrs: { _i: 99 },
+                                              slot: "suffix",
                                             },
-                                          },
-                                        ]),
-                                      }),
+                                            [
+                                              _c("u--text", {
+                                                attrs: { _i: 100 },
+                                              }),
+                                            ],
+                                            1
+                                          ),
+                                        ],
+                                        2
+                                      ),
                                     ],
                                     1
                                   ),
@@ -154577,46 +154589,59 @@ var render = function () {
                                       attrs: { _i: 107 },
                                     },
                                     [
-                                      _c("u--input", {
-                                        attrs: { _i: 108 },
-                                        scopedSlots: _vm._u([
-                                          {
-                                            key: "prefix",
-                                            fn: function (_empty_, _svm, _si) {
-                                              return [
-                                                _c("u--text", {
-                                                  attrs: { _i: "110-" + _si },
-                                                }),
-                                              ]
+                                      _c(
+                                        "u-input",
+                                        { attrs: { _i: 108 } },
+                                        [
+                                          _c(
+                                            "template",
+                                            {
+                                              attrs: { _i: 109 },
+                                              slot: "prefix",
                                             },
-                                          },
-                                        ]),
-                                      }),
-                                      _c("u--input", {
-                                        attrs: { _i: 111 },
-                                        scopedSlots: _vm._u([
-                                          {
-                                            key: "prefix",
-                                            fn: function (_empty_, _svm, _si) {
-                                              return [
-                                                _c("u--text", {
-                                                  attrs: { _i: "113-" + _si },
-                                                }),
-                                              ]
+                                            [
+                                              _c("u--text", {
+                                                attrs: { _i: 110 },
+                                              }),
+                                            ],
+                                            1
+                                          ),
+                                        ],
+                                        2
+                                      ),
+                                      _c(
+                                        "u-input",
+                                        { attrs: { _i: 111 } },
+                                        [
+                                          _c(
+                                            "template",
+                                            {
+                                              attrs: { _i: 112 },
+                                              slot: "prefix",
                                             },
-                                          },
-                                          {
-                                            key: "suffix",
-                                            fn: function (_empty_, _svm, _si) {
-                                              return [
-                                                _c("u--text", {
-                                                  attrs: { _i: "115-" + _si },
-                                                }),
-                                              ]
+                                            [
+                                              _c("u--text", {
+                                                attrs: { _i: 113 },
+                                              }),
+                                            ],
+                                            1
+                                          ),
+                                          _c(
+                                            "template",
+                                            {
+                                              attrs: { _i: 114 },
+                                              slot: "suffix",
                                             },
-                                          },
-                                        ]),
-                                      }),
+                                            [
+                                              _c("u--text", {
+                                                attrs: { _i: 115 },
+                                              }),
+                                            ],
+                                            1
+                                          ),
+                                        ],
+                                        2
+                                      ),
                                       _c("u--text", { attrs: { _i: 116 } }),
                                     ],
                                     1
@@ -154813,46 +154838,59 @@ var render = function () {
                                       attrs: { _i: 145 },
                                     },
                                     [
-                                      _c("u--input", {
-                                        attrs: { _i: 146 },
-                                        scopedSlots: _vm._u([
-                                          {
-                                            key: "prefix",
-                                            fn: function (_empty_, _svm, _si) {
-                                              return [
-                                                _c("u--text", {
-                                                  attrs: { _i: "148-" + _si },
-                                                }),
-                                              ]
+                                      _c(
+                                        "u-input",
+                                        { attrs: { _i: 146 } },
+                                        [
+                                          _c(
+                                            "template",
+                                            {
+                                              attrs: { _i: 147 },
+                                              slot: "prefix",
                                             },
-                                          },
-                                        ]),
-                                      }),
-                                      _c("u--input", {
-                                        attrs: { _i: 149 },
-                                        scopedSlots: _vm._u([
-                                          {
-                                            key: "prefix",
-                                            fn: function (_empty_, _svm, _si) {
-                                              return [
-                                                _c("u--text", {
-                                                  attrs: { _i: "151-" + _si },
-                                                }),
-                                              ]
+                                            [
+                                              _c("u--text", {
+                                                attrs: { _i: 148 },
+                                              }),
+                                            ],
+                                            1
+                                          ),
+                                        ],
+                                        2
+                                      ),
+                                      _c(
+                                        "u-input",
+                                        { attrs: { _i: 149 } },
+                                        [
+                                          _c(
+                                            "template",
+                                            {
+                                              attrs: { _i: 150 },
+                                              slot: "prefix",
                                             },
-                                          },
-                                          {
-                                            key: "suffix",
-                                            fn: function (_empty_, _svm, _si) {
-                                              return [
-                                                _c("u--text", {
-                                                  attrs: { _i: "153-" + _si },
-                                                }),
-                                              ]
+                                            [
+                                              _c("u--text", {
+                                                attrs: { _i: 151 },
+                                              }),
+                                            ],
+                                            1
+                                          ),
+                                          _c(
+                                            "template",
+                                            {
+                                              attrs: { _i: 152 },
+                                              slot: "suffix",
                                             },
-                                          },
-                                        ]),
-                                      }),
+                                            [
+                                              _c("u--text", {
+                                                attrs: { _i: 153 },
+                                              }),
+                                            ],
+                                            1
+                                          ),
+                                        ],
+                                        2
+                                      ),
                                     ],
                                     1
                                   ),
@@ -154905,46 +154943,59 @@ var render = function () {
                                       attrs: { _i: 160 },
                                     },
                                     [
-                                      _c("u--input", {
-                                        attrs: { _i: 161 },
-                                        scopedSlots: _vm._u([
-                                          {
-                                            key: "prefix",
-                                            fn: function (_empty_, _svm, _si) {
-                                              return [
-                                                _c("u--text", {
-                                                  attrs: { _i: "163-" + _si },
-                                                }),
-                                              ]
+                                      _c(
+                                        "u-input",
+                                        { attrs: { _i: 161 } },
+                                        [
+                                          _c(
+                                            "template",
+                                            {
+                                              attrs: { _i: 162 },
+                                              slot: "prefix",
                                             },
-                                          },
-                                        ]),
-                                      }),
-                                      _c("u--input", {
-                                        attrs: { _i: 164 },
-                                        scopedSlots: _vm._u([
-                                          {
-                                            key: "prefix",
-                                            fn: function (_empty_, _svm, _si) {
-                                              return [
-                                                _c("u--text", {
-                                                  attrs: { _i: "166-" + _si },
-                                                }),
-                                              ]
+                                            [
+                                              _c("u--text", {
+                                                attrs: { _i: 163 },
+                                              }),
+                                            ],
+                                            1
+                                          ),
+                                        ],
+                                        2
+                                      ),
+                                      _c(
+                                        "u-input",
+                                        { attrs: { _i: 164 } },
+                                        [
+                                          _c(
+                                            "template",
+                                            {
+                                              attrs: { _i: 165 },
+                                              slot: "prefix",
                                             },
-                                          },
-                                          {
-                                            key: "suffix",
-                                            fn: function (_empty_, _svm, _si) {
-                                              return [
-                                                _c("u--text", {
-                                                  attrs: { _i: "168-" + _si },
-                                                }),
-                                              ]
+                                            [
+                                              _c("u--text", {
+                                                attrs: { _i: 166 },
+                                              }),
+                                            ],
+                                            1
+                                          ),
+                                          _c(
+                                            "template",
+                                            {
+                                              attrs: { _i: 167 },
+                                              slot: "suffix",
                                             },
-                                          },
-                                        ]),
-                                      }),
+                                            [
+                                              _c("u--text", {
+                                                attrs: { _i: 168 },
+                                              }),
+                                            ],
+                                            1
+                                          ),
+                                        ],
+                                        2
+                                      ),
                                       _c("u--text", { attrs: { _i: 169 } }),
                                     ],
                                     1
@@ -155055,41 +155106,53 @@ var render = function () {
                                       attrs: { _i: 184 },
                                     },
                                     [
-                                      _c("u--input", {
-                                        attrs: { _i: 185 },
-                                        scopedSlots: _vm._u([
-                                          {
-                                            key: "prefix",
-                                            fn: function (_empty_, _svm, _si) {
-                                              return [
-                                                _c("u--text", {
-                                                  attrs: { _i: "187-" + _si },
-                                                }),
-                                              ]
-                                            },
+                                      _c(
+                                        "u-input",
+                                        {
+                                          attrs: { _i: 185 },
+                                          model: {
+                                            value: _vm._$g(185, "v-model"),
+                                            callback: function () {},
+                                            expression: "form1.text1",
                                           },
-                                        ]),
-                                        model: {
-                                          value: _vm._$g(185, "v-model"),
-                                          callback: function () {},
-                                          expression: "form1.text1",
                                         },
-                                      }),
-                                      _c("u--input", {
-                                        attrs: { _i: 188 },
-                                        scopedSlots: _vm._u([
-                                          {
-                                            key: "prefix",
-                                            fn: function (_empty_, _svm, _si) {
-                                              return [
-                                                _c("u--text", {
-                                                  attrs: { _i: "190-" + _si },
-                                                }),
-                                              ]
+                                        [
+                                          _c(
+                                            "template",
+                                            {
+                                              attrs: { _i: 186 },
+                                              slot: "prefix",
                                             },
-                                          },
-                                        ]),
-                                      }),
+                                            [
+                                              _c("u--text", {
+                                                attrs: { _i: 187 },
+                                              }),
+                                            ],
+                                            1
+                                          ),
+                                        ],
+                                        2
+                                      ),
+                                      _c(
+                                        "u-input",
+                                        { attrs: { _i: 188 } },
+                                        [
+                                          _c(
+                                            "template",
+                                            {
+                                              attrs: { _i: 189 },
+                                              slot: "prefix",
+                                            },
+                                            [
+                                              _c("u--text", {
+                                                attrs: { _i: 190 },
+                                              }),
+                                            ],
+                                            1
+                                          ),
+                                        ],
+                                        2
+                                      ),
                                       _c("u--text", { attrs: { _i: 191 } }),
                                     ],
                                     1
