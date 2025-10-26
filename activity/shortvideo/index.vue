@@ -143,8 +143,8 @@
                     mode="aspectFit"
                     :src="
                         videoDataList[_videoDataIndex].iszan
-                            ? '/static/img/shortvideo_like2.png'
-                            : '/static/img/shortvideo_like.png'
+                            ? pre_url+'/static/img/shortvideo_like2.png'
+                            : pre_url+'/static/img/shortvideo_like.png'
                     "
                     class="likenum-img" />
                 <text class="likenum-txt">{{ videoDataList[_videoDataIndex].zan_num }}</text>
@@ -153,11 +153,11 @@
                 class="video-right-pos-options"
                 @tap="commentClick"
                 v-if="videoDataList[_videoDataIndex].comment == 1">
-                <image mode="aspectFit" :src="'/static/img/shortvideo_comment.png'" class="commentnum-img" />
+                <image mode="aspectFit" :src="pre_url+'/static/img/shortvideo_comment.png'" class="commentnum-img" />
                 <text class="commentnum-txt">{{ videoDataList[_videoDataIndex].commentnum }}</text>
             </view>
             <view class="video-right-pos-options" @tap="shareClick">
-                <image mode="aspectFit" :src="'/static/img/shortvideo_share.png'" class="sharenum-img" />
+                <image mode="aspectFit" :src="pre_url+'/static/img/shortvideo_share.png'" class="sharenum-img" />
                 <text class="sharenum-txt">{{ videoDataList[_videoDataIndex].share_num }}</text>
             </view>
         </view>
@@ -192,8 +192,8 @@
                     @tap="gotourl"
                     :data-url="
                         videoDataList[_videoDataIndex].bid == 0
-                            ? '/pages/index/index'
-                            : '/pages/business/index?id=' + videoDataList[_videoDataIndex].bid
+                            ? pre_url+'/pages/index/index'
+                            : pre_url+'/pages/business/index?id=' + videoDataList[_videoDataIndex].bid
                     ">
                     <image mode="aspectFit" :src="videoDataList[_videoDataIndex].logo" class="logo-img" />
                 </view>
@@ -227,18 +227,18 @@
                             mode="aspectFit"
                             :src="
                                 videoDataList[_videoDataIndex].iszan
-                                    ? '/static/img/shortvideo_like2.png'
-                                    : '/static/img/shortvideo_like3.png'
+                                    ? pre_url+'/static/img/shortvideo_like2.png'
+                                    : pre_url+'/static/img/shortvideo_like3.png'
                             "
                             class="likenum-img" />
                         <view class="likenum-txt">{{ videoDataList[_videoDataIndex].zan_num }}</view>
                     </view>
                     <view style="margin-left: 20px" @tap="commentClick">
-                        <image mode="aspectFit" :src="'/static/img/shortvideo_comment2.png'" class="commentnum-img" />
+                        <image mode="aspectFit" :src="pre_url+'/static/img/shortvideo_comment2.png'" class="commentnum-img" />
                         <view class="commentnum-txt">{{ videoDataList[_videoDataIndex].commentnum }}</view>
                     </view>
                     <view style="margin-left: 20px" @tap="shareClick">
-                        <image mode="aspectFit" :src="'/static/img/shortvideo_share2.png'" class="sharenum-img" />
+                        <image mode="aspectFit" :src="pre_url+'/static/img/shortvideo_share2.png'" class="sharenum-img" />
                         <view class="sharenum-txt">{{ videoDataList[_videoDataIndex].share_num }}</view>
                     </view>
                 </view>

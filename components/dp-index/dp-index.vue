@@ -5,8 +5,8 @@
 					<view class="index-content-header-tabs" v-if="tlist.length">
 						<u-tabs :inactiveStyle="{color:'#fff'}" :activeStyle="{color:'#fff',fontSize:'17px'}" lineColor="#fff" @click="click" :list="tlist"></u-tabs>
 						<view class="index-content-header-tabs-right" @click="clickM">
-							<image class="index-content-header-tabs-right-bg" mode="widthFix" :src="changeImageSrc('/static/img/index-content-header-tabs-right-1.png')"></image>
-							<image class="index-content-header-tabs-right-text" mode="heightFix" :src="changeImageSrc('/static/img/index-content-header-tabs-right-2.png')"></image>
+							<image class="index-content-header-tabs-right-bg" mode="widthFix" :src="changeImageSrc(pre_url+'/static/taobao/static/img/index-content-header-tabs-right-1.png')"></image>
+							<image class="index-content-header-tabs-right-text" mode="heightFix" :src="changeImageSrc(pre_url+'/static/taobao/static/img/index-content-header-tabs-right-2.png')"></image>
 						</view>
 					</view>
 					<view class="index-content-header-search">
@@ -27,37 +27,37 @@
 					<view class="index-content-header-types">
 						<view class="index-content-header-types-item"  :class="{'active': typeIndex == 0}" @click="cclick(0,data[6].hrefurl)">
 							<view class="index-content-header-types-item-icon">
-								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-1.png'"></image>
+								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="pre_url+'/static/taobao/static/img/index-content-header-types-item-icon-img-1.png'"></image>
 							</view>
 							<view class="index-content-header-types-item-text">{{data[6].name}}</view>
 						</view>
 						<view class="index-content-header-types-item" :class="{'active': typeIndex == 1}" @click="cclick(1,data[7].hrefurl)">
 							<view class="index-content-header-types-item-icon">
-								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-2.png'"></image>
+								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="pre_url+'/static/taobao/static/img/index-content-header-types-item-icon-img-2.png'"></image>
 							</view>
 							<view class="index-content-header-types-item-text">{{data[7].name}}</view>
 						</view>
 						<view class="index-content-header-types-item" :class="{'active': typeIndex == 2}" @click="cclick(2,data[8].hrefurl)">
 							<view class="index-content-header-types-item-icon">
-								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-3.png'"></image>
+								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="pre_url+'/static/taobao/static/img/index-content-header-types-item-icon-img-3.png'"></image>
 							</view>
 							<view class="index-content-header-types-item-text">{{data[8].name}}</view>
 						</view>
 						<view class="index-content-header-types-item" :class="{'active': typeIndex == 3}" @click="cclick(3,data[9].hrefurl)">
 							<view class="index-content-header-types-item-icon">
-								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-4.png'"></image>
+								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="pre_url+'/static/taobao/static/img/index-content-header-types-item-icon-img-4.png'"></image>
 							</view>
 							<view class="index-content-header-types-item-text">{{data[9].name}}</view>
 						</view>
 						<view class="index-content-header-types-item" :class="{'active': typeIndex == 4}" @click="cclick(4,data[10].hrefurl)">
 							<view class="index-content-header-types-item-icon">
-								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="'/static/img/index-content-header-types-item-icon-img-5.png'"></image>
+								<image class="index-content-header-types-item-icon-img" mode="aspectFit" :src="pre_url+'/static/taobao/static/img/index-content-header-types-item-icon-img-5.png'"></image>
 							</view>
 							<view class="index-content-header-types-item-text">{{data[10].name}}</view>
 						</view>
 						<view style="clear: both;"></view>
 						<view class="index-content-header-types-bg" >
-							<image class="index-content-header-types-bg-img" mode="widthFix" :src="`/static/img/index-content-header-types-${typeIndex+1}.png`"></image>
+							<image class="index-content-header-types-bg-img" mode="widthFix" :src="`${pre_url}/static/taobao/static/img/index-content-header-types-${typeIndex+1}.png`"></image>
 						</view>
 					</view>
 				</view>
@@ -71,7 +71,7 @@
 				</view> -->
 				
 				<view class="index-content-banner">
-					<image class="index-content-banner-img" mode="widthFix" @click="cclick(1,data[11].hrefurl)" :src="'/static/img/index-content-banner.png'"></image>
+					<image class="index-content-banner-img" mode="widthFix" @click="cclick(1,data[11].hrefurl)" :src="pre_url+'/static/taobao/static/img/index-content-banner.png'"></image>
 					<view class="index-content-banner-tabs" v-if="blist.length">
 						<u-sticky bgColor="#eeedf3">
 							<u-tabs lineColor="#191917" :activeStyle="{color:'#191917',fontWeight:'bold'}" scrollable :list="blist" @click="clickB"></u-tabs>
@@ -142,13 +142,13 @@
 				<view class="index-content-card">
 					<view class="index-content-card-title">
 						<view class="index-content-card-title-item" >
-							<image class="index-content-card-title-item-logo" mode="heightFix" :src="'/static/img/index-content-card-title-item-logo.png'"></image>
+							<image class="index-content-card-title-item-logo" mode="heightFix" :src="pre_url+'/static/taobao/static/img/index-content-card-title-item-logo.png'"></image>
 							<view class="index-content-card-title-item-title">
 								券后低至<text class="big">6.6</text>折起
 							</view>
 						</view>
 						<view class="index-content-card-title-item" @click="goto" :data-url="data_url">
-							<image class="index-content-card-title-item-go" mode="heightFix" :src="'/static/img/index-content-card-title-item-go.png'"></image>
+							<image class="index-content-card-title-item-go" mode="heightFix" :src="pre_url+'/static/taobao/static/img/index-content-card-title-item-go.png'"></image>
 						</view>
 					</view>
 					<view class="index-content-card-boxs">
@@ -156,16 +156,16 @@
 							<u-col span="6" v-if="datalist2[0]">
 								<image class="index-content-card-boxs-img" mode="widthFix" 
 								 @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist2[0]['id']"
-								:src="'/static/img/index-content-card-boxs-img-1.png'"></image>
+								:src="pre_url+'/static/taobao/static/img/index-content-card-boxs-img-1.png'"></image>
 							</u-col>
 							<u-col span="6" v-if="datalist2[1]">
-								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist2[1]['id']" class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-2.png'"></image>
+								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist2[1]['id']" class="index-content-card-boxs-img" mode="widthFix" :src="pre_url+'/static/taobao/static/img/index-content-card-boxs-img-2.png'"></image>
 							</u-col>
 						</u-row>
 						<view style="height: 5px;"></view>
 						<u-row gutter="5">
 							<u-col span="3" v-if="datalist1[0]">
-								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[0]['id']" class="index-content-card-boxs-img2" mode="aspectFill" :src="'/static/img/index-content-card-boxs-img-3.jpg'"></image>
+								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[0]['id']" class="index-content-card-boxs-img2" mode="aspectFill" :src="pre_url+'/static/taobao/static/img/index-content-card-boxs-img-3.jpg'"></image>
 								<!-- 直播间 -->
 								<view class="index-content-card-boxs-live">
 									<view class="index-content-card-boxs-live-red">
@@ -177,13 +177,13 @@
 								</view>
 							</u-col>
 							<u-col span="3" v-if="datalist1[1]">
-								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[1]['id']" class="index-content-card-boxs-img2" mode="aspectFill" :src="'/static/img/index-content-card-boxs-img-4.png'"></image>
+								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[1]['id']" class="index-content-card-boxs-img2" mode="aspectFill" :src="pre_url+'/static/taobao/static/img/index-content-card-boxs-img-4.png'"></image>
 							</u-col>
 							<u-col span="3" v-if="datalist1[2]">
-								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[2]['id']" class="index-content-card-boxs-img2" mode="aspectFill" :src="'/static/img/index-content-card-boxs-img-5.png'"></image>
+								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[2]['id']" class="index-content-card-boxs-img2" mode="aspectFill" :src="pre_url+'/static/taobao/static/img/index-content-card-boxs-img-5.png'"></image>
 							</u-col>
 							<u-col span="3" v-if="datalist1[3]">
-								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[3]['id']" class="index-content-card-boxs-img2" mode="aspectFill" :src="'/static/img/index-content-card-boxs-img-6.png'"></image>
+								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[3]['id']" class="index-content-card-boxs-img2" mode="aspectFill" :src="pre_url+'/static/taobao/static/img/index-content-card-boxs-img-6.png'"></image>
 							</u-col>
 						</u-row>
 					</view>
