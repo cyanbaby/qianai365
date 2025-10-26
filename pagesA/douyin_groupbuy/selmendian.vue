@@ -8,7 +8,7 @@
             当前门店：{{mdname}}
           </view>
           <view class="head_search">
-            <image src="/static/xinxixie/search.png" class="search_img"></image>
+            <image :src="pre_url+'/static/taobao/static/xinxixie/search.png'" class="search_img"></image>
             <input @input="searchdata" placeholder="搜索门店" placeholder-style="line-height: 80rpx;color:#8282A7" style="height: 80rpx;line-height: 80rpx;width: 100%;"/>
           </view>
         </view>
@@ -25,12 +25,12 @@
                 {{item.name}}
               </view>
               <view class="list_local">
-                <image src="/static/xinxixie/local2.png" class="local_img"></image>
+                <image :src="pre_url+'/static/taobao/static/xinxixie/local2.png'" class="local_img"></image>
                 {{item.area}}{{item.address}}
               </view>
               
               <view v-if="item.tel" :data-phone="item.tel?item.tel:''" class="list_local" style="white-space: nowrap;text-overflow: ellipsis;overflow: hidden;">
-                <image src="/static/xinxixie/tel2.png" class="local_img"></image>
+                <image :src="pre_url+'/static/taobao/static/xinxixie/tel2.png'" class="local_img"></image>
                 {{item.tel}}
               </view>
               <view style="margin-top:10rpx;font-size: 24rpx;">

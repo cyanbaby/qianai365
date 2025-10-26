@@ -233,19 +233,19 @@
 					<block v-for="(item, index) in clist" :key="item.id">
 						<view class="clist-item" @tap="cidsChange" :data-id="item.id">
 							<view class="flex1">{{item.name}}</view>
-							<view class="radio" :style="inArray(item.id,cids) ? 'background:'+t('color1')+';border:0' : ''"><image class="radio-img" src="/static/img/checkd.png"/></view>
+							<view class="radio" :style="inArray(item.id,cids) ? 'background:'+t('color1')+';border:0' : ''"><image class="radio-img" :src="pre_url+'/static/taobao/static/img/checkd.png'"/></view>
 						</view>
 						<block v-for="(item2, index2) in item.child" :key="item2.id">
 							<view class="clist-item" style="padding-left:80rpx" @tap="cidsChange" :data-id="item2.id">
 								<view class="flex1" v-if="item.child.length-1==index2">└ {{item2.name}}</view>
 								<view class="flex1" v-else>├ {{item2.name}}</view>
-								<view class="radio" :style="inArray(item2.id,cids) ? 'background:'+t('color1')+';border:0' : ''"><image class="radio-img" src="/static/img/checkd.png"/></view>
+								<view class="radio" :style="inArray(item2.id,cids) ? 'background:'+t('color1')+';border:0' : ''"><image class="radio-img" :src="pre_url+'/static/taobao/static/img/checkd.png'"/></view>
 							</view>
 							<block v-for="(item3, index3) in item2.child" :key="item3.id">
 							<view class="clist-item" style="padding-left:160rpx" @tap="cidsChange" :data-id="item3.id">
 								<view class="flex1" v-if="item2.child.length-1==index3">└ {{item3.name}}</view>
 								<view class="flex1" v-else>├ {{item3.name}}</view>
-								<view class="radio" :style="inArray(item3.id,cids) ? 'background:'+t('color1')+';border:0' : ''"><image class="radio-img" src="/static/img/checkd.png"/></view>
+								<view class="radio" :style="inArray(item3.id,cids) ? 'background:'+t('color1')+';border:0' : ''"><image class="radio-img" :src="pre_url+'/static/taobao/static/img/checkd.png'"/></view>
 							</view>
 							</block>
 						</block>

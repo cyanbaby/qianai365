@@ -8,7 +8,7 @@
             placeholder
             safeAreaInsetTop></u-navbar>
         <view class="bg-image" :style="{ top: bgTop }">
-            <image mode="widthFix" src="/static/img/membercenter-bg.jpg" style="width: 100%" />
+            <image mode="widthFix"  :src="pre_url+'/static/taobao/static/img/membercenter-bg.jpg'" style="width: 100%" />
             <view class="yearNumber">
                 <text>4</text>
             </view>
@@ -16,13 +16,13 @@
         <view class="header">
             <view class="header-content">
                 <view class="avatar">
-                    <u-avatar src="/static/img/index-content-card-boxs-img-3.png" size="60" mode="aspectFill"></u-avatar>
+                    <u-avatar  :src="pre_url+'/static/taobao/static/img/index-content-card-boxs-img-3.png'" size="60" mode="aspectFill"></u-avatar>
                 </view>
                 <view class="info">
                     <view class="name">
                         <u--text text="江南铺子" color="#fddec4" size="16"></u--text>
                         <view style="width: 10px"></view>
-                        <image mode="heightFix" src="/static/img/membercenter-name.png" style="height: 20px" />
+                        <image mode="heightFix"  :src="pre_url+'/static/taobao/static/img/membercenter-name.png'" style="height: 20px" />
                     </view>
                     <view class="time">
                         <u--text text="2026.06.30到期" color="#c2a88f" size="12"></u--text>
@@ -32,10 +32,10 @@
         </view>
         <scroll-view class="vip-card" scroll-x>
             <view class="vip-card-item" style="margin: 0 10px 0 10px">
-                <image mode="heightFix" src="/static/img/membercenter-card-1.png" style="height: 100px" />
+                <image mode="heightFix"  :src="pre_url+'/static/taobao/static/img/membercenter-card-1.png'" style="height: 100px" />
             </view>
             <view class="vip-card-item" style="margin: 0 10px 0 0">
-                <image mode="heightFix" src="/static/img/membercenter-card-2.png" style="height: 100px" />
+                <image mode="heightFix"  :src="pre_url+'/static/taobao/static/img/membercenter-card-2.png'" style="height: 100px" />
             </view>
             <view style="clear: both"></view>
         </scroll-view>
@@ -89,13 +89,13 @@
             </view>
             <view class="yellow-card">
                 <view class="scan">
-                    <image mode="heightFix" src="/static/img/membercenter-scan.png" style="height: 26px" />
+                    <image mode="heightFix"  :src="pre_url+'/static/taobao/static/img/membercenter-scan.png'" style="height: 26px" />
                     <view style="width: 5px"></view>
                     <u--text text="推荐码" color="#553d29" size="15" align="left" bold></u--text>
                 </view>
                 <view class="tel">
                     <u--text text="默认推荐码  183****5210" color="#2f231a" size="12" align="left"></u--text>
-                    <image mode="heightFix" src="/static/img/membercenter-tel.png" style="height: 20px" />
+                    <image mode="heightFix"  :src="pre_url+'/static/taobao/static/img/membercenter-tel.png'" style="height: 20px" />
                 </view>
                 <view class="red-card">
                     <view class="bet">
@@ -141,7 +141,7 @@
                                             <view class="row">
                                                 <image
                                                     mode="heightFix"
-                                                    src="/static/img/membercenter-form-1.png"
+                                                    :src="pre_url+'/static/taobao/static/img/membercenter-form-1.png'"
                                                     style="height: 20px" />
                                                 <view style="width: 10px"></view>
                                                 <u--text
@@ -176,7 +176,7 @@
                                             <view class="row">
                                                 <image
                                                     mode="heightFix"
-                                                    src="/static/img/membercenter-form-2.png"
+                                                    :src="pre_url+'/static/taobao/static/img/membercenter-form-2.png'"
                                                     style="height: 20px" />
                                                 <view style="width: 10px"></view>
                                                 <u--text
@@ -267,7 +267,7 @@
                                             <view class="row">
                                                 <image
                                                     mode="heightFix"
-                                                    src="/static/img/membercenter-form-1.png"
+                                                    :src="pre_url+'/static/taobao/static/img/membercenter-form-1.png'"
                                                     style="height: 20px" />
                                                 <view style="width: 10px"></view>
                                                 <u--text
@@ -302,7 +302,7 @@
                                             <view class="row">
                                                 <image
                                                     mode="heightFix"
-                                                    src="/static/img/membercenter-form-2.png"
+                                                     :src="pre_url+'/static/taobao/static/img/membercenter-form-2.png'"
                                                     style="height: 20px" />
                                                 <view style="width: 10px"></view>
                                                 <u--text
@@ -415,7 +415,7 @@
                 </view>
             </view>
             <view class="share">
-                <image mode="widthFix" src="/static/img/membercenter-share.png" style="width: 100%" />
+                <image mode="widthFix"  :src="pre_url+'/static/taobao/static/img/membercenter-share.png'" style="width: 100%" />
                 <view class="share-button-left" @click="shareLeft('123456')"></view>
                 <view class="share-button-right" @click="shareRight"></view>
             </view>
@@ -439,6 +439,7 @@ export default {
             form1: {
                 text1: ''
             },
+			 pre_url:app.globalData.pre_url,
             form2: {},
             form3: {}
         };
@@ -702,7 +703,7 @@ export default {
     line-height: 1;
     padding: 10px 0;
     margin: 20px 0;
-    background: url('/static/img/membercenter-01.png') no-repeat center center;
+    background: url('`${pre_url}/static/taobao/static/img/membercenter-01.png`') no-repeat center center;
     background-size: contain;
 }
 .popup-content .popup-content-title2 {

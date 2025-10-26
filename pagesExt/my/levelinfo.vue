@@ -6,7 +6,7 @@
                 backgroundImage: `linear-gradient(-135deg, ${activeTab.backgroundColor1} 0%, ${activeTab.backgroundColor2} 100%)`
             }">
             <view class="bg">
-                <image mode="widthFix" :src="'/static/img/vip-page-bg.png'" style="width: 100%" />
+                <image mode="widthFix" :src="pre_url+'/static/img/vip-page-bg.png'" style="width: 100%" />
             </view>
             <view class="header">
                 <u-navbar
@@ -32,7 +32,7 @@
                                 <navigator url="/pagesExt/my/starscout">
                                     <image
                                         mode="heightFix"
-                                        :src="'/static/img/vip-title-right-star.png'"
+                                        :src="pre_url+'/static/img/vip-title-right-star.png'"
                                         style="height: 40px" />
                                 </navigator>
                             </view>
@@ -61,7 +61,7 @@
                             class="img"
                             mode="widthFix"
                             :class="{ active: i < activeTab.level }"
-                            src="/static/img/diamond.png"
+                            :src="pre_url+'/static/taobao/static/img/diamond.png'"
                             alt=""
                             v-for="(item, i) in 5"
                             :key="i" />
@@ -273,19 +273,19 @@
                                 <image
                                     mode="widthFix"
                                     class="introduce-active-box-tabs-img"
-                                    src="/static/img/vip-activity-tab-0.png"
+                                    :src="pre_url+'/static/taobao/static/img/vip-activity-tab-0.png'"
                                     v-show="activeTab.activityIndex === 0"
                                     alt="" />
                                 <image
                                     mode="widthFix"
                                     class="introduce-active-box-tabs-img"
-                                    src="/static/img/vip-activity-tab-1.png"
+                                    :src="pre_url+'/static/taobao/static/img/vip-activity-tab-1.png'"
                                     v-show="activeTab.activityIndex === 1"
                                     alt="" />
                                 <image
                                     mode="widthFix"
                                     class="introduce-active-box-tabs-img"
-                                    src="/static/img/vip-activity-tab-2.png"
+                                    :src="pre_url+'/static/taobao/static/img/vip-activity-tab-2.png'"
                                     v-show="activeTab.activityIndex === 2"
                                     alt="" />
                             </view>
@@ -301,7 +301,7 @@
                                                 <image
                                                     class="img"
                                                     mode="widthFix"
-                                                    src="/static/img/vip-activity-4.png"
+                                                    :src="pre_url+'/static/taobao/static/img/vip-activity-4.png'"
                                                     alt="" />
                                             </view>
                                         </u-col>
@@ -311,7 +311,7 @@
                                                     <image
                                                         class="img"
                                                         mode="widthFix"
-                                                        src="/static/img/vip-activity-5.png"
+                                                        :src="pre_url+'/static/taobao/static/img/vip-activity-5.png'"
                                                         alt="" />
                                                 </view>
                                             </navigator>
@@ -326,7 +326,7 @@
                                                     <image
                                                         class="img"
                                                         mode="heightFix"
-                                                        src="/static/img/vip-activity-img-4.png"
+                                                        :src="pre_url+'/static/taobao/static/img/vip-activity-img-4.png'"
                                                         alt="" />
                                                     <view class="label">（完成每日任务）</view>
                                                 </view>
@@ -339,7 +339,7 @@
                                                     <image
                                                         class="img"
                                                         mode="heightFix"
-                                                        src="/static/img/vip-activity-img-3.png"
+                                                        :src="pre_url+'/static/taobao/static/img/vip-activity-img-3.png'"
                                                         alt="" />
                                                     <view class="label">（每周领取一次）</view>
                                                 </view>
@@ -357,7 +357,7 @@
                                                 <image
                                                     class="img"
                                                     mode="widthFix"
-                                                    src="/static/img/vip-activity-2.png"
+                                                    :src="pre_url+'/static/taobao/static/img/vip-activity-2.png'"
                                                     alt="" />
                                             </view>
                                         </u-col>
@@ -367,7 +367,7 @@
                                                     <image
                                                         class="img"
                                                         mode="widthFix"
-                                                        src="/static/img/vip-activity-3.png"
+                                                        :src="pre_url+'/static/taobao/static/img/vip-activity-3.png'"
                                                         alt="" />
                                                 </view>
                                             </navigator>
@@ -382,7 +382,7 @@
                                                     <image
                                                         class="img"
                                                         mode="heightFix"
-                                                        src="/static/img/vip-activity-img-1.png"
+                                                        :src="pre_url+'/static/taobao/static/img/vip-activity-img-1.png'"
                                                         alt="" />
                                                 </view>
                                             </navigator>
@@ -394,7 +394,7 @@
                                                     <image
                                                         class="img"
                                                         mode="heightFix"
-                                                        src="/static/img/vip-activity-img-3.png"
+                                                        :src="pre_url+'/static/taobao/static/img/vip-activity-img-3.png'"
                                                         alt="" />
                                                 </view>
                                             </navigator>
@@ -411,7 +411,7 @@
                                                 <image
                                                     class="img"
                                                     mode="widthFix"
-                                                    src="/static/img/vip-activity-1.png"
+                                                    :src="pre_url+'/static/taobao/static/img/vip-activity-1.png'"
                                                     alt="" />
                                             </view>
                                         </u-col>
@@ -421,7 +421,7 @@
                                                     <image
                                                         class="img"
                                                         mode="widthFix"
-                                                        src="/static/img/vip-activity-3.png"
+                                                        :src="pre_url+'/static/taobao/static/img/vip-activity-3.png'"
                                                         alt="" />
                                                 </view>
                                             </navigator>
@@ -437,7 +437,7 @@
                                                     <image
                                                         class="img"
                                                         mode="heightFix"
-                                                        src="/static/img/vip-activity-img-2.png"
+                                                        :src="pre_url+'/static/taobao/static/img/vip-activity-img-2.png'"
                                                         alt="" />
                                                 </view>
                                             </navigator>
@@ -449,7 +449,7 @@
                                                     <image
                                                         class="img"
                                                         mode="heightFix"
-                                                        src="/static/img/vip-activity-img-3.png"
+                                                        :src="pre_url+'/static/taobao/static/img/vip-activity-img-3.png'"
                                                         alt="" />
                                                 </view>
                                             </navigator>
@@ -459,7 +459,7 @@
                             </view>
                             <!-- 详情标题 -->
                             <view class="introduce-active-box-info-title">
-                                <image class="img" mode="widthFix" src="/static/img/vip-activity-line.png" alt="" />
+                                <image class="img" mode="widthFix" :src="pre_url+'/static/taobao/static/img/vip-activity-line.png'" alt="" />
                             </view>
                             <!-- 详情小V -->
                             <view class="introduce-active-box-info-v">
@@ -493,6 +493,7 @@ export default {
         return {
             activeIndex: 0, // 切换到第几个
             scrollTop: 0,
+			pre_url:app.globalData.pre_url,
             tabs: [
                 // 模拟数据
                 {
@@ -502,9 +503,9 @@ export default {
                     level: 3, // 当前钻石数
                     count: 0, // 当前经验
                     total: 1, // 经验总数
-                    catImg: '/static/img/vip-title-cat-1.png',
-                    titleBg: '/static/img/vip-title-bg-1.png',
-                    textImg: '/static/img/vip-text-1.jpg',
+                    catImg: app.globalData.pre_url+'/static/taobao/static/img/vip-title-cat-1.png',
+                    titleBg: app.globalData.pre_url+'/static/taobao/static/img/vip-title-bg-1.png',
+                    textImg: app.globalData.pre_url+'/static/taobao/static/img/vip-text-1.jpg',
                     backgroundColor1: '#8f7054',
                     backgroundColor2: '#a3836a',
                     progress: 10, // 进度条
@@ -520,9 +521,9 @@ export default {
                     level: 4,
                     count: 1,
                     total: 5,
-                    catImg: '/static/img/vip-title-cat-2.png',
-                    titleBg: '/static/img/vip-title-bg-2.png',
-                    textImg: '/static/img/vip-text-2.jpg',
+                    catImg: app.globalData.pre_url+'/static/taobao/static/img/vip-title-cat-2.png',
+                    titleBg: app.globalData.pre_url+'/static/taobao/static/img/vip-title-bg-2.png',
+                    textImg: app.globalData.pre_url+'/static/taobao/static/img/vip-text-2.jpg',
                     backgroundColor1: '#545b6e',
                     backgroundColor2: '#636e80',
                     progress: 20,
@@ -538,9 +539,9 @@ export default {
                     level: 2,
                     count: 5,
                     total: 20,
-                    catImg: '/static/img/vip-title-cat-3.png',
-                    titleBg: '/static/img/vip-title-bg-3.png',
-                    textImg: '/static/img/vip-text-3.jpg',
+                    catImg: app.globalData.pre_url+'/static/taobao/static/img/vip-title-cat-3.png',
+                    titleBg: app.globalData.pre_url+'/static/taobao/static/img/vip-title-bg-3.png',
+                    textImg: app.globalData.pre_url+'/static/taobao/static/img/vip-text-3.jpg',
                     backgroundColor1: '#d1954f',
                     backgroundColor2: '#9f6b3c',
                     progress: 40,
@@ -556,9 +557,9 @@ export default {
                     level: 1,
                     count: 20,
                     total: 60,
-                    catImg: '/static/img/vip-title-cat-4.png',
-                    titleBg: '/static/img/vip-title-bg-4.png',
-                    textImg: '/static/img/vip-text-4.jpg',
+                    catImg: app.globalData.pre_url+'/static/taobao/static/img/vip-title-cat-4.png',
+                    titleBg: app.globalData.pre_url+'/static/taobao/static/img/vip-title-bg-4.png',
+                    textImg: app.globalData.pre_url+'/static/taobao/static/img/vip-text-4.jpg',
                     backgroundColor1: '#52487c',
                     backgroundColor2: '#3d3751',
                     progress: 60,
@@ -574,9 +575,9 @@ export default {
                     level: 3,
                     count: 60,
                     total: 120,
-                    catImg: '/static/img/vip-title-cat-5.png',
-                    titleBg: '/static/img/vip-title-bg-5.png',
-                    textImg: '/static/img/vip-text-5.jpg',
+                    catImg: app.globalData.pre_url+'/static/taobao/static/img/vip-title-cat-5.png',
+                    titleBg: app.globalData.pre_url+'/static/taobao/static/img/vip-title-bg-5.png',
+                    textImg: app.globalData.pre_url+'/static/taobao/static/img/vip-text-5.jpg',
                     backgroundColor1: '#8ebb7a',
                     backgroundColor2: '#376324',
                     progress: 80,
@@ -592,9 +593,9 @@ export default {
                     level: 5,
                     count: 120,
                     total: 200,
-                    catImg: '/static/img/vip-title-cat-6.png',
-                    titleBg: '/static/img/vip-title-bg-6.png',
-                    textImg: '/static/img/vip-text-6.jpg',
+                    catImg: app.globalData.pre_url+'/static/taobao/static/img/vip-title-cat-6.png',
+                    titleBg: app.globalData.pre_url+'/static/taobao/static/img/vip-title-bg-6.png',
+                    textImg: app.globalData.pre_url+'/static/taobao/static/img/vip-text-6.jpg',
                     backgroundColor1: '#040a6c',
                     backgroundColor2: '#030746',
                     progress: 90,
@@ -679,7 +680,7 @@ export default {
     content: ' ';
     z-index: 1;
     pointer-events: none;
-    background: url(/static/img/vip-bg-4.png) no-repeat left 28vw;
+    background: url('https://wj.qianaicm.cn/static/taobao/static/img/vip-bg-4.png') no-repeat left 28vw;
     background-size: 100%;
 }
 
@@ -692,7 +693,7 @@ export default {
     content: ' ';
     z-index: 1;
     pointer-events: none;
-    background: url(/static/img/vip-bg-2.png) no-repeat right top;
+    background: url('https://wj.qianaicm.cn/static/taobao/static/img/vip-bg-2.png') no-repeat right top;
     background-size: 50vmin;
 }
 

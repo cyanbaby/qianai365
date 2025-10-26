@@ -200,7 +200,7 @@
                         <view class="content-card-item4-enter">
                             <view class="content-card-item4-enter-img">
                                 <!-- <image class="img" mode="heightFix" :src="`${pre_url}/static/taobao/assets/kuaidi2.png`" /> -->
-                                <image class="img" mode="heightFix" :src="`/static/img/my-icon-1.png`" />
+                                <image class="img" mode="heightFix" :src="`${pre_url}/static/taobao/static/img/my-icon-1.png`" />
                                 <view class="content-card-item4-enter-kuaidi">
                                     <view class="b">{{ orderNum }}</view>
                                     <view>件</view>
@@ -228,7 +228,7 @@
                                     class="img"
                                     mode="heightFix"
                                     :src="favorite.data.product.pic" style="border: 2px solid #eb7628; border-radius: 100%" />
-                                <image v-else class="img" mode="heightFix" :src="`/static/img/my-icon-2.png`" style="border: 2px solid #eb7628; border-radius: 100%" />
+                                <image v-else class="img" mode="heightFix" :src="`${pre_url}/static/taobao/static/img/my-icon-2.png`" style="border: 2px solid #eb7628; border-radius: 100%" />
                             </view>
                             <view class="content-card-item4-enter-name" style="color: red" v-if="favorite">
                                 {{ favorite.count || '' }}人收藏
@@ -255,7 +255,7 @@
                                     mode="heightFix"
                                     :src="follow.data.business.logo"
                                     style="border: 2px solid #eb7628; border-radius: 100%" />
-                                <image v-else class="img" mode="heightFix" :src="`/static/img/my-icon-3.png`" style="border: 2px solid #eb7628; border-radius: 100%" />
+                                <image v-else class="img" mode="heightFix" :src="`${pre_url}/static/taobao/static/img/my-icon-3.png`" style="border: 2px solid #eb7628; border-radius: 100%" />
                             </view>
                             <view class="content-card-item4-enter-name" style="color: red" v-if="follow.data && follow.data.business">
                                 {{ follow.data.business.name || '' }}
@@ -281,7 +281,7 @@
                                     class="img"
                                     mode="heightFix"
                                     :src="history.data.product.pic" />
-                                <image v-else class="img" mode="heightFix" :src="`/static/img/my-icon-4.png`" />
+                                <image v-else class="img" mode="heightFix" :src="`${pre_url}/static/taobao/static/img/my-icon-4.png`" />
                             </view>
                             <view v-if="history.data" class="content-card-item4-enter-name" style="color: red">
                                 {{ history.count }}人付款
@@ -790,7 +790,7 @@ export default {
     left: -10px;
     height: 10px;
     width: 10px;
-    background: url('/static/img/triangle.png') no-repeat;
+    background: url('https://wj.qianaicm.cn/static/taobao/static/img/triangle.png') no-repeat;
     background-size: cover;
 }
 

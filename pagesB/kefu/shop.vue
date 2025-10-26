@@ -37,10 +37,10 @@
           <view v-if="!show_search">
             <view class="header-right">
               <view class="header-right-item" @click="show_search = true">
-                <image mode="aspectFit" class="header-right-img" src="/static/img/kefu-shop-1.png" />
+                <image mode="aspectFit" class="header-right-img" :src="pre_url+'/static/taobao/static/img/kefu-shop-1.png'" />
               </view>
               <view class="header-right-item">
-                <image mode="aspectFit" class="header-right-img" src="/static/img/kefu-shop-2.png" />
+                <image mode="aspectFit" class="header-right-img" :src="pre_url+'/static/taobao/static/img/kefu-shop-2.png'" />
               </view>
               <view class="header-right-item">
                 <fui-dropdown-menu
@@ -66,7 +66,7 @@
                   <image
                     mode="aspectFit"
                     class="header-right-img"
-                    src="/static/img/kefu-shop-3.png"
+                    :src="pre_url+'/static/taobao/static/img/kefu-shop-3.png'"
                     @tap="dropdownMenuTap" />
                 </fui-dropdown-menu>
               </view>

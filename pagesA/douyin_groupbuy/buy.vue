@@ -17,7 +17,7 @@
           </view>
           <view @tap="openLocation" :data-latitude="mendian.latitude" :data-longitude="mendian.longitude" :data-company="mendian.name" :data-address="mendian.address" style="width: 500rpx;text-align:right;text-overflow: ellipsis;white-space: nowrap;overflow: hidden;">
             {{mendian?mendian.area+' '+mendian.address:'无'}}
-            <image src="/static/xinxixie/right.png" style="width: 13rpx;height: 20rpx;margin-left: 10rpx;"></image>
+            <image :src="pre_url+'/static/taobao/static/xinxixie/right.png'" style="width: 13rpx;height: 20rpx;margin-left: 10rpx;"></image>
           </view>
         </view>
         <view v-if="mendian&&mendian.tel" class="mendian_tel" >
@@ -26,7 +26,7 @@
           </view>
           <view @tap="callphone" :data-phone="mendian?mendian.tel:''" style="width: 500rpx;text-align:right;text-overflow: ellipsis;white-space: nowrap;overflow: hidden;">
             {{mendian?mendian.tel:'无'}}
-            <image src="/static/xinxixie/right.png" style="width: 13rpx;height: 20rpx;margin-left: 10rpx;"></image>
+            <image :src="pre_url+'/static/taobao/static/xinxixie/right.png'" style="width: 13rpx;height: 20rpx;margin-left: 10rpx;"></image>
           </view>
         </view>
       </view>
