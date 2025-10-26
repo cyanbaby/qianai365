@@ -15,7 +15,7 @@
                                 <image
                                     class="img"
                                     mode="heightFix"
-                                    :src="`${pre_url}/static/taobao/assets/钻石图片.png`" />
+                                    :src="`${pre_url}/static/taobao/assets/zstp.png`" />
                                 <text>{{ data.userlevel.name }}</text>
                             </view>
                             <view class="header-top-left-info-tag-shop" @tap="goto" data-url="/pagesExt/my/follow">
