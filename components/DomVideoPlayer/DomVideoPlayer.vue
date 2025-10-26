@@ -336,6 +336,10 @@ export default {
 		if (this.loadingEl) {
 		  this.loadingEl.style.display = 'none'
 		}
+		// let { autoplay } = this.renderProps
+		// if (autoplay) {
+		// 	this.videoEl.play()
+		// }
       }
       this.videoEl.removeEventListener('canplay', canPlayHandler)
       this.videoEl.addEventListener('canplay', canPlayHandler)

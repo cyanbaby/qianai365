@@ -50,7 +50,7 @@
 									class="video"
 									:id="item.id"
 									:ref="item.id"
-									:autoplay="false"
+									:autoplay="_videoIndex == i"
 									:src="item.src"
 									:controls="false"
 									:loop="true"
