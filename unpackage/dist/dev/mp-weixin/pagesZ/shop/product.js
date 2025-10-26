@@ -104,7 +104,7 @@ try {
       return Promise.all(/*! import() | components/uni-popup/uni-popup */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/uni-popup/uni-popup")]).then(__webpack_require__.bind(null, /*! @/components/uni-popup/uni-popup.vue */ 4757))
     },
     buydialogShow: function () {
-      return __webpack_require__.e(/*! import() | components/buydialog-show/buydialog-show */ "components/buydialog-show/buydialog-show").then(__webpack_require__.bind(null, /*! @/components/buydialog-show/buydialog-show.vue */ 5137))
+      return __webpack_require__.e(/*! import() | components/buydialog-show/buydialog-show */ "components/buydialog-show/buydialog-show").then(__webpack_require__.bind(null, /*! @/components/buydialog-show/buydialog-show.vue */ 5139))
     },
     couponlist: function () {
       return __webpack_require__.e(/*! import() | components/couponlist/couponlist */ "components/couponlist/couponlist").then(__webpack_require__.bind(null, /*! @/components/couponlist/couponlist.vue */ 4856))
@@ -113,19 +113,19 @@ try {
       return __webpack_require__.e(/*! import() | components/dp/dp */ "components/dp/dp").then(__webpack_require__.bind(null, /*! @/components/dp/dp.vue */ 4766))
     },
     dpProductItem: function () {
-      return __webpack_require__.e(/*! import() | components/dp-product-item/dp-product-item */ "components/dp-product-item/dp-product-item").then(__webpack_require__.bind(null, /*! @/components/dp-product-item/dp-product-item.vue */ 5116))
+      return __webpack_require__.e(/*! import() | components/dp-product-item/dp-product-item */ "components/dp-product-item/dp-product-item").then(__webpack_require__.bind(null, /*! @/components/dp-product-item/dp-product-item.vue */ 5118))
     },
     buydialogPifa: function () {
-      return __webpack_require__.e(/*! import() | components/buydialog-pifa/buydialog-pifa */ "components/buydialog-pifa/buydialog-pifa").then(__webpack_require__.bind(null, /*! @/components/buydialog-pifa/buydialog-pifa.vue */ 5144))
+      return __webpack_require__.e(/*! import() | components/buydialog-pifa/buydialog-pifa */ "components/buydialog-pifa/buydialog-pifa").then(__webpack_require__.bind(null, /*! @/components/buydialog-pifa/buydialog-pifa.vue */ 5146))
     },
     buydialogPifa2: function () {
-      return __webpack_require__.e(/*! import() | components/buydialog-pifa2/buydialog-pifa2 */ "components/buydialog-pifa2/buydialog-pifa2").then(__webpack_require__.bind(null, /*! @/components/buydialog-pifa2/buydialog-pifa2.vue */ 5151))
+      return __webpack_require__.e(/*! import() | components/buydialog-pifa2/buydialog-pifa2 */ "components/buydialog-pifa2/buydialog-pifa2").then(__webpack_require__.bind(null, /*! @/components/buydialog-pifa2/buydialog-pifa2.vue */ 5153))
     },
     buydialog: function () {
       return __webpack_require__.e(/*! import() | components/buydialog/buydialog */ "components/buydialog/buydialog").then(__webpack_require__.bind(null, /*! @/components/buydialog/buydialog.vue */ 4863))
     },
     buydialogPurchase: function () {
-      return __webpack_require__.e(/*! import() | components/buydialog-purchase/buydialog-purchase */ "components/buydialog-purchase/buydialog-purchase").then(__webpack_require__.bind(null, /*! @/components/buydialog-purchase/buydialog-purchase.vue */ 5158))
+      return __webpack_require__.e(/*! import() | components/buydialog-purchase/buydialog-purchase */ "components/buydialog-purchase/buydialog-purchase").then(__webpack_require__.bind(null, /*! @/components/buydialog-purchase/buydialog-purchase.vue */ 5160))
     },
     loading: function () {
       return __webpack_require__.e(/*! import() | components/loading/loading */ "components/loading/loading").then(__webpack_require__.bind(null, /*! @/components/loading/loading.vue */ 4792))

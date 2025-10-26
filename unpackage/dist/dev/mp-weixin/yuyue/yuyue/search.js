@@ -101,10 +101,10 @@ var components
 try {
   components = {
     dpYuyueItem: function () {
-      return __webpack_require__.e(/*! import() | components/dp-yuyue-item/dp-yuyue-item */ "components/dp-yuyue-item/dp-yuyue-item").then(__webpack_require__.bind(null, /*! @/components/dp-yuyue-item/dp-yuyue-item.vue */ 5420))
+      return __webpack_require__.e(/*! import() | components/dp-yuyue-item/dp-yuyue-item */ "components/dp-yuyue-item/dp-yuyue-item").then(__webpack_require__.bind(null, /*! @/components/dp-yuyue-item/dp-yuyue-item.vue */ 5427))
     },
     dpYuyueItemlist: function () {
-      return __webpack_require__.e(/*! import() | components/dp-yuyue-itemlist/dp-yuyue-itemlist */ "components/dp-yuyue-itemlist/dp-yuyue-itemlist").then(__webpack_require__.bind(null, /*! @/components/dp-yuyue-itemlist/dp-yuyue-itemlist.vue */ 5061))
+      return __webpack_require__.e(/*! import() | components/dp-yuyue-itemlist/dp-yuyue-itemlist */ "components/dp-yuyue-itemlist/dp-yuyue-itemlist").then(__webpack_require__.bind(null, /*! @/components/dp-yuyue-itemlist/dp-yuyue-itemlist.vue */ 5063))
     },
     nomore: function () {
       return __webpack_require__.e(/*! import() | components/nomore/nomore */ "components/nomore/nomore").then(__webpack_require__.bind(null, /*! @/components/nomore/nomore.vue */ 4842))

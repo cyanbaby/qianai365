@@ -355,7 +355,7 @@ var videoAd = null;
 var app = getApp();
 var uniCalendar = function uniCalendar() {
   Promise.all(/*! require.ensure | pagesExt/sign/uni-calendar/uni-calendar */[__webpack_require__.e("pagesExt/common/vendor"), __webpack_require__.e("pagesExt/sign/uni-calendar/uni-calendar")]).then((function () {
-    return resolve(__webpack_require__(/*! ./uni-calendar/uni-calendar.vue */ 5075));
+    return resolve(__webpack_require__(/*! ./uni-calendar/uni-calendar.vue */ 5077));
   }).bind(null, __webpack_require__)).catch(__webpack_require__.oe);
 };
 var _default = {

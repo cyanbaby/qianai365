@@ -11,11 +11,17 @@
 					</view>
 					<view class="index-content-header-search">
 						<u-search v-model="keyword" 
-						color="#333" borderColor="#c12a35" 
+						color="#333" borderColor="#c12a35" :clearabled="false"
 						searchIconColor="#c12a35" bgColor="#fff" 
-						shape="square" placeholder="眼药水千爱自营" searchIcon="" 
-						actionText="搜索" @search="handleGoodsSearch"
-                       @action-click="handleCancel"></u-search>
+						shape="square" placeholder="眼药水千爱自营" searchIcon="scan" 
+						:actionStyle="{
+							position: 'absolute',
+							right: '10px',
+							paddingRight: '6px',
+							lineHeight: '34px',
+							color: '#d12230'}" 
+						@search="handleGoodsSearch"
+						@custom="handleGoodsSearch"></u-search>
 						<!-- 组件文档https://uviewui.com/components/search.html -->
 					</view>
 					<view class="index-content-header-types">
@@ -243,7 +249,7 @@ var app = getApp();
 			handleGoodsSearch(value){
 				console.log("search...",value)
 						app.goto(this.data[5].hrefurl);	
-						},
+			},
 			click(e){
 				console.log(e)
 				app.goto(e.hrefurl);
@@ -751,11 +757,11 @@ var app = getApp();
 				}
 				
 				/deep/ .u-search__action {
-					position: absolute;
-					right: 10px;
-					padding-right: 6px;
-					line-height: 34px;
-					color: #d12230;
+					// position: absolute;
+					// right: 10px;
+					// padding-right: 6px;
+					// line-height: 34px;
+					// color: #d12230;
 				}
 			}
 			

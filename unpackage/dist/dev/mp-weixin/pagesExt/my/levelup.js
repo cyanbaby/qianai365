@@ -107,7 +107,7 @@ try {
       return Promise.all(/*! import() | components/parse/parse */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/parse/parse")]).then(__webpack_require__.bind(null, /*! @/components/parse/parse.vue */ 4813))
     },
     gkCity: function () {
-      return Promise.all(/*! import() | components/gk-city/gk-city */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/gk-city/gk-city")]).then(__webpack_require__.bind(null, /*! @/components/gk-city/gk-city.vue */ 5054))
+      return Promise.all(/*! import() | components/gk-city/gk-city */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/gk-city/gk-city")]).then(__webpack_require__.bind(null, /*! @/components/gk-city/gk-city.vue */ 5056))
     },
     loading: function () {
       return __webpack_require__.e(/*! import() | components/loading/loading */ "components/loading/loading").then(__webpack_require__.bind(null, /*! @/components/loading/loading.vue */ 4792))

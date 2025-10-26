@@ -233,7 +233,7 @@ exports.default = void 0;
 var app = getApp();
 var uniDatetimePicker = function uniDatetimePicker() {
   Promise.all(/*! require.ensure | pagesB/admin/uni-datetime-picker/uni-datetime-picker */[__webpack_require__.e("pagesB/common/vendor"), __webpack_require__.e("pagesB/admin/uni-datetime-picker/uni-datetime-picker")]).then((function () {
-    return resolve(__webpack_require__(/*! ./uni-datetime-picker/uni-datetime-picker.vue */ 5387));
+    return resolve(__webpack_require__(/*! ./uni-datetime-picker/uni-datetime-picker.vue */ 5389));
   }).bind(null, __webpack_require__)).catch(__webpack_require__.oe);
 };
 var _default = {

@@ -385,13 +385,6 @@
 .index-content-header-search .u-search__content {
   border-radius: 8px !important;
 }
-.index-content-header-search .u-search__action {
-  position: absolute;
-  right: 10px;
-  padding-right: 6px;
-  line-height: 34px;
-  color: #d12230;
-}
 .index-content-header-types {
   position: relative;
 }

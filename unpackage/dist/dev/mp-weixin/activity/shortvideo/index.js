@@ -1007,7 +1007,6 @@ var _data$watch$onLoad$on;
 //
 //
 //
-//
 
 var app = getApp();
 var interval = null;
@@ -1060,7 +1059,7 @@ var _default = (_data$watch$onLoad$on = {
       showproduct: false,
       prolist: [],
       isplay: false,
-      isplayst: true,
+      isplayst: false,
       isalipay: false,
       pageHeight: '',
       bottomshare_status: 0,
@@ -1358,7 +1357,6 @@ var _default = (_data$watch$onLoad$on = {
     });
   },
   onSwiperChange: function onSwiperChange(e) {
-    var _this2 = this;
     this.setSmallWindowScrollTop();
     var currentIndex = e.detail.current;
     if (currentIndex === this._videoIndex) {
@@ -1403,16 +1401,17 @@ var _default = (_data$watch$onLoad$on = {
     }
     this._videoIndex = currentIndex;
     this.$forceUpdate();
-    setTimeout(function () {
-      _this2.updateVideo(isNext);
-    }, 200);
     this.showcomment = false;
     this.prodialogshow = true;
     app.post('ApiShortvideo/updateviewnum', {
       id: this.videoDataList[this._videoDataIndex].id,
       oldid: oldid,
       oldjindu: oldjindu
-    }, function () {});
+    }, function () {
+      setTimeout(function () {
+        that.updateVideo(isNext);
+      }, 200);
+    });
     that.loaded({
       title: that.videoDataList[that._videoDataIndex].name,
       desc: that.videoDataList[that._videoDataIndex].description,
@@ -1446,6 +1445,10 @@ var _default = (_data$watch$onLoad$on = {
     var videoId = this.videoDataList[this._videoDataIndex].id;
     this.giveRewardTime(videoId);
   },
+  onpause: function onpause() {
+    // this.isplay = false;
+    // this.isplayst = false;
+  },
   playClick: function playClick() {
     // uni.createVideoContext(`video` + this._videoIndex).play();
     this.videoPlay();
@@ -1471,7 +1474,7 @@ var _default = (_data$watch$onLoad$on = {
   },
   // 奖励计时
   giveRewardTime: function giveRewardTime(videoId) {
-    var _this3 = this;
+    var _this2 = this;
     this.rewardGiven = false;
     this.watchedSeconds = 0;
 
@@ -1481,12 +1484,12 @@ var _default = (_data$watch$onLoad$on = {
     }
     // 设置新的计时器
     this.timer = setInterval(function () {
-      _this3.watchedSeconds++;
+      _this2.watchedSeconds++;
 
       // 检查是否观看满10秒且未给予奖励
-      var shareplay_time = _this3.videoDataList[_this3._videoDataIndex].shareplay_time || 0;
-      if (_this3.watchedSeconds >= shareplay_time && !_this3.rewardGiven) {
-        _this3.giveReward(videoId);
+      var shareplay_time = _this2.videoDataList[_this2._videoDataIndex].shareplay_time || 0;
+      if (_this2.watchedSeconds >= shareplay_time && !_this2.rewardGiven) {
+        _this2.giveReward(videoId);
       }
     }, 1000);
   },
@@ -1518,7 +1521,7 @@ var _default = (_data$watch$onLoad$on = {
     });
   },
   updateVideo: function updateVideo(isNext) {
-    var _this4 = this;
+    var _this3 = this;
     if (this.videoDataList.length == 1) {
       this.videoList.length = 1;
       this.$set(this.videoList[0], 'src', this.videoDataList[0].src);
@@ -1528,7 +1531,7 @@ var _default = (_data$watch$onLoad$on = {
     }
     this.videoList.forEach(function (item, index) {
       // 设置当前视频的showSmallWindow为true
-      _this4.$set(_this4.videoList[index], 'showSmallWindow', false);
+      _this3.$set(_this3.videoList[index], 'showSmallWindow', false);
     });
 
     // console.log(this.videoDataList, this.videoList);
@@ -1537,11 +1540,11 @@ var _default = (_data$watch$onLoad$on = {
     this.isplayst = true;
     setTimeout(function () {
       // uni.createVideoContext(`video` + this._videoIndex).play();
-      _this4.videoPlay();
-      _this4.countdownGetType = true;
+      _this3.videoPlay();
+      _this3.countdownGetType = true;
     }, 200);
     setTimeout(function () {
-      if (_this4.isplay == false) _this4.isplayst = false;
+      if (_this3.isplay == false) _this3.isplayst = false;
     }, 400);
     console.log('v:' + this._videoIndex + ' d:' + this._videoDataIndex + '; next v:' + this.getNextIndex(isNext) + ' next d:' + this.getNextDataIndex(isNext));
   },
@@ -1892,19 +1895,19 @@ var _default = (_data$watch$onLoad$on = {
   },
   // 倒计时组件圆环进度
   updateValueW: function updateValueW(timestamp) {
-    var _this5 = this;
+    var _this4 = this;
     return (0, _asyncToGenerator2.default)( /*#__PURE__*/_regenerator.default.mark(function _callee() {
       return _regenerator.default.wrap(function _callee$(_context) {
         while (1) {
           switch (_context.prev = _context.next) {
             case 0:
-              if (!(timestamp >= 99 && _this5.hasMoreStatusH5)) {
+              if (!(timestamp >= 99 && _this4.hasMoreStatusH5)) {
                 _context.next = 2;
                 break;
               }
               return _context.abrupt("return");
             case 2:
-              _this5.currentValue = timestamp;
+              _this4.currentValue = timestamp;
             case 3:
             case "end":
               return _context.stop();

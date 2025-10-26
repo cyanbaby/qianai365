@@ -101,10 +101,10 @@ var components
 try {
   components = {
     buydialogPifa: function () {
-      return __webpack_require__.e(/*! import() | components/buydialog-pifa/buydialog-pifa */ "components/buydialog-pifa/buydialog-pifa").then(__webpack_require__.bind(null, /*! @/components/buydialog-pifa/buydialog-pifa.vue */ 5144))
+      return __webpack_require__.e(/*! import() | components/buydialog-pifa/buydialog-pifa */ "components/buydialog-pifa/buydialog-pifa").then(__webpack_require__.bind(null, /*! @/components/buydialog-pifa/buydialog-pifa.vue */ 5146))
     },
     buydialogPifa2: function () {
-      return __webpack_require__.e(/*! import() | components/buydialog-pifa2/buydialog-pifa2 */ "components/buydialog-pifa2/buydialog-pifa2").then(__webpack_require__.bind(null, /*! @/components/buydialog-pifa2/buydialog-pifa2.vue */ 5151))
+      return __webpack_require__.e(/*! import() | components/buydialog-pifa2/buydialog-pifa2 */ "components/buydialog-pifa2/buydialog-pifa2").then(__webpack_require__.bind(null, /*! @/components/buydialog-pifa2/buydialog-pifa2.vue */ 5153))
     },
     buydialog: function () {
       return __webpack_require__.e(/*! import() | components/buydialog/buydialog */ "components/buydialog/buydialog").then(__webpack_require__.bind(null, /*! @/components/buydialog/buydialog.vue */ 4863))

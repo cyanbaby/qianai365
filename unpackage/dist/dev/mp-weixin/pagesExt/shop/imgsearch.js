@@ -175,7 +175,7 @@ Object.defineProperty(exports, "__esModule", {
 exports.default = void 0;
 var kspCropper = function kspCropper() {
   Promise.all(/*! require.ensure | pagesExt/shop/ksp-cropper/ksp-cropper */[__webpack_require__.e("common/vendor"), __webpack_require__.e("pagesExt/shop/ksp-cropper/ksp-cropper")]).then((function () {
-    return resolve(__webpack_require__(/*! ./ksp-cropper/ksp-cropper.vue */ 5107));
+    return resolve(__webpack_require__(/*! ./ksp-cropper/ksp-cropper.vue */ 5109));
   }).bind(null, __webpack_require__)).catch(__webpack_require__.oe);
 };
 var app = getApp();

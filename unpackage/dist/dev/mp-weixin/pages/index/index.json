@@ -1,5 +1,6 @@
 {
   "enablePullDownRefresh": true,
+  "navigationBarTitleText": "千爱365",
   "usingComponents": {
     "uni-data-picker": "/components/uni-data-picker/uni-data-picker",
     "uni-popup": "/components/uni-popup/uni-popup",

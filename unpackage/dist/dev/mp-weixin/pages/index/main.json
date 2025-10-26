@@ -1,5 +1,6 @@
 {
   "enablePullDownRefresh": true,
+  "navigationBarTitleText": "千爱365",
   "usingComponents": {
     "dp": "/components/dp/dp",
     "dp-guanggao": "/components/dp-guanggao/dp-guanggao",

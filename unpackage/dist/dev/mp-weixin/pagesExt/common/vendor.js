@@ -1,6 +1,6 @@
 (global["webpackJsonp"] = global["webpackJsonp"] || []).push([["pagesExt/common/vendor"],{
 
-/***/ 5080:
+/***/ 5082:
 /*!********************************************************************!*\
   !*** D:/web/李爽/qianai365/pagesExt/sign/uni-calendar/i18n/index.js ***!
   \********************************************************************/
@@ -15,9 +15,9 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
-var _en = _interopRequireDefault(__webpack_require__(/*! ./en.json */ 5081));
-var _zhHans = _interopRequireDefault(__webpack_require__(/*! ./zh-Hans.json */ 5082));
-var _zhHant = _interopRequireDefault(__webpack_require__(/*! ./zh-Hant.json */ 5083));
+var _en = _interopRequireDefault(__webpack_require__(/*! ./en.json */ 5083));
+var _zhHans = _interopRequireDefault(__webpack_require__(/*! ./zh-Hans.json */ 5084));
+var _zhHant = _interopRequireDefault(__webpack_require__(/*! ./zh-Hant.json */ 5085));
 var _default = {
   en: _en.default,
   'zh-Hans': _zhHans.default,
@@ -27,7 +27,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5081:
+/***/ 5083:
 /*!*******************************************************************!*\
   !*** D:/web/李爽/qianai365/pagesExt/sign/uni-calendar/i18n/en.json ***!
   \*******************************************************************/
@@ -38,7 +38,7 @@ module.exports = JSON.parse("{\"uni-calender.ok\":\"确定\",\"uni-calender.canc
 
 /***/ }),
 
-/***/ 5082:
+/***/ 5084:
 /*!************************************************************************!*\
   !*** D:/web/李爽/qianai365/pagesExt/sign/uni-calendar/i18n/zh-Hans.json ***!
   \************************************************************************/
@@ -49,7 +49,7 @@ module.exports = JSON.parse("{\"uni-calender.ok\":\"确定\",\"uni-calender.canc
 
 /***/ }),
 
-/***/ 5083:
+/***/ 5085:
 /*!************************************************************************!*\
   !*** D:/web/李爽/qianai365/pagesExt/sign/uni-calendar/i18n/zh-Hant.json ***!
   \************************************************************************/

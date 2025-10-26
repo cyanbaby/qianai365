@@ -1,6 +1,6 @@
 (global["webpackJsonp"] = global["webpackJsonp"] || []).push([["pagesB/common/vendor"],{
 
-/***/ 5392:
+/***/ 5394:
 /*!**************************************************************************!*\
   !*** D:/web/李爽/qianai365/pagesB/admin/uni-datetime-picker/i18n/index.js ***!
   \**************************************************************************/
@@ -15,9 +15,9 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
-var _en = _interopRequireDefault(__webpack_require__(/*! ./en.json */ 5393));
-var _zhHans = _interopRequireDefault(__webpack_require__(/*! ./zh-Hans.json */ 5394));
-var _zhHant = _interopRequireDefault(__webpack_require__(/*! ./zh-Hant.json */ 5395));
+var _en = _interopRequireDefault(__webpack_require__(/*! ./en.json */ 5395));
+var _zhHans = _interopRequireDefault(__webpack_require__(/*! ./zh-Hans.json */ 5396));
+var _zhHant = _interopRequireDefault(__webpack_require__(/*! ./zh-Hant.json */ 5397));
 var _default = {
   en: _en.default,
   'zh-Hans': _zhHans.default,
@@ -27,7 +27,7 @@ exports.default = _default;
 
 /***/ }),
 
-/***/ 5393:
+/***/ 5395:
 /*!*************************************************************************!*\
   !*** D:/web/李爽/qianai365/pagesB/admin/uni-datetime-picker/i18n/en.json ***!
   \*************************************************************************/
@@ -38,7 +38,7 @@ module.exports = JSON.parse("{\"uni-datetime-picker.selectDate\":\"select date\"
 
 /***/ }),
 
-/***/ 5394:
+/***/ 5396:
 /*!******************************************************************************!*\
   !*** D:/web/李爽/qianai365/pagesB/admin/uni-datetime-picker/i18n/zh-Hans.json ***!
   \******************************************************************************/
@@ -49,7 +49,7 @@ module.exports = JSON.parse("{\"uni-datetime-picker.selectDate\":\"选择日期\
 
 /***/ }),
 
-/***/ 5395:
+/***/ 5397:
 /*!******************************************************************************!*\
   !*** D:/web/李爽/qianai365/pagesB/admin/uni-datetime-picker/i18n/zh-Hant.json ***!
   \******************************************************************************/
@@ -60,7 +60,7 @@ module.exports = JSON.parse("{\"uni-datetime-picker.selectDate\":\"選擇日期\
 
 /***/ }),
 
-/***/ 5396:
+/***/ 5398:
 /*!********************************************************************!*\
   !*** D:/web/李爽/qianai365/pagesB/admin/uni-datetime-picker/util.js ***!
   \********************************************************************/

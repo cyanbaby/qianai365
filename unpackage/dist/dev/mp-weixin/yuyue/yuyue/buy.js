@@ -104,7 +104,7 @@ try {
       return __webpack_require__.e(/*! import() | components/couponlist/couponlist */ "components/couponlist/couponlist").then(__webpack_require__.bind(null, /*! @/components/couponlist/couponlist.vue */ 4856))
     },
     yybuydialog: function () {
-      return __webpack_require__.e(/*! import() | components/yybuydialog/yybuydialog */ "components/yybuydialog/yybuydialog").then(__webpack_require__.bind(null, /*! @/components/yybuydialog/yybuydialog.vue */ 5413))
+      return __webpack_require__.e(/*! import() | components/yybuydialog/yybuydialog */ "components/yybuydialog/yybuydialog").then(__webpack_require__.bind(null, /*! @/components/yybuydialog/yybuydialog.vue */ 5420))
     },
     loading: function () {
       return __webpack_require__.e(/*! import() | components/loading/loading */ "components/loading/loading").then(__webpack_require__.bind(null, /*! @/components/loading/loading.vue */ 4792))

@@ -107,7 +107,7 @@ try {
       return __webpack_require__.e(/*! import() | components/nodata/nodata */ "components/nodata/nodata").then(__webpack_require__.bind(null, /*! @/components/nodata/nodata.vue */ 4835))
     },
     buydialogRestaurant: function () {
-      return __webpack_require__.e(/*! import() | components/buydialog-restaurant/buydialog-restaurant */ "components/buydialog-restaurant/buydialog-restaurant").then(__webpack_require__.bind(null, /*! @/components/buydialog-restaurant/buydialog-restaurant.vue */ 5373))
+      return __webpack_require__.e(/*! import() | components/buydialog-restaurant/buydialog-restaurant */ "components/buydialog-restaurant/buydialog-restaurant").then(__webpack_require__.bind(null, /*! @/components/buydialog-restaurant/buydialog-restaurant.vue */ 5375))
     },
     loading: function () {
       return __webpack_require__.e(/*! import() | components/loading/loading */ "components/loading/loading").then(__webpack_require__.bind(null, /*! @/components/loading/loading.vue */ 4792))

@@ -107,7 +107,7 @@ try {
       return __webpack_require__.e(/*! import() | components/dp/dp */ "components/dp/dp").then(__webpack_require__.bind(null, /*! @/components/dp/dp.vue */ 4766))
     },
     huodongbmbuydialog: function () {
-      return __webpack_require__.e(/*! import() | components/huodongbmbuydialog/huodongbmbuydialog */ "components/huodongbmbuydialog/huodongbmbuydialog").then(__webpack_require__.bind(null, /*! @/components/huodongbmbuydialog/huodongbmbuydialog.vue */ 5380))
+      return __webpack_require__.e(/*! import() | components/huodongbmbuydialog/huodongbmbuydialog */ "components/huodongbmbuydialog/huodongbmbuydialog").then(__webpack_require__.bind(null, /*! @/components/huodongbmbuydialog/huodongbmbuydialog.vue */ 5382))
     },
     scrolltop: function () {
       return __webpack_require__.e(/*! import() | components/scrolltop/scrolltop */ "components/scrolltop/scrolltop").then(__webpack_require__.bind(null, /*! @/components/scrolltop/scrolltop.vue */ 4849))

@@ -116,7 +116,7 @@ try {
       return __webpack_require__.e(/*! import() | components/dp/dp */ "components/dp/dp").then(__webpack_require__.bind(null, /*! @/components/dp/dp.vue */ 4766))
     },
     calendar: function () {
-      return __webpack_require__.e(/*! import() | components/calendar/calendar */ "components/calendar/calendar").then(__webpack_require__.bind(null, /*! @/components/calendar/calendar.vue */ 5123))
+      return __webpack_require__.e(/*! import() | components/calendar/calendar */ "components/calendar/calendar").then(__webpack_require__.bind(null, /*! @/components/calendar/calendar.vue */ 5125))
     },
   }
 } catch (e) {
@@ -307,7 +307,7 @@ Object.defineProperty(exports, "__esModule", {
 exports.default = void 0;
 var calendar = function calendar() {
   __webpack_require__.e(/*! require.ensure | hotel/mobile-calendar-simple/Calendar */ "hotel/mobile-calendar-simple/Calendar").then((function () {
-    return resolve(__webpack_require__(/*! ../mobile-calendar-simple/Calendar.vue */ 5406));
+    return resolve(__webpack_require__(/*! ../mobile-calendar-simple/Calendar.vue */ 5413));
   }).bind(null, __webpack_require__)).catch(__webpack_require__.oe);
 };
 var app = getApp();

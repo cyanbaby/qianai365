@@ -80,7 +80,7 @@ var components
 try {
   components = {
     uniTransition: function () {
-      return __webpack_require__.e(/*! import() | components/uni-transition/uni-transition */ "components/uni-transition/uni-transition").then(__webpack_require__.bind(null, /*! @/components/uni-transition/uni-transition.vue */ 5441))
+      return __webpack_require__.e(/*! import() | components/uni-transition/uni-transition */ "components/uni-transition/uni-transition").then(__webpack_require__.bind(null, /*! @/components/uni-transition/uni-transition.vue */ 5448))
     },
   }
 } catch (e) {
@@ -147,7 +147,7 @@ exports.default = void 0;
 var _popup = _interopRequireDefault(__webpack_require__(/*! ./popup.js */ 4762));
 var uniTransition = function uniTransition() {
   __webpack_require__.e(/*! require.ensure | components/uni-transition/uni-transition */ "components/uni-transition/uni-transition").then((function () {
-    return resolve(__webpack_require__(/*! ../uni-transition/uni-transition.vue */ 5441));
+    return resolve(__webpack_require__(/*! ../uni-transition/uni-transition.vue */ 5448));
   }).bind(null, __webpack_require__)).catch(__webpack_require__.oe);
 };
 /**

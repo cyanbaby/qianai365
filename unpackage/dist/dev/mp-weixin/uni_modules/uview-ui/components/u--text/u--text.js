@@ -122,7 +122,7 @@ exports.default = void 0;
 var _props = _interopRequireDefault(__webpack_require__(/*! ../u-text/props.js */ 4944));
 var uvText = function uvText() {
   Promise.all(/*! require.ensure | uni_modules/uview-ui/components/u-text/u-text */[__webpack_require__.e("common/vendor"), __webpack_require__.e("uni_modules/uview-ui/components/u-text/u-text")]).then((function () {
-    return resolve(__webpack_require__(/*! ../u-text/u-text.vue */ 5631));
+    return resolve(__webpack_require__(/*! ../u-text/u-text.vue */ 5638));
   }).bind(null, __webpack_require__)).catch(__webpack_require__.oe);
 };
 var _default = {

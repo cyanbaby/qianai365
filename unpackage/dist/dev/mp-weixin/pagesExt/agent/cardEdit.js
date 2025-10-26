@@ -101,13 +101,13 @@ var components
 try {
   components = {
     dpText: function () {
-      return __webpack_require__.e(/*! import() | components/dp-text/dp-text */ "components/dp-text/dp-text").then(__webpack_require__.bind(null, /*! @/components/dp-text/dp-text.vue */ 5086))
+      return __webpack_require__.e(/*! import() | components/dp-text/dp-text */ "components/dp-text/dp-text").then(__webpack_require__.bind(null, /*! @/components/dp-text/dp-text.vue */ 5088))
     },
     dpPicture: function () {
-      return __webpack_require__.e(/*! import() | components/dp-picture/dp-picture */ "components/dp-picture/dp-picture").then(__webpack_require__.bind(null, /*! @/components/dp-picture/dp-picture.vue */ 5093))
+      return __webpack_require__.e(/*! import() | components/dp-picture/dp-picture */ "components/dp-picture/dp-picture").then(__webpack_require__.bind(null, /*! @/components/dp-picture/dp-picture.vue */ 5095))
     },
     dpRichtext: function () {
-      return __webpack_require__.e(/*! import() | components/dp-richtext/dp-richtext */ "components/dp-richtext/dp-richtext").then(__webpack_require__.bind(null, /*! @/components/dp-richtext/dp-richtext.vue */ 5100))
+      return __webpack_require__.e(/*! import() | components/dp-richtext/dp-richtext */ "components/dp-richtext/dp-richtext").then(__webpack_require__.bind(null, /*! @/components/dp-richtext/dp-richtext.vue */ 5102))
     },
     uniPopup: function () {
       return Promise.all(/*! import() | components/uni-popup/uni-popup */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/uni-popup/uni-popup")]).then(__webpack_require__.bind(null, /*! @/components/uni-popup/uni-popup.vue */ 4757))

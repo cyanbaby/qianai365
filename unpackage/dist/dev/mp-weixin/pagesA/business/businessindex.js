@@ -104,7 +104,7 @@ try {
       return Promise.all(/*! import() | components/parse/parse */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/parse/parse")]).then(__webpack_require__.bind(null, /*! @/components/parse/parse.vue */ 4813))
     },
     dpProductItemlist: function () {
-      return __webpack_require__.e(/*! import() | components/dp-product-itemlist/dp-product-itemlist */ "components/dp-product-itemlist/dp-product-itemlist").then(__webpack_require__.bind(null, /*! @/components/dp-product-itemlist/dp-product-itemlist.vue */ 5068))
+      return __webpack_require__.e(/*! import() | components/dp-product-itemlist/dp-product-itemlist */ "components/dp-product-itemlist/dp-product-itemlist").then(__webpack_require__.bind(null, /*! @/components/dp-product-itemlist/dp-product-itemlist.vue */ 5070))
     },
     nomore: function () {
       return __webpack_require__.e(/*! import() | components/nomore/nomore */ "components/nomore/nomore").then(__webpack_require__.bind(null, /*! @/components/nomore/nomore.vue */ 4842))

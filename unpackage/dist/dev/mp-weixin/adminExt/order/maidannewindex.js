@@ -303,7 +303,7 @@ var _asyncToGenerator2 = _interopRequireDefault(__webpack_require__(/*! @babel/r
 var app = getApp();
 var lEchart = function lEchart() {
   Promise.all(/*! require.ensure | admin/echarts/l-echart/l-echart */[__webpack_require__.e("admin/common/vendor"), __webpack_require__.e("admin/echarts/l-echart/l-echart")]).then((function () {
-    return resolve(__webpack_require__(/*! @/admin/echarts/l-echart/l-echart.vue */ 5364));
+    return resolve(__webpack_require__(/*! @/admin/echarts/l-echart/l-echart.vue */ 5366));
   }).bind(null, __webpack_require__)).catch(__webpack_require__.oe);
 };
 //import * as echarts from '@/admin/echarts/static/echarts.min.js';

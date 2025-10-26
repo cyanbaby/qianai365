@@ -142,7 +142,7 @@ var _html2json = _interopRequireDefault(__webpack_require__(/*! ./libs/html2json
 //
 var wxParseTemplate = function wxParseTemplate() {
   __webpack_require__.e(/*! require.ensure | components/parse/components/wxParseTemplate0 */ "components/parse/components/wxParseTemplate0").then((function () {
-    return resolve(__webpack_require__(/*! ./components/wxParseTemplate0 */ 5602));
+    return resolve(__webpack_require__(/*! ./components/wxParseTemplate0 */ 5609));
   }).bind(null, __webpack_require__)).catch(__webpack_require__.oe);
 };
 var _default2 = {

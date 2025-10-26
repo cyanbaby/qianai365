@@ -110,7 +110,7 @@ try {
       return __webpack_require__.e(/*! import() | components/dp/dp */ "components/dp/dp").then(__webpack_require__.bind(null, /*! @/components/dp/dp.vue */ 4766))
     },
     yybuydialog: function () {
-      return __webpack_require__.e(/*! import() | components/yybuydialog/yybuydialog */ "components/yybuydialog/yybuydialog").then(__webpack_require__.bind(null, /*! @/components/yybuydialog/yybuydialog.vue */ 5413))
+      return __webpack_require__.e(/*! import() | components/yybuydialog/yybuydialog */ "components/yybuydialog/yybuydialog").then(__webpack_require__.bind(null, /*! @/components/yybuydialog/yybuydialog.vue */ 5420))
     },
     scrolltop: function () {
       return __webpack_require__.e(/*! import() | components/scrolltop/scrolltop */ "components/scrolltop/scrolltop").then(__webpack_require__.bind(null, /*! @/components/scrolltop/scrolltop.vue */ 4849))
