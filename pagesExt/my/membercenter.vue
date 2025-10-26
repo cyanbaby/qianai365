@@ -446,7 +446,8 @@ export default {
     computed: {
         bgTop() {
             if (this.safeAreaInsets.top) {
-                return `calc(-7vw - 15px + ${this.safeAreaInsets.top}px)`;
+                // return `calc(-7vw - 15px + ${this.safeAreaInsets.top}px)`;
+                return `0`;
             }
             return `calc(-7vw - 15px)`;
         }
@@ -534,6 +535,9 @@ export default {
         text {
             font-family: '黑体';
             font-size: 5rem;
+			/*  #ifdef MP-WEIXIN  */
+            font-size: 14vw;
+			/*  #endif  */
             color: #f4e1b6;
             text-shadow: 0 5px 3px rgba(0, 0, 0, 0.5);
         }
@@ -600,6 +604,7 @@ export default {
     justify-content: center;
     color: #553d29;
     transition: all 0.3s ease-in-out;
+	font-size: 14px;
 }
 .tab-item::after {
     content: ' ';

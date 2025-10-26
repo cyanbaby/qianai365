@@ -90,7 +90,12 @@
 										<image class="index-content-three-item-icon-img" mode="heightFix" :src="datalist3[0]['pic']"></image>
 									</view>
 									<view class="index-content-three-item-price">
-										<u-tag :text="'￥'+datalist3[0]['sell_price']" borderColor="transparent"></u-tag>
+										<u-button
+										    color="linear-gradient(135deg, #f3ba0d, #f30a0a)"
+										    size="mini"
+										    :customStyle="{ borderRadius: '5px', pointerEvents: 'none' }">
+										    <text style="color: #fff;font-size: 12px;">{{'￥'+datalist3[0]['sell_price']}}</text>
+										</u-button>
 									</view>
 								</view>
 							</u-col>
@@ -103,7 +108,12 @@
 										<image class="index-content-three-item-icon-img" mode="heightFix" :src="datalist3[1]['pic']"></image>
 									</view>
 									<view class="index-content-three-item-price">
-										<u-tag :text="'￥'+datalist3[1]['sell_price']" borderColor="transparent"></u-tag>
+										<u-button
+											color="linear-gradient(135deg, #f3ba0d, #f30a0a)"
+											size="mini"
+											:customStyle="{ borderRadius: '5px', pointerEvents: 'none' }">
+											<text style="color: #fff;font-size: 12px;">{{'￥'+datalist3[1]['sell_price']}}</text>
+										</u-button>
 									</view>
 								</view>
 							</u-col>
@@ -116,7 +126,12 @@
 										<image class="index-content-three-item-icon-img" mode="heightFix" :src="datalist3[2]['pic']"></image>
 									</view>
 									<view class="index-content-three-item-price">
-										<u-tag :text="'￥'+datalist3[2]['sell_price']" borderColor="transparent"></u-tag>
+										<u-button
+											color="linear-gradient(135deg, #f3ba0d, #f30a0a)"
+											size="mini"
+											:customStyle="{ borderRadius: '5px', pointerEvents: 'none' }">
+											<text style="color: #fff;font-size: 12px;">{{'￥'+datalist3[2]['sell_price']}}</text>
+										</u-button>
 									</view>
 								</view>
 							</u-col>
@@ -147,9 +162,10 @@
 								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist2[1]['id']" class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-2.png'"></image>
 							</u-col>
 						</u-row>
+						<view style="height: 5px;"></view>
 						<u-row gutter="5">
 							<u-col span="3" v-if="datalist1[0]">
-								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[0]['id']" class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-3.jpg'"></image>
+								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[0]['id']" class="index-content-card-boxs-img2" mode="aspectFill" :src="'/static/img/index-content-card-boxs-img-3.jpg'"></image>
 								<!-- 直播间 -->
 								<view class="index-content-card-boxs-live">
 									<view class="index-content-card-boxs-live-red">
@@ -161,13 +177,13 @@
 								</view>
 							</u-col>
 							<u-col span="3" v-if="datalist1[1]">
-								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[1]['id']" class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-4.png'"></image>
+								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[1]['id']" class="index-content-card-boxs-img2" mode="aspectFill" :src="'/static/img/index-content-card-boxs-img-4.png'"></image>
 							</u-col>
 							<u-col span="3" v-if="datalist1[2]">
-								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[2]['id']" class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-5.png'"></image>
+								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[2]['id']" class="index-content-card-boxs-img2" mode="aspectFill" :src="'/static/img/index-content-card-boxs-img-5.png'"></image>
 							</u-col>
 							<u-col span="3" v-if="datalist1[3]">
-								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[3]['id']" class="index-content-card-boxs-img" mode="widthFix" :src="'/static/img/index-content-card-boxs-img-6.png'"></image>
+								<image @click="goto" :data-url="'/pagesZ/shop/product?id='+datalist1[3]['id']" class="index-content-card-boxs-img2" mode="aspectFill" :src="'/static/img/index-content-card-boxs-img-6.png'"></image>
 							</u-col>
 						</u-row>
 					</view>
@@ -181,6 +197,9 @@
 <script>
 var app = getApp();
 	export default {
+		options: {
+			styleIsolation: 'shared' // 小程序允许样式穿透
+		},
 		name:"dp-index",
 		data() {
 			return {
@@ -878,12 +897,15 @@ var app = getApp();
 				&-price {
 					display: inline-block;
 					
-					/deep/ .u-tag--primary {
-						border-width: 0 !important;
-						background-color: transparent !important;
-						background-image: linear-gradient(135deg, #f3ba0d, #f30a0a);
-						box-shadow: none !important;
-					}
+					// /deep/ .u-tag-wrapper {
+					// 	display: inline-block;
+					// 	.u-tag {
+					// 		border-width: 0 !important;
+					// 		background-color: transparent !important;
+					// 		background-image: linear-gradient(135deg, #f3ba0d, #f30a0a);
+					// 		box-shadow: none !important;
+					// 	}
+					// } 
 				}
 			}
 		}
@@ -938,20 +960,16 @@ var app = getApp();
 			}
 			
 			&-boxs {
-				.u-row {
-					margin: 5px 0;
-				}
-				
-				.u-row:last-of-type {
-					margin-bottom: 0;
-				}
 				
 				&-img {
 					width: 100%;
+					border-radius: 4px;
 				}
 				
-				.u-col {
-					position: relative;
+				&-img2 {
+					width: 100%;
+					border-radius: 4px;
+					height: 26vw;
 				}
 				
 				&-live {
@@ -972,12 +990,15 @@ var app = getApp();
 					}
 					
 					&-name {
+						margin-top: 2px;
 						font-size: 12px;
 					}
 				}
 			}
 		}
+	}
 		
-		
+	/deep/ .u-col {
+		position: relative; 
 	}
 </style>

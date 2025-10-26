@@ -94,8 +94,8 @@ try {
     uCol: function () {
       return Promise.all(/*! import() | uni_modules/uview-ui/components/u-col/u-col */[__webpack_require__.e("common/vendor"), __webpack_require__.e("uni_modules/uview-ui/components/u-col/u-col")]).then(__webpack_require__.bind(null, /*! @/uni_modules/uview-ui/components/u-col/u-col.vue */ 5000))
     },
-    uTag: function () {
-      return Promise.all(/*! import() | uni_modules/uview-ui/components/u-tag/u-tag */[__webpack_require__.e("common/vendor"), __webpack_require__.e("uni_modules/uview-ui/components/u-tag/u-tag")]).then(__webpack_require__.bind(null, /*! @/uni_modules/uview-ui/components/u-tag/u-tag.vue */ 5008))
+    uButton: function () {
+      return Promise.all(/*! import() | uni_modules/uview-ui/components/u-button/u-button */[__webpack_require__.e("common/vendor"), __webpack_require__.e("uni_modules/uview-ui/components/u-button/u-button")]).then(__webpack_require__.bind(null, /*! @/uni_modules/uview-ui/components/u-button/u-button.vue */ 4929))
     },
     dpProductItem: function () {
       return __webpack_require__.e(/*! import() | components/dp-product-item/dp-product-item */ "components/dp-product-item/dp-product-item").then(__webpack_require__.bind(null, /*! @/components/dp-product-item/dp-product-item.vue */ 5118))
@@ -360,9 +360,29 @@ exports.default = void 0;
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 var app = getApp();
 var _default = {
+  options: {
+    styleIsolation: 'shared' // 小程序允许样式穿透
+  },
+
   name: "dp-index",
   data: function data() {
     return {

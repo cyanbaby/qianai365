@@ -469,12 +469,6 @@
 .index-content-three-item-price {
   display: inline-block;
 }
-.index-content-three-item-price .u-tag--primary {
-  border-width: 0 !important;
-  background-color: transparent !important;
-  background-image: linear-gradient(135deg, #f3ba0d, #f30a0a);
-  box-shadow: none !important;
-}
 .index-content-card {
   margin: 0 10px 10px;
   padding: 5px;
@@ -517,17 +511,14 @@
 .index-content-card-title-item-go {
   height: 24px;
 }
-.index-content-card-boxs .u-row {
-  margin: 5px 0;
-}
-.index-content-card-boxs .u-row:last-of-type {
-  margin-bottom: 0;
-}
 .index-content-card-boxs-img {
   width: 100%;
+  border-radius: 4px;
 }
-.index-content-card-boxs .u-col {
-  position: relative;
+.index-content-card-boxs-img2 {
+  width: 100%;
+  border-radius: 4px;
+  height: 26vw;
 }
 .index-content-card-boxs-live {
   position: absolute;
@@ -546,6 +537,10 @@
   font-family: '黑体';
 }
 .index-content-card-boxs-live-name {
+  margin-top: 2px;
   font-size: 12px;
+}
+ .u-col {
+  position: relative;
 }
 

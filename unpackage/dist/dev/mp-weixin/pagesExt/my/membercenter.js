@@ -683,7 +683,8 @@ var _default = {
   computed: {
     bgTop: function bgTop() {
       if (this.safeAreaInsets.top) {
-        return "calc(-7vw - 15px + ".concat(this.safeAreaInsets.top, "px)");
+        // return `calc(-7vw - 15px + ${this.safeAreaInsets.top}px)`;
+        return "0";
       }
       return "calc(-7vw - 15px)";
     }

@@ -66,7 +66,7 @@
                             v-for="(item, i) in 5"
                             :key="i" />
                     </view>
-                    <view class="flex-row">
+                    <view class="flex-row" style="font-size: 12px;">
                         <view v-cloak>{{ activeTab.count }} / {{ activeTab.total }}</view>
                         <view class="card-role flex-row">
                             <text v-cloak>{{ activeTab.roleName }}</text>
@@ -775,6 +775,9 @@ export default {
 .card-daren {
     margin-left: 10px;
     font-size: 2rem;
+	/*  #ifdef MP-WEIXIN  */
+	font-size: 5vw;
+	/*  #endif  */
     line-height: 30px;
     padding: 0 6px;
     border-radius: 8px;
@@ -961,17 +964,26 @@ export default {
 
 .introduce-active-box-content-item .red {
     font-size: 2.4rem;
+	/*  #ifdef MP-WEIXIN  */
+	font-size: 6vw;
+	/*  #endif  */
     line-height: 1.2;
     color: #ff0000;
 }
 .introduce-active-box-content-item .red-small {
     font-size: 1.2rem;
+	/*  #ifdef MP-WEIXIN  */
+	font-size: 3vw;
+	/*  #endif  */
     line-height: 1;
     color: #ff0000;
 }
 
 .introduce-active-box-content-item .small {
     font-size: 1.2rem;
+	/*  #ifdef MP-WEIXIN  */
+	font-size: 3vw;
+	/*  #endif  */
     margin: 4px 0 8px;
     color: #999;
 }
@@ -981,6 +993,9 @@ export default {
     color: #fff;
     background-image: linear-gradient(135deg, #fd8813, #fc131e);
     font-size: 1.2rem;
+	/*  #ifdef MP-WEIXIN  */
+	font-size: 3vw;
+	/*  #endif  */
     padding: 1px 5px;
     line-height: 1.25;
     align-items: baseline;
@@ -990,6 +1005,9 @@ export default {
 
 .introduce-active-box-content-item .tag .big {
     font-size: 1.5rem;
+	/*  #ifdef MP-WEIXIN  */
+	font-size: 3.8vw;
+	/*  #endif  */
 }
 
 .introduce-active-box-line {
@@ -1063,7 +1081,10 @@ export default {
 
 .introduce-active-box-info-v {
     font-size: 1.2rem;
-    letter-spacing: 1rem;
+	/*  #ifdef MP-WEIXIN  */
+	font-size: 3vw;
+	/*  #endif  */
+    letter-spacing: 10px;
     text-align: center;
     color: #fff;
 }

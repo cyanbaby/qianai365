@@ -38,6 +38,7 @@
 .bg-image .yearNumber text.data-v-600093a4 {
   font-family: '黑体';
   font-size: 5rem;
+  font-size: 14vw;
   color: #f4e1b6;
   text-shadow: 0 5px 3px rgba(0, 0, 0, 0.5);
 }
@@ -100,6 +101,7 @@
   justify-content: center;
   color: #553d29;
   transition: all 0.3s ease-in-out;
+  font-size: 14px;
 }
 .tab-item.data-v-600093a4::after {
   content: ' ';

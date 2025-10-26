@@ -142,6 +142,7 @@
 .card-daren.data-v-2eb18983 {
   margin-left: 10px;
   font-size: 2rem;
+  font-size: 5vw;
   line-height: 30px;
   padding: 0 6px;
   border-radius: 8px;
@@ -300,16 +301,19 @@
 }
 .introduce-active-box-content-item .red.data-v-2eb18983 {
   font-size: 2.4rem;
+  font-size: 6vw;
   line-height: 1.2;
   color: #ff0000;
 }
 .introduce-active-box-content-item .red-small.data-v-2eb18983 {
   font-size: 1.2rem;
+  font-size: 3vw;
   line-height: 1;
   color: #ff0000;
 }
 .introduce-active-box-content-item .small.data-v-2eb18983 {
   font-size: 1.2rem;
+  font-size: 3vw;
   margin: 4px 0 8px;
   color: #999;
 }
@@ -318,6 +322,7 @@
   color: #fff;
   background-image: linear-gradient(135deg, #fd8813, #fc131e);
   font-size: 1.2rem;
+  font-size: 3vw;
   padding: 1px 5px;
   line-height: 1.25;
   align-items: baseline;
@@ -326,6 +331,7 @@
 }
 .introduce-active-box-content-item .tag .big.data-v-2eb18983 {
   font-size: 1.5rem;
+  font-size: 3.8vw;
 }
 .introduce-active-box-line.data-v-2eb18983 {
   width: 100%;
@@ -387,7 +393,8 @@
 }
 .introduce-active-box-info-v.data-v-2eb18983 {
   font-size: 1.2rem;
-  letter-spacing: 1rem;
+  font-size: 3vw;
+  letter-spacing: 10px;
   text-align: center;
   color: #fff;
 }

@@ -66,7 +66,7 @@
                     <view class="header-box-top-balance" data-url="/pagesExt/money/recharge" @tap="goto">
                         <text>余额</text>
                         <text class="header-box-top-balance-number">￥{{ data.userinfo.money }}</text>
-                        <text><u-icon name="arrow-right" color="#fff" size="12"></u-icon></text>
+                        <u-icon name="arrow-right" color="#fff" size="12"></u-icon>
                     </view>
                     <!-- <view data-url="/pagesExt/money/recharge" @tap="goto">
             <view class="header-box-top-button">
@@ -220,7 +220,7 @@
                                 </view>
                                 <text class="content-card-item4-title-cell-name">收藏</text>
                             </view>
-                            <view style="color: #999">{{ favorite.count }}宝贝收藏</view>
+                            <view style="color: #999">{{ favorite.count || '' }}宝贝收藏</view>
                         </view>
                         <view class="content-card-item4-enter">
                             <view class="content-card-item4-enter-img">
@@ -231,7 +231,7 @@
                                 <image v-else class="img" mode="heightFix" :src="`/static/img/my-icon-2.png`" style="border: 2px solid #eb7628; border-radius: 100%" />
                             </view>
                             <view class="content-card-item4-enter-name" style="color: red" v-if="favorite">
-                                {{ favorite.count }}人收藏
+                                {{ favorite.count || '' }}人收藏
                             </view>
                         </view>
                     </view>
@@ -974,6 +974,9 @@ export default {
 .content-card-item4-title-cell-name {
     color: #4b3b2e;
     font-size: 1.5rem;
+	/*  #ifdef MP-WEIXIN  */
+	font-size: 4vw;
+	/*  #endif  */
     font-weight: bold;
     margin-left: 4px;
 }
