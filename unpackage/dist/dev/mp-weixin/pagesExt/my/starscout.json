@@ -4,7 +4,6 @@
   "navigationStyle": "custom",
   "usingComponents": {
     "u-navbar": "/uni_modules/uview-ui/components/u-navbar/u-navbar",
-    "u-icon": "/uni_modules/uview-ui/components/u-icon/u-icon",
     "u-tag": "/uni_modules/uview-ui/components/u-tag/u-tag",
     "u-button": "/uni_modules/uview-ui/components/u-button/u-button",
     "u-popup": "/uni_modules/uview-ui/components/u-popup/u-popup",

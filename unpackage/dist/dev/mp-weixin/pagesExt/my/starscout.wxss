@@ -16,7 +16,6 @@
 }
 .swiper.data-v-4604da3d {
   flex: 1 1 auto;
-  height: 0;
 }
 .swiper-item.data-v-4604da3d {
   height: 100%;

@@ -11,16 +11,16 @@
         bgColor="transparent">
         <template #right>
           <view>
-            <u-icon name="more-dot-fill" size="20" :color="titleColor" @click="rightClick"></u-icon>
+            <!-- <u-icon name="more-dot-fill" size="20" :color="titleColor" @click="rightClick"></u-icon> -->
           </view>
         </template>
       </u-navbar>
     </view>
     <swiper class="swiper" :current="current" @change="change" ref="swiper">
-      <swiper-item>
+      <swiper-item class="swiper-item">
         <!-- 返回上一页专用 -->
       </swiper-item>
-      <swiper-item>
+      <swiper-item class="swiper-item">
         <scroll-view class="swiper-item" scroll-y>
           <view class="starscout-banner">
             <image class="starscout-banner-img" mode="widthFix" :src="'/static/img/starscout-banner-1.png'" />
@@ -34,7 +34,7 @@
           </view>
         </scroll-view>
       </swiper-item>
-      <swiper-item>
+      <swiper-item class="swiper-item">
         <scroll-view class="swiper-item" scroll-y>
           <view class="starscout-banner">
             <image class="starscout-banner-img" mode="widthFix" :src="'/static/img/starscout-banner-2.png'" />
@@ -48,7 +48,7 @@
           </view>
         </scroll-view>
       </swiper-item>
-      <swiper-item>
+      <swiper-item class="swiper-item">
         <scroll-view class="swiper-item" scroll-y>
           <view class="starscout-banner">
             <image class="starscout-banner-img" mode="widthFix" :src="'/static/img/starscout-banner-3.png'" />
@@ -261,7 +261,6 @@ export default {
 
 .swiper {
   flex: 1 1 auto;
-  height: 0;
 }
 
 .swiper-item {
