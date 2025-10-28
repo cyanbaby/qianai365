@@ -20,6 +20,7 @@
                     <template #center>
                         <u-tabs
                             :list="tabs"
+							:current="activeIndex" 
                             keyName="tabLabel"
                             :activeStyle="{ color: '#fff' }"
                             :inactiveStyle="{ color: 'rgba(255, 255, 255, 0.85)' }"
@@ -49,7 +50,7 @@
                         </u-transition>
                     </view>
                     <view class="p">
-                        <text style="margin-right: 2px">有效期至2025.10.15</text>
+                        <text style="margin-right: 2px">有效期至{{endtime}}</text>
                         <u-icon name="info-circle" color="#fff" size="12"></u-icon>
                     </view>
                     <view class="flex-row">
@@ -60,10 +61,10 @@
                         <image
                             class="img"
                             mode="widthFix"
-                            :class="{ active: i < activeTab.level }"
+                            :class="{ active: i < activeIndex+1 }"
                             :src="pre_url+'/static/taobao/static/img/diamond.png'"
                             alt=""
-                            v-for="(item, i) in 5"
+                            v-for="(item, i) in 6"
                             :key="i" />
                     </view>
                     <view class="flex-row" style="font-size: 12px;">
@@ -487,19 +488,29 @@
 
 <script>
 var app = getApp();
-
+import {
+		toPrePage,
+		rand,
+		orderSn,
+		nDate,
+		timestampToTime,
+		dateList
+	} from '@/static/utils/fun.js';
 export default {
     data() {
         return {
+			endtime:"2025.10.15",
             activeIndex: 0, // 切换到第几个
             scrollTop: 0,
 			pre_url:app.globalData.pre_url,
+			levels:[],
+			userinfo:[],
             tabs: [
                 // 模拟数据
                 {
                     tabLabel: '青铜',
                     roleLabel: '青铜会员',
-                    roleName: '青铜会员',
+                    roleName: '白银会员',
                     level: 3, // 当前钻石数
                     count: 0, // 当前经验
                     total: 1, // 经验总数
@@ -511,13 +522,13 @@ export default {
                     progress: 10, // 进度条
                     progressColor: '#b1957e',
                     showUnlock: false, // 您已解锁更高权益
-                    showActivity: true, // 活动中心
-                    activityIndex: 1 // 活动中心默认选中第2个
+                    showActivity: false, // 活动中心
+                    activityIndex: 0 // 活动中心默认选中第2个
                 },
                 {
                     tabLabel: '白银',
                     roleLabel: '白银会员',
-                    roleName: '白银会员',
+                    roleName: '黄金会员',
                     level: 4,
                     count: 1,
                     total: 5,
@@ -528,14 +539,14 @@ export default {
                     backgroundColor2: '#636e80',
                     progress: 20,
                     progressColor: '#848d96',
-                    showUnlock: false,
-                    showActivity: true,
+                    showUnlock: false, // 您已解锁更高权益
+                    showActivity: false, // 活动中心
                     activityIndex: 1
                 },
                 {
                     tabLabel: '黄金',
                     roleLabel: '黄金会员',
-                    roleName: '黄金会员',
+                    roleName: '钻石会员',
                     level: 2,
                     count: 5,
                     total: 20,
@@ -546,14 +557,14 @@ export default {
                     backgroundColor2: '#9f6b3c',
                     progress: 40,
                     progressColor: '#ce8d49',
-                    showUnlock: true,
-                    showActivity: false,
-                    activityIndex: 1
+                    showUnlock: false, // 您已解锁更高权益
+                    showActivity: false, // 活动中心
+                    activityIndex: 2
                 },
                 {
                     tabLabel: '钻石',
                     roleLabel: '钻石会员',
-                    roleName: '钻石会员',
+                    roleName: '翡翠会员',
                     level: 1,
                     count: 20,
                     total: 60,
@@ -564,14 +575,14 @@ export default {
                     backgroundColor2: '#3d3751',
                     progress: 60,
                     progressColor: '#b8b6cc',
-                    showUnlock: true,
-                    showActivity: false,
-                    activityIndex: 1
+                    showUnlock: false, // 您已解锁更高权益
+                    showActivity: false, // 活动中心
+                    activityIndex: 3
                 },
                 {
                     tabLabel: '翡翠',
                     roleLabel: '翡翠会员',
-                    roleName: '翡翠会员',
+                    roleName: '王者会员',
                     level: 3,
                     count: 60,
                     total: 120,
@@ -582,9 +593,9 @@ export default {
                     backgroundColor2: '#376324',
                     progress: 80,
                     progressColor: '#5b8747',
-                    showUnlock: false,
-                    showActivity: false,
-                    activityIndex: 1
+                    showUnlock: false, // 您已解锁更高权益
+                    showActivity: false, // 活动中心
+                    activityIndex: 4
                 },
                 {
                     tabLabel: '王者',
@@ -600,14 +611,19 @@ export default {
                     backgroundColor2: '#030746',
                     progress: 90,
                     progressColor: '#0c147a',
-                    showUnlock: false,
-                    showActivity: false,
-                    activityIndex: 1
+                    showUnlock: false, // 您已解锁更高权益
+                    showActivity: false, // 活动中心
+                    activityIndex: 5
                 }
             ]
         };
     },
-    onLoad: function (e) {},
+	// onShow: function (e) {
+	// 	this.getdata()
+	// },
+    onLoad: function (e) {
+		this.getdata()
+	},
     computed: {
         activeTab() {
             return this.tabs[this.activeIndex];
@@ -634,7 +650,35 @@ export default {
         },
         tabsClick(e) {
             this.activeIndex = e.index;
-        }
+        },
+		getdata: function () {
+			var that = this;
+			that.loading = true;
+			app.get('ApiMy/levelinfolist', {}, function (data) {
+				that.loading = false;
+				that.levels=data.memberlevel
+				that.userinfo=data.userinfo
+				that.endtime=timestampToTime(that.userinfo.levelendtime,'day')
+				console.log(that.userinfo)
+				that.tabs.map(function(v, index,item) {
+					
+                 if(that.userinfo['levelid']==that.levels[index]['id']){
+					 that.activeIndex=that.levels[index].sort
+					 v.showActivity=true
+				}
+				if(that.activeIndex<index){
+					v.showUnlock=false
+				}else{
+					v.showUnlock=true 	
+				}
+				if(v.showActivity){
+				v.showUnlock=false
+				}
+                })
+				console.log(that.activeIndex);
+				that.loaded();
+			});
+		},
     }
 };
 </script>

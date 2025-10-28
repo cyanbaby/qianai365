@@ -456,7 +456,7 @@ export default {
     onReady() {
         var systemInfo = uni.getSystemInfoSync();
         this.safeAreaInsets = systemInfo.safeAreaInsets;
-        console.log(this.safeAreaInsets);
+        console.log(this.safeAreaInsets,"systemInfo...");
     },
     methods: {
         shareLeft(code = '') {
