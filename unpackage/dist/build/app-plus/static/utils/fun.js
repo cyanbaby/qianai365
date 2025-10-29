@@ -502,6 +502,36 @@ export function trim(str, char) {
   return str.replace(/^\s+|\s+$/g, '');
 }
 
+// 时间戳转换函数
+export function timestampToTime(timestamp,i) {
+  // 如果是秒级时间戳，转换为毫秒级
+  if (timestamp.toString().length === 10) {
+    timestamp *= 1000;
+  }
+  
+  const date = new Date(timestamp);
+  const year = date.getFullYear();
+  const month = addZero(date.getMonth() + 1); // 月份从0开始，需加1
+  const day = addZero(date.getDate());
+  const hour = addZero(date.getHours());
+  const minute = addZero(date.getMinutes());
+  const second = addZero(date.getSeconds());
+  // 返回格式化的时间字符串
+  if(i=='day'){
+	return `${year}-${month}-${day}`;  
+  }else{
+	return `${year}-${month}-${day} ${hour}:${minute}:${second}`;  
+  }
+  
+  
+}
+
+// 补零函数，确保个位数前加0
+function addZero(num) {
+  return num < 10 ? '0' + num : num;
+}
+
+
 
 
 

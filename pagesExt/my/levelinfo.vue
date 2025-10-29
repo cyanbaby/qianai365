@@ -70,12 +70,12 @@
                     <view class="flex-row" style="font-size: 12px;">
                         <view v-cloak>{{ activeTab.count }} / {{ activeTab.total }}</view>
                         <view class="card-role flex-row">
-                            <text v-cloak>{{ activeTab.roleName }}</text>
+                            <text v-cloak>享权益</text>
                             <u-icon name="arrow-right" color="#fff" size="12"></u-icon>
                         </view>
                         <view>
                             <view class="card-upgrade">
-                                <u-button size="mini" text="去升级" hairline></u-button>
+                                <u-button size="mini" text="去查看" hairline></u-button>
                             </view>
                         </view>
                     </view>
@@ -185,36 +185,36 @@
                                     <u-row>
                                         <u-col span="4" textAlign="center">
                                             <view class="introduce-active-box-content-item">
-                                                <view class="red">100</view>
+                                                <view class="red">{{play.signydc}}</view>
                                                 <view class="small">今日签到</view>
                                                 <view>
                                                     <view class="tag">
                                                         <text>￥</text>
-                                                        <text class="big">500.1</text>
+                                                        <text class="big">{{play.signyd}}</text>
                                                     </view>
                                                 </view>
                                             </view>
                                         </u-col>
                                         <u-col span="4" textAlign="center">
                                             <view class="introduce-active-box-content-item">
-                                                <view class="red">612</view>
+                                                <view class="red">{{play.signytmc}}</view>
                                                 <view class="small">当月签到</view>
                                                 <view>
                                                     <view class="tag">
                                                         <text>￥</text>
-                                                        <text class="big">600.2</text>
+                                                        <text class="big">{{play.signytm}}</text>
                                                     </view>
                                                 </view>
                                             </view>
                                         </u-col>
                                         <u-col span="4" textAlign="center">
                                             <view class="introduce-active-box-content-item">
-                                                <view class="red">999</view>
+                                                <view class="red">{{play.signyumc}}</view>
                                                 <view class="small">上月签到</view>
                                                 <view>
                                                     <view class="tag">
                                                         <text>￥</text>
-                                                        <text class="big">800.1</text>
+                                                        <text class="big">{{play.signyum}}</text>
                                                     </view>
                                                 </view>
                                             </view>
@@ -503,6 +503,7 @@ export default {
             activeIndex: 0, // 切换到第几个
             scrollTop: 0,
 			pre_url:app.globalData.pre_url,
+			play:[],
 			levels:[],
 			userinfo:[],
             tabs: [
@@ -658,8 +659,9 @@ export default {
 				that.loading = false;
 				that.levels=data.memberlevel
 				that.userinfo=data.userinfo
+				that.play=data.play
 				that.endtime=timestampToTime(that.userinfo.levelendtime,'day')
-				console.log(that.userinfo)
+				console.log(data,"data....")
 				that.tabs.map(function(v, index,item) {
 					
                  if(that.userinfo['levelid']==that.levels[index]['id']){
