@@ -16,53 +16,55 @@
         </template>
       </u-navbar>
     </view>
-    <swiper class="swiper" :current="current" @change="change" ref="swiper">
-      <swiper-item class="swiper-item">
-        <!-- 返回上一页专用 -->
-      </swiper-item>
-      <swiper-item class="swiper-item">
-        <scroll-view class="swiper-item" scroll-y>
-          <view class="starscout-banner">
-            <image class="starscout-banner-img" mode="widthFix" :src="'/static/img/starscout-banner-1.png'" />
-            <view class="starscout-banner-tag">
-              <u-tag text="待解锁" bgColor="rgba(100, 100, 100, 0.1)" color="#a5a0a6" borderColor="transparent"></u-tag>
-              <!-- <u-tag text="已解锁"></u-tag> -->
-            </view>
-          </view>
-          <view class="starscout-text">
-            <image class="starscout-text-img" mode="widthFix" :src="'/static/img/starscout-text-1.png'" />
-          </view>
-        </scroll-view>
-      </swiper-item>
-      <swiper-item class="swiper-item">
-        <scroll-view class="swiper-item" scroll-y>
-          <view class="starscout-banner">
-            <image class="starscout-banner-img" mode="widthFix" :src="'/static/img/starscout-banner-2.png'" />
-            <view class="starscout-banner-tag">
-              <u-tag text="待解锁" bgColor="rgba(100, 100, 100, 0.1)" color="#a5a0a6" borderColor="transparent"></u-tag>
-              <!-- <u-tag text="已解锁"></u-tag> -->
-            </view>
-          </view>
-          <view class="starscout-text">
-            <image class="starscout-text-img" mode="widthFix" :src="'/static/img/starscout-text-2.png'" />
-          </view>
-        </scroll-view>
-      </swiper-item>
-      <swiper-item class="swiper-item">
-        <scroll-view class="swiper-item" scroll-y>
-          <view class="starscout-banner">
-            <image class="starscout-banner-img" mode="widthFix" :src="'/static/img/starscout-banner-3.png'" />
-            <view class="starscout-banner-tag">
-              <u-tag text="待解锁" bgColor="rgba(100, 100, 100, 0.1)" color="#a5a0a6" borderColor="transparent"></u-tag>
-              <!-- <u-tag text="已解锁"></u-tag> -->
-            </view>
-          </view>
-          <view class="starscout-text">
-            <image class="starscout-text-img" mode="widthFix" :src="'/static/img/starscout-text-3.png'" />
-          </view>
-        </scroll-view>
-      </swiper-item>
-    </swiper>
+		<view class="starscout-swiper">
+			<swiper class="swiper" :current="current" @change="change" ref="swiper">
+				<swiper-item class="swiper-item">
+					<!-- 返回上一页专用 -->
+				</swiper-item>
+				<swiper-item class="swiper-item">
+					<scroll-view class="swiper-item" scroll-y>
+						<view class="starscout-banner">
+							<image class="starscout-banner-img" mode="widthFix" :src="'/static/img/starscout-banner-1.png'" />
+							<view class="starscout-banner-tag">
+								<u-tag text="待解锁" bgColor="rgba(100, 100, 100, 0.1)" color="#a5a0a6" borderColor="transparent"></u-tag>
+								<!-- <u-tag text="已解锁"></u-tag> -->
+							</view>
+						</view>
+						<view class="starscout-text">
+							<image class="starscout-text-img" mode="widthFix" :src="'/static/img/starscout-text-1.png'" />
+						</view>
+					</scroll-view>
+				</swiper-item>
+				<swiper-item class="swiper-item">
+					<scroll-view class="swiper-item" scroll-y>
+						<view class="starscout-banner">
+							<image class="starscout-banner-img" mode="widthFix" :src="'/static/img/starscout-banner-2.png'" />
+							<view class="starscout-banner-tag">
+								<u-tag text="待解锁" bgColor="rgba(100, 100, 100, 0.1)" color="#a5a0a6" borderColor="transparent"></u-tag>
+								<!-- <u-tag text="已解锁"></u-tag> -->
+							</view>
+						</view>
+						<view class="starscout-text">
+							<image class="starscout-text-img" mode="widthFix" :src="'/static/img/starscout-text-2.png'" />
+						</view>
+					</scroll-view>
+				</swiper-item>
+				<swiper-item class="swiper-item">
+					<scroll-view class="swiper-item" scroll-y>
+						<view class="starscout-banner">
+							<image class="starscout-banner-img" mode="widthFix" :src="'/static/img/starscout-banner-3.png'" />
+							<view class="starscout-banner-tag">
+								<u-tag text="待解锁" bgColor="rgba(100, 100, 100, 0.1)" color="#a5a0a6" borderColor="transparent"></u-tag>
+								<!-- <u-tag text="已解锁"></u-tag> -->
+							</view>
+						</view>
+						<view class="starscout-text">
+							<image class="starscout-text-img" mode="widthFix" :src="'/static/img/starscout-text-3.png'" />
+						</view>
+					</scroll-view>
+				</swiper-item>
+			</swiper>
+		</view>
     <view class="starscout-footer">
       <u-button
         :text="`开通${title}等级权益`"
@@ -180,7 +182,7 @@ var app = getApp();
 export default {
   data() {
     return {
-      current: 1,
+      current: 0,
       showPay: false,
       checkboxValue: [],
       isRead: false
@@ -230,7 +232,11 @@ export default {
       }
     }
   },
-  onLoad: function (e) {},
+  onLoad: function (e) {
+		this.$nextTick(() => {
+			this.current = 1;
+		})
+	},
   methods: {
     rightClick() {},
     change(e) {
@@ -259,11 +265,21 @@ export default {
   flex: 0 0 auto;
 }
 
-.swiper {
+.starscout-swiper {
   flex: 1 1 auto;
+	position: relative;
+}
+
+.swiper {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+  height: 100%;
 }
 
 .swiper-item {
+	width: 100%;
   height: 100%;
 }
 

@@ -44,49 +44,51 @@
                         :disable-touch="false"
                         @change="onSwiperChange">
                         <swiper-item v-for="(item, i) in videoList" :key="item.id">
-							<!-- #ifdef APP-PLUS -->
-							<view class="video" @tap="playpause">
-								<DomVideoPlayer 
-									class="video"
-									:id="item.id"
-									:ref="item.id"
-									:autoplay="_videoIndex == i"
-									:src="item.src"
-									:controls="false"
-									:loop="true"
-									:show-center-play-btn="false"
-									:object-fit="'cover'"
-									objectFit="cover"
-									:isLoading="true"
-									@play="onplay"
-									@pause="onpause"
-									@ended="playend"
-									@timeupdate="timeupdate"
-									@durationchange="durationchange"
-									@error="changeBid">
-								</DomVideoPlayer>
-							</view>
-							<!-- #endif -->
-							<!-- #ifndef APP-PLUS -->
-							<video
-								class="video"
-								:id="item.id"
-								:ref="item.id"
-								:autoplay="false"
-								:src="item.src"
-								:controls="false"
-								:loop="true"
-								:show-center-play-btn="false"
-								:show-progress="isSmallWindow"
-								:object-fit="'cover'"
-								@tap="playpause"
-								@play="onplay"
-								@pause="onpause"
-								@ended="playend"
-								@timeupdate="timeupdate"
-								@error="changeBid"
-								:enable-progress-gesture="false"></video>
-							<!-- #endif -->
+													<!-- #ifdef APP-PLUS -->
+													<view class="video" @tap="playpause">
+														<DomVideoPlayer 
+															class="video"
+															:id="item.id"
+															:ref="item.id"
+															:autoplay="_videoIndex == i"
+															:src="item.src"
+															:controls="false"
+															:loop="true"
+															:show-center-play-btn="false"
+															:object-fit="'cover'"
+															objectFit="cover"
+															:isLoading="true"
+															@play="onplay"
+															@pause="onpause"
+															@ended="playend"
+															@timeupdate="timeupdate"
+															@durationchange="durationchange"
+															@error="changeBid">
+														</DomVideoPlayer>
+													</view>
+													<!-- #endif -->
+													<!-- #ifndef APP-PLUS -->
+													<view class="video">
+														<video
+															class="video"
+															:id="item.id"
+															:ref="item.id"
+															:autoplay="false"
+															:src="item.src"
+															:controls="false"
+															:loop="true"
+															:show-center-play-btn="false"
+															:show-progress="isSmallWindow"
+															:object-fit="'cover'"
+															@tap="playpause"
+															@play="onplay"
+															@pause="onpause"
+															@ended="playend"
+															@timeupdate="timeupdate"
+															@error="changeBid"
+															:enable-progress-gesture="false"></video>
+													</view>
+													<!-- #endif -->
                         </swiper-item>
                     </swiper>
                 </view>
@@ -2173,7 +2175,8 @@ export default {
 }
 /* #ifndef APP-PLUS */
 page {
-    width: 750rpx;
+    // width: 750rpx;
+    width: 100vw;
     height: 100vh;
     overflow: hidden;
     position: relative;
@@ -2182,7 +2185,9 @@ page {
 /* #endif */
 .page {
     position: absolute;
-    width: 750rpx;
+    // width: 750rpx;
+    width: 100vw;
+    height: 100vh !important;
     top: 0;
     left: 0;
     background-color: #000;

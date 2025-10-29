@@ -173,8 +173,7 @@ export default {
       loadingEl: null,
       // 延迟生效的函数
       delayFunc: null,
-      renderProps: {},
-	  eventType: null
+      renderProps: {}
     }
   },
   computed: {
@@ -220,7 +219,7 @@ export default {
       videoEl.setAttribute('preload', 'auto')
       videoEl.setAttribute('playsinline', true)
       videoEl.setAttribute('webkit-playsinline', true)
-      videoEl.setAttribute('crossorigin', 'anonymous')
+      // videoEl.setAttribute('crossorigin', 'anonymous')
       videoEl.setAttribute('controlslist', 'nodownload')
       videoEl.setAttribute('disablePictureInPicture', true)
       videoEl.style.objectFit = objectFit
@@ -302,9 +301,9 @@ export default {
           value: true
         })
 
-        // if (this.loadingEl) {
-        //   this.loadingEl.style.display = 'none'
-        // }
+        if (this.loadingEl) {
+          this.loadingEl.style.display = 'none'
+        }
       }
       this.videoEl.removeEventListener('play', playHandler)
       this.videoEl.addEventListener('play', playHandler)
@@ -332,14 +331,6 @@ export default {
       const canPlayHandler = () => {
         this.$ownerInstance.callMethod('eventEmit', { event: 'canplay' })
         this.execDelayFunc()
-		
-		if (this.loadingEl) {
-		  this.loadingEl.style.display = 'none'
-		}
-		// let { autoplay } = this.renderProps
-		// if (autoplay) {
-		// 	this.videoEl.play()
-		// }
       }
       this.videoEl.removeEventListener('canplay', canPlayHandler)
       this.videoEl.addEventListener('canplay', canPlayHandler)
@@ -440,13 +431,12 @@ export default {
     // 加载首帧视频，模拟出封面图
     loadFirstFrame() {
       let { autoplay, muted } = this.renderProps
-      if (this.isApple()) {
-        this.videoEl.play().then(() => {
-			if (!autoplay) {
-				this.videoEl.pause()
-			}
-		})
-      } else {
+      // if (this.isApple()) {
+      //   this.videoEl.play()
+      //   if (!autoplay) {
+      //     this.videoEl.pause()
+      //   }
+      // } else {
         // optimize: timeout 延迟调用是为了规避控制台的`https://goo.gl/LdLk22`这个报错
         /**
          * 原因：chromium 内核中，谷歌协议规定，视频不允许在非静音状态下进行自动播放
@@ -456,21 +446,17 @@ export default {
         this.videoEl.muted = true
         setTimeout(() => {
           this.videoEl.play().then(() => {
-				if (!autoplay) {
-					this.videoEl.pause()
-				}
-			})
-          this.videoEl.muted = muted
-          // if (!autoplay) {
-          //   setTimeout(() => {
-          //     this.videoEl.pause()
-          //   }, 100)
-          // }
+						this.videoEl.muted = muted
+						if (!autoplay) {
+						  // setTimeout(() => {
+						  this.videoEl.pause()
+						  // }, 100)
+						}
+					})
         }, 10)
-      }
+      // }
     },
     triggerCommand(eventType) {
-		this.eventType = eventType;
       if (eventType) {
         this.$ownerInstance.callMethod('resetEventCommand')
         this.videoEl && this.videoEl[eventType]()
