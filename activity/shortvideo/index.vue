@@ -2187,7 +2187,6 @@ page {
     position: absolute;
     // width: 750rpx;
     width: 100vw;
-    height: 100vh !important;
     top: 0;
     left: 0;
     background-color: #000;
