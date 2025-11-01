@@ -2,7 +2,7 @@
     "name" : "千爱365",
     "appid" : "__UNI__E13C96C",
     "description" : "",
-    "versionName" : "2.6.7",
+    "versionName" : "2.6.8",
     "versionCode" : 2670,
     "transformPx" : false,
     "sassImplementationName" : "node-sass",
@@ -24,6 +24,7 @@
             "Share" : {},
             "Payment" : {},
             "VideoPlayer" : {},
+            "Camera" : {},
             "Maps" : {}
         },
         "distribute" : {
@@ -103,42 +104,41 @@
                     }
                 },
                 "maps" : {
-                    "amap" : {
-                        "appkey_ios" : "61e75cacb365d682d08f36c2862c5a50",
-                        "appkey_android" : "78a3f4dde65c22f0192398c7f8b09483"
+                    "tencent" : {
+                        "key" : "HUJBZ-EDPCL-URNPM-M3EQM-7GSAK-SSF2A"
                     }
                 }
             },
             "icons" : {
                 "android" : {
-                    "hdpi" : "D:/peng/千爱365/千爱家庭.png/180.png",
-                    "xhdpi" : "D:/peng/千爱365/千爱家庭.png/180.png",
-                    "xxhdpi" : "D:/peng/千爱365/千爱家庭.png/180.png",
-                    "xxxhdpi" : "D:/peng/千爱365/千爱家庭.png/180.png"
+                    "hdpi" : "unpackage/res/icons/72x72.png",
+                    "xhdpi" : "unpackage/res/icons/96x96.png",
+                    "xxhdpi" : "unpackage/res/icons/144x144.png",
+                    "xxxhdpi" : "unpackage/res/icons/192x192.png"
                 },
                 "ios" : {
-                    "appstore" : "D:/peng/千爱365/千爱家庭.png/1024.png",
+                    "appstore" : "unpackage/res/icons/1024x1024.png",
                     "ipad" : {
-                        "app" : "D:/peng/千爱365/千爱家庭.png/180.png",
-                        "app@2x" : "D:/peng/千爱365/千爱家庭.png/180.png",
+                        "app" : "unpackage/res/icons/76x76.png",
+                        "app@2x" : "unpackage/res/icons/152x152.png",
                         "notific__UNI__9080613ation" : "unpackage/res/icons/20x20.png",
-                        "notification@2x" : "D:/peng/千爱365/千爱家庭.png/180.png",
-                        "proapp@2x" : "D:/peng/千爱365/千爱家庭.png/180.png",
-                        "settings" : "D:/peng/千爱365/千爱家庭.png/180.png",
-                        "settings@2x" : "D:/peng/千爱365/千爱家庭.png/180.png",
-                        "spotlight" : "D:/peng/千爱365/千爱家庭.png/180.png",
-                        "spotlight@2x" : "D:/peng/千爱365/千爱家庭.png/180.png",
-                        "notification" : "D:/peng/千爱365/千爱家庭.png/180.png"
+                        "notification@2x" : "unpackage/res/icons/40x40.png",
+                        "proapp@2x" : "unpackage/res/icons/167x167.png",
+                        "settings" : "unpackage/res/icons/29x29.png",
+                        "settings@2x" : "unpackage/res/icons/58x58.png",
+                        "spotlight" : "unpackage/res/icons/40x40.png",
+                        "spotlight@2x" : "unpackage/res/icons/80x80.png",
+                        "notification" : "unpackage/res/icons/20x20.png"
                     },
                     "iphone" : {
-                        "app@2x" : "D:/peng/千爱365/千爱家庭.png/180.png",
-                        "app@3x" : "D:/peng/千爱365/千爱家庭.png/180.png",
-                        "notification@2x" : "D:/peng/千爱365/千爱家庭.png/180.png",
-                        "notification@3x" : "D:/peng/千爱365/千爱家庭.png/180.png",
-                        "settings@2x" : "D:/peng/千爱365/千爱家庭.png/180.png",
-                        "settings@3x" : "D:/peng/千爱365/千爱家庭.png/180.png",
-                        "spotlight@2x" : "D:/peng/千爱365/千爱家庭.png/180.png",
-                        "spotlight@3x" : "D:/peng/千爱365/千爱家庭.png/180.png"
+                        "app@2x" : "unpackage/res/icons/120x120.png",
+                        "app@3x" : "unpackage/res/icons/180x180.png",
+                        "notification@2x" : "unpackage/res/icons/40x40.png",
+                        "notification@3x" : "unpackage/res/icons/60x60.png",
+                        "settings@2x" : "unpackage/res/icons/58x58.png",
+                        "settings@3x" : "unpackage/res/icons/87x87.png",
+                        "spotlight@2x" : "unpackage/res/icons/80x80.png",
+                        "spotlight@3x" : "unpackage/res/icons/120x120.png"
                     }
                 }
             },

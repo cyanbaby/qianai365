@@ -351,10 +351,10 @@
                             </view>
                             <!-- 签到活动 -->
                             <view class="introduce-active-box-button" v-show="activeTab.activityIndex === 1">
-                                <view class="introduce-active-box-button-text">
+                                <view class="introduce-active-box-button-text"  >
                                     <u-row>
                                         <u-col span="6" textAlign="center">
-                                            <view class="pr">
+                                            <view class="pr"   >
                                                 <image
                                                     class="img"
                                                     mode="widthFix"
@@ -363,7 +363,7 @@
                                             </view>
                                         </u-col>
                                         <u-col span="6" textAlign="center">
-                                            <navigator>
+                                            <view>
                                                 <view class="pr">
                                                     <image
                                                         class="img"
@@ -371,25 +371,26 @@
                                                         :src="pre_url+'/static/taobao/static/img/vip-activity-3.png'"
                                                         alt="" />
                                                 </view>
-                                            </navigator>
+                                            </view>
                                         </u-col>
                                     </u-row>
                                 </view>
-                                <view class="introduce-active-box-button-img">
+                                <view class="introduce-active-box-button-img" >
                                     <u-row>
                                         <u-col span="6" textAlign="center">
-                                            <navigator>
+                                            <view @tap="showPoster">
                                                 <view class="pr">
                                                     <image
+													    
                                                         class="img"
                                                         mode="heightFix"
                                                         :src="pre_url+'/static/taobao/static/img/vip-activity-img-1.png'"
                                                         alt="" />
                                                 </view>
-                                            </navigator>
+                                            </view>
                                         </u-col>
                                         <u-col span="6" textAlign="center">
-                                            <navigator>
+                                            <view @tap="setPoster" >
                                                 <view class="pr">
                                                     <view class="introduce-active-box-button-hongbao">￥729元</view>
                                                     <image
@@ -398,7 +399,7 @@
                                                         :src="pre_url+'/static/taobao/static/img/vip-activity-img-3.png'"
                                                         alt="" />
                                                 </view>
-                                            </navigator>
+                                            </view>
                                         </u-col>
                                     </u-row>
                                 </view>
@@ -458,6 +459,7 @@
                                     </u-row>
                                 </view>
                             </view>
+							 
                             <!-- 详情标题 -->
                             <view class="introduce-active-box-info-title">
                                 <image class="img" mode="widthFix" :src="pre_url+'/static/taobao/static/img/vip-activity-line.png'" alt="" />
@@ -479,10 +481,26 @@
                     </view>
                     <!-- 蒙板 -->
                     <view class="introduce-mask" v-show="activeTab.showUnlock">您已解锁更高权益！</view>
+					
                     <!-- <view class="introduce-mask" v-show="activeTab.showOver">您已超越该级别！</view> -->
                 </view>
             </view>
         </view>
+		<view class="posterDialog" v-if="showposter">
+		            <view class="posterDialog-main">
+		                <view class="posterDialog-close" @tap="posterDialogClose">
+		                    <image class="posterDialog-img" :src="pre_url + '/static/img/close.png'" />
+		                </view>
+		                <view class="posterDialog-content">
+		                    <image
+		                        class="posterDialog-content-img"
+		                        :src="posterpic"
+		                        mode="aspectFit"
+		                        @tap="previewImage"
+		                        :data-url="posterpic"></image>
+		                </view>
+		            </view>
+		</view>
     </view>
 </template>
 
@@ -499,6 +517,8 @@ import {
 export default {
     data() {
         return {
+			posterpic: '',
+			showposter: false,
 			endtime:"2025.10.15",
             activeIndex: 0, // 切换到第几个
             scrollTop: 0,
@@ -646,6 +666,45 @@ export default {
     watch: {},
     mounted() {},
     methods: {
+		posterDialogClose:function(){
+			this.showposter = false;
+		},
+		setPoster:function(){
+			app.post(
+			    'ApiSign/getSignInfo', {},
+			    function (data) {
+			        if (data.status == 0) {
+			            app.alert(data.msg);
+			        } else {
+			            app.alert(data.msg);
+			        }
+			    }
+			);
+		},
+		showPoster: function () {
+		    var that = this;
+		    that.showposter = true;
+		    //that.sharetypevisible = false;
+		    app.showLoading('生成海报中');
+			
+		    app.post(
+		        'ApiSign/getposter', {},
+		        function (data) {
+					console.log("ok....",data)
+		            app.showLoading(false);
+		            if (data.status == 0) {
+		                app.alert(data.msg);
+		            } else {
+		                that.posterpic = data.poster;
+		            }
+		        }
+		    );
+		},
+		signinNew:function(){
+		var that = this;
+			      app.post('ApiSign/signinGetPlay', {}, function (data) {
+				   });
+		},
         rightClick() {
             console.log('rightClick');
         },
@@ -1152,6 +1211,62 @@ export default {
     .introduce-active-box-info-v text:nth-child(#{$i}) {
         animation-delay: #{0.2 * $i}s;
     }
+}
+.posterDialog {
+    position: absolute;
+    z-index: 99;
+    width: 750rpx;
+    height: 1200rpx;
+    top: 100rpx;
+    left: 0;
+}
+
+.posterDialog-main {
+    width: 670rpx;
+    height: 1100rpx;
+    margin: 60rpx 40rpx 30rpx 40rpx;
+    background: #fff;
+    position: relative;
+    border-radius: 20rpx;
+    display: flex;
+}
+
+.posterDialog-close {
+    position: absolute;
+    padding: 20rpx;
+    top: 0;
+    right: 0;
+    z-index: 10;
+}
+
+.posterDialog-img {
+    width: 40rpx;
+    height: 40rpx;
+}
+
+.posterDialog-content {
+    width: 100%;
+    height: 100%;
+    padding: 70rpx 20rpx 30rpx 20rpx;
+    color: #333;
+    font-size: 30rpx;
+    text-align: center;
+    display: flex;
+}
+
+.posterDialog-content-img {
+    width: 100%;
+    height: 100%;
+}
+
+.prodialog-close {
+    width: 36rpx;
+    height: 36rpx;
+    padding: 10rpx;
+    position: absolute;
+    top: 6rpx;
+    right: 14rpx;
+    z-index: 9;
 }
 </style>
 <!-- <template>

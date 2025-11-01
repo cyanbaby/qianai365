@@ -384,21 +384,25 @@
 				headericonlist:[],
 				cacheExpireTime:10,//缓存过期时间10分钟
 				locationCache:{},
-        trid:0,
-        show_indextip:false,
-        indextipstatus:false,
+				trid:0,
+				show_indextip:false,
+				indextipstatus:false,
 				
 				mendian_upgrade:false,
 				mendian_change:true,
 				mendian_show_address:false,
 				navigationHieght:0,
-        ggsx: false,//广告热加载
-        
-        loc_business_title_color:'#333333',//商户标题颜色
+                ggsx: false,//广告热加载
+                loc_business_title_color:'#333333',//商户标题颜色
 			}
 		},
 		onLoad: function(opt) {
 			this.opt = app.getopts(opt);
+			
+			if(this.opt.type=='sign'){
+				console.log(this.opt.sign,"this.opt...mid");
+				this.setMSign(this.opt.sign)
+			}
 			var sysinfo = uni.getSystemInfoSync();
 			this.statusBarHeight = sysinfo.statusBarHeight;
 			this.wxNavigationBarMenu();
@@ -468,6 +472,11 @@
 			uni.$emit('onPageScroll',e);
 		},
 		methods: {
+			setMSign:function(mid){
+				app.post('ApiSign/signinSet', {
+					mid:mid
+				}, function(resp) {})
+			},
 			wxNavigationBarMenu:function(){
 				var homeNavigationCustom = this.homeNavigationCustom
 				if(this.platform=='wx' && (homeNavigationCustom>1)){
