@@ -222,7 +222,7 @@
                                     </u-row>
                                 </view>
                                 <!-- GMV活动 -->
-                                <view class="introduce-active-box-content" v-if="activeTab.activityIndex === 2">
+                                <view class="introduce-active-box-content" v-if="activityIndex === 2">
                                     <u-row>
                                         <u-col span="4" textAlign="center">
                                             <view class="introduce-active-box-content-item">
@@ -480,7 +480,7 @@
                         </view>
                     </view>
                     <!-- 蒙板 -->
-                    <view class="introduce-mask" v-show="activeTab.showUnlock">您已解锁更高权益！</view>
+                    <view class="introduce-mask" v-show="showUnlock">您已解锁更高权益！</view>
 					
                     <view class="introduce-mask" v-show="lockUser">您的会员已经过期</view> 
                 </view>
@@ -519,6 +519,7 @@ export default {
         return {
 			activityIndex:1,
 			lockUser:false,
+			showUnlock:false,
 			posterpic: '',
 			showposter: false,
 			endtime:"2025.10.15",
@@ -528,6 +529,7 @@ export default {
 			play:[],
 			levels:[],
 			userinfo:[],
+			sort:0,
             tabs: [
                 // 模拟数据
                 {
@@ -711,7 +713,14 @@ export default {
             console.log('rightClick');
         },
         tabsClick(e) {
+			console.log(e,"e.....")
             this.activeIndex = e.index;
+			if(this.sort>this.activeIndex){
+				this.showUnlock=true
+			}else{
+				this.showUnlock=false
+			}
+			
         },
 		getdata: function () {
 			var that = this;
@@ -728,15 +737,8 @@ export default {
 					
                  if(that.userinfo['levelid']==that.levels[index]['id']){
 					 that.activeIndex=that.levels[index].sort
+					 that.sort=that.levels[index].sort
 					 v.showActivity=true
-				}
-				if(that.activeIndex<index){
-					v.showUnlock=false
-				}else{
-					v.showUnlock=true 	
-				}
-				if(v.showActivity){
-				v.showUnlock=false
 				}
                 })
 				console.log(that.activeIndex);
