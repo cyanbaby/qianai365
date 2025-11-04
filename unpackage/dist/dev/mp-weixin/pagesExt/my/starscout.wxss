@@ -14,10 +14,19 @@
 .starscout-header.data-v-4604da3d {
   flex: 0 0 auto;
 }
-.swiper.data-v-4604da3d {
+.starscout-swiper.data-v-4604da3d {
   flex: 1 1 auto;
+  position: relative;
+}
+.swiper.data-v-4604da3d {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
 }
 .swiper-item.data-v-4604da3d {
+  width: 100%;
   height: 100%;
 }
 .starscout-banner.data-v-4604da3d {

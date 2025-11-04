@@ -296,14 +296,14 @@
   options: 0.8;
 }
 page.data-v-cad2feb8 {
-  width: 750rpx;
+  width: 100vw;
   height: 100vh;
   overflow: hidden;
   position: relative;
 }
 .page.data-v-cad2feb8 {
   position: absolute;
-  width: 750rpx;
+  width: 100vw;
   top: 0;
   left: 0;
   background-color: #000;

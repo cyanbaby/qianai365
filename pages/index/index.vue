@@ -473,7 +473,7 @@
 		},
 		methods: {
 			setMSign:function(mid){
-				app.post('ApiSign/signinSet', {
+				app.post('ApiIndex/signinSet', {
 					mid:mid
 				}, function(resp) {})
 			},

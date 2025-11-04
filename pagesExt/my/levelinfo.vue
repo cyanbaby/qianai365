@@ -116,31 +116,31 @@
                                     class="introduce-active-box-tabs"
                                     :style="{ '--activeColor': activeTab.backgroundColor1 }">
                                     <u-row>
-                                        <u-col span="4" textAlign="center" @click="activeTab.activityIndex = 0">
+                                        <u-col span="4" textAlign="center" @click="activityIndex = 0">
                                             <view
                                                 class="introduce-active-box-tab-item"
-                                                :class="{ active: activeTab.activityIndex === 0 }">
+                                                :class="{ active: activityIndex === 0 }">
                                                 拉新活动
                                             </view>
                                         </u-col>
-                                        <u-col span="4" textAlign="center" @click="activeTab.activityIndex = 1">
+                                        <u-col span="4" textAlign="center" @click="activityIndex = 1">
                                             <view
                                                 class="introduce-active-box-tab-item"
-                                                :class="{ active: activeTab.activityIndex === 1 }">
+                                                :class="{ active: activityIndex === 1 }">
                                                 签到活动
                                             </view>
                                         </u-col>
-                                        <u-col span="4" textAlign="center" @click="activeTab.activityIndex = 2">
+                                        <u-col span="4" textAlign="center" @click="activityIndex = 2">
                                             <view
                                                 class="introduce-active-box-tab-item"
-                                                :class="{ active: activeTab.activityIndex === 2 }">
+                                                :class="{ active: activityIndex === 2 }">
                                                 GMV活动
                                             </view>
                                         </u-col>
                                     </u-row>
                                 </view>
                                 <!-- 拉新活动 -->
-                                <view class="introduce-active-box-content" v-if="activeTab.activityIndex === 0">
+                                <view class="introduce-active-box-content" v-if="activityIndex === 0">
                                     <u-row>
                                         <u-col span="4" textAlign="center">
                                             <view class="introduce-active-box-content-item">
@@ -181,7 +181,7 @@
                                     </u-row>
                                 </view>
                                 <!-- 签到活动 -->
-                                <view class="introduce-active-box-content" v-if="activeTab.activityIndex === 1">
+                                <view class="introduce-active-box-content" v-if="activityIndex === 1">
                                     <u-row>
                                         <u-col span="4" textAlign="center">
                                             <view class="introduce-active-box-content-item">
@@ -275,26 +275,26 @@
                                     mode="widthFix"
                                     class="introduce-active-box-tabs-img"
                                     :src="pre_url+'/static/taobao/static/img/vip-activity-tab-0.png'"
-                                    v-show="activeTab.activityIndex === 0"
+                                    v-show="activityIndex === 0"
                                     alt="" />
                                 <image
                                     mode="widthFix"
                                     class="introduce-active-box-tabs-img"
                                     :src="pre_url+'/static/taobao/static/img/vip-activity-tab-1.png'"
-                                    v-show="activeTab.activityIndex === 1"
+                                    v-show="activityIndex === 1"
                                     alt="" />
                                 <image
                                     mode="widthFix"
                                     class="introduce-active-box-tabs-img"
                                     :src="pre_url+'/static/taobao/static/img/vip-activity-tab-2.png'"
-                                    v-show="activeTab.activityIndex === 2"
+                                    v-show="activityIndex === 2"
                                     alt="" />
                             </view>
                             <!-- 线 -->
                             <view class="introduce-active-box-line"></view>
                             <!-- 底部按钮 -->
                             <!-- 拉新活动 -->
-                            <view class="introduce-active-box-button" v-show="activeTab.activityIndex === 0">
+                            <view class="introduce-active-box-button" v-show="activityIndex === 0">
                                 <view class="introduce-active-box-button-text">
                                     <u-row>
                                         <u-col span="6" textAlign="center">
@@ -350,7 +350,7 @@
                                 </view>
                             </view>
                             <!-- 签到活动 -->
-                            <view class="introduce-active-box-button" v-show="activeTab.activityIndex === 1">
+                            <view class="introduce-active-box-button" v-show="activityIndex === 1">
                                 <view class="introduce-active-box-button-text"  >
                                     <u-row>
                                         <u-col span="6" textAlign="center">
@@ -405,7 +405,7 @@
                                 </view>
                             </view>
                             <!-- GMV活动 -->
-                            <view class="introduce-active-box-button" v-show="activeTab.activityIndex === 2">
+                            <view class="introduce-active-box-button" v-show="activityIndex === 2">
                                 <view class="introduce-active-box-button-text">
                                     <u-row>
                                         <u-col span="6" textAlign="center">
@@ -482,7 +482,7 @@
                     <!-- 蒙板 -->
                     <view class="introduce-mask" v-show="activeTab.showUnlock">您已解锁更高权益！</view>
 					
-                    <!-- <view class="introduce-mask" v-show="activeTab.showOver">您已超越该级别！</view> -->
+                    <view class="introduce-mask" v-show="lockUser">您的会员已经过期</view> 
                 </view>
             </view>
         </view>
@@ -517,6 +517,8 @@ import {
 export default {
     data() {
         return {
+			activityIndex:1,
+			lockUser:false,
 			posterpic: '',
 			showposter: false,
 			endtime:"2025.10.15",
@@ -719,8 +721,9 @@ export default {
 				that.levels=data.memberlevel
 				that.userinfo=data.userinfo
 				that.play=data.play
-				that.endtime=timestampToTime(that.userinfo.levelendtime,'day')
-				console.log(data,"data....")
+				console.log(that.userinfo.levelendtime,"data..that.userinfo.levelendtime..")
+				that.endtime=that.userinfo.levelendtime?timestampToTime(that.userinfo.levelendtime,'day'):":过期"
+				
 				that.tabs.map(function(v, index,item) {
 					
                  if(that.userinfo['levelid']==that.levels[index]['id']){
