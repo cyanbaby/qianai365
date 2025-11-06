@@ -30,12 +30,12 @@
                     <template slot="right">
                         <view :key="activeIndex">
                             <view v-show="activeIndex == 5" class="star">
-                                <navigator url="/pagesExt/my/starscout">
+                                <view url="/pagesExt/my/starscout">
                                     <image
                                         mode="heightFix"
                                         :src="pre_url+'/static/img/vip-title-right-star.png'"
                                         style="height: 40px" />
-                                </navigator>
+                                </view>
                             </view>
                         </view>
                     </template>
@@ -144,36 +144,36 @@
                                     <u-row>
                                         <u-col span="4" textAlign="center">
                                             <view class="introduce-active-box-content-item">
-                                                <view class="red">100</view>
+                                                <view class="red">{{play.newdc }}</view>
                                                 <view class="small">今日拉新</view>
                                                 <view>
                                                     <view class="tag">
                                                         <text>￥</text>
-                                                        <text class="big">500.1</text>
+                                                        <text class="big">{{play.newyd}}</text>
                                                     </view>
                                                 </view>
                                             </view>
                                         </u-col>
                                         <u-col span="4" textAlign="center">
                                             <view class="introduce-active-box-content-item">
-                                                <view class="red">612</view>
+                                                <view class="red">{{play.newtmc  }}</view>
                                                 <view class="small">当月拉新</view>
                                                 <view>
                                                     <view class="tag">
                                                         <text>￥</text>
-                                                        <text class="big">600.2</text>
+                                                        <text class="big">{{play.newtm  }}</text>
                                                     </view>
                                                 </view>
                                             </view>
                                         </u-col>
                                         <u-col span="4" textAlign="center">
                                             <view class="introduce-active-box-content-item">
-                                                <view class="red">999</view>
+                                                <view class="red">{{play.newumc  }}</view>
                                                 <view class="small">上月拉新</view>
                                                 <view>
                                                     <view class="tag">
                                                         <text>￥</text>
-                                                        <text class="big">800.1</text>
+                                                        <text class="big">{{play.newum}}</text>
                                                     </view>
                                                 </view>
                                             </view>
@@ -307,7 +307,7 @@
                                             </view>
                                         </u-col>
                                         <u-col span="6" textAlign="center">
-                                            <navigator>
+                                            <view>
                                                 <view class="pr">
                                                     <image
                                                         class="img"
@@ -315,14 +315,14 @@
                                                         :src="pre_url+'/static/taobao/static/img/vip-activity-5.png'"
                                                         alt="" />
                                                 </view>
-                                            </navigator>
+                                            </view>
                                         </u-col>
                                     </u-row>
                                 </view>
                                 <view class="introduce-active-box-button-img">
                                     <u-row>
                                         <u-col span="6" textAlign="center">
-                                            <navigator>
+                                            <view @tap="addWorker">
                                                 <view class="pr">
                                                     <image
                                                         class="img"
@@ -331,12 +331,12 @@
                                                         alt="" />
                                                     <view class="label">（完成每日任务）</view>
                                                 </view>
-                                            </navigator>
+                                            </view>
                                         </u-col>
                                         <u-col span="6" textAlign="center">
-                                            <navigator>
+                                            <view  @tap="playNew" >
                                                 <view class="pr">
-                                                    <view class="introduce-active-box-button-hongbao">￥729元</view>
+                                                    <view class="introduce-active-box-button-hongbao">￥{{play.newyw}}元</view>
                                                     <image
                                                         class="img"
                                                         mode="heightFix"
@@ -344,7 +344,7 @@
                                                         alt="" />
                                                     <view class="label">（每周领取一次）</view>
                                                 </view>
-                                            </navigator>
+                                            </view>
                                         </u-col>
                                     </u-row>
                                 </view>
@@ -392,7 +392,7 @@
                                         <u-col span="6" textAlign="center">
                                             <view @tap="setPoster" >
                                                 <view class="pr">
-                                                    <view class="introduce-active-box-button-hongbao">￥729元</view>
+                                                    <view class="introduce-active-box-button-hongbao">￥{{play.signyd}}元</view>
                                                     <image
                                                         class="img"
                                                         mode="heightFix"
@@ -418,7 +418,7 @@
                                             </view>
                                         </u-col>
                                         <u-col span="6" textAlign="center">
-                                            <navigator>
+                                            <view>
                                                 <view class="pr">
                                                     <image
                                                         class="img"
@@ -426,14 +426,14 @@
                                                         :src="pre_url+'/static/taobao/static/img/vip-activity-3.png'"
                                                         alt="" />
                                                 </view>
-                                            </navigator>
+                                            </view>
                                         </u-col>
                                     </u-row>
                                 </view>
                                 <view class="introduce-active-box-button-img">
                                     <u-row>
                                         <u-col span="6" textAlign="center">
-                                            <navigator>
+                                            <view>
                                                 <view class="pr">
                                                     <view class="introduce-active-box-button-shenhe">￥689元</view>
                                                     <image
@@ -442,10 +442,10 @@
                                                         :src="pre_url+'/static/taobao/static/img/vip-activity-img-2.png'"
                                                         alt="" />
                                                 </view>
-                                            </navigator>
+                                            </view>
                                         </u-col>
                                         <u-col span="6" textAlign="center">
-                                            <navigator>
+                                            <view>
                                                 <view class="pr">
                                                     <view class="introduce-active-box-button-hongbao">￥729元</view>
                                                     <image
@@ -454,7 +454,7 @@
                                                         :src="pre_url+'/static/taobao/static/img/vip-activity-img-3.png'"
                                                         alt="" />
                                                 </view>
-                                            </navigator>
+                                            </view>
                                         </u-col>
                                     </u-row>
                                 </view>
@@ -685,6 +685,21 @@ export default {
 			    }
 			);
 		},
+		addWorker: function () {
+		    var that = this;
+			
+		    app.post(
+		        'ApiWorkerLeasing/addWork', {cid:4},
+		        function (data) {
+					console.log("ok....",data)
+		            // if (data.status == 0) {
+		            //     app.alert(data.msg);
+		            // } else {
+		            //     that.posterpic = data.poster;
+		            // }
+		        }
+		    );
+		},
 		showPoster: function () {
 		    var that = this;
 		    that.showposter = true;
@@ -703,6 +718,16 @@ export default {
 		            }
 		        }
 		    );
+		},
+		playNew:function(){
+		var that = this;
+			      app.post('ApiSign/getNewInfo', {}, function (data) {
+					  if (data.status == 0) {
+					      app.alert(data.msg);
+					  } else {
+					      app.alert(data.msg);
+					  }
+				   });
 		},
 		signinNew:function(){
 		var that = this;
