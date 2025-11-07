@@ -227,12 +227,12 @@
                                         <u-col span="4" textAlign="center">
                                             <view class="introduce-active-box-content-item">
                                                 <view class="red-small">（本月）</view>
-                                                <view class="red">100</view>
+                                                <view class="red">{{play.gmvdc}}</view>
                                                 <view class="small">商品GMV</view>
                                                 <view>
                                                     <view class="tag">
                                                         <text>￥</text>
-                                                        <text class="big">500.1</text>
+                                                        <text class="big">{{play.gmvyd}}</text>
                                                         <text>/上月</text>
                                                     </view>
                                                 </view>
@@ -241,12 +241,12 @@
                                         <u-col span="4" textAlign="center">
                                             <view class="introduce-active-box-content-item">
                                                 <view class="red-small">（本月）</view>
-                                                <view class="red">612</view>
+                                                <view class="red">{{play.gmvumc}}</view>
                                                 <view class="small">活动GMV</view>
                                                 <view>
                                                     <view class="tag">
                                                         <text>￥</text>
-                                                        <text class="big">600.2</text>
+                                                        <text class="big">{{play.gmvum}}</text>
                                                         <text>/上月</text>
                                                     </view>
                                                 </view>
@@ -255,12 +255,12 @@
                                         <u-col span="4" textAlign="center">
                                             <view class="introduce-active-box-content-item">
                                                 <view class="red-small">（本月）</view>
-                                                <view class="red">999</view>
+                                                <view class="red">{{play.gmvtmc}}</view>
                                                 <view class="small">激励GMV</view>
                                                 <view>
                                                     <view class="tag">
                                                         <text>￥</text>
-                                                        <text class="big">800.1</text>
+                                                        <text class="big">{{play.gmvtm}}</text>
                                                         <text>/上月</text>
                                                     </view>
                                                 </view>
@@ -435,7 +435,7 @@
                                         <u-col span="6" textAlign="center">
                                             <view>
                                                 <view class="pr">
-                                                    <view class="introduce-active-box-button-shenhe">￥689元</view>
+                                                    <view class="introduce-active-box-button-shenhe">￥{{play.gmvsumd}}元</view>
                                                     <image
                                                         class="img"
                                                         mode="heightFix"
@@ -447,7 +447,7 @@
                                         <u-col span="6" textAlign="center">
                                             <view>
                                                 <view class="pr">
-                                                    <view class="introduce-active-box-button-hongbao">￥729元</view>
+                                                    <view class="introduce-active-box-button-hongbao">￥{{play.gmvsum}}元</view>
                                                     <image
                                                         class="img"
                                                         mode="heightFix"
